@@ -1,0 +1,67 @@
+using System.Collections.Immutable;
+using System.Reflection;
+using System.Runtime.InteropServices.JavaScript;
+using System.Runtime.Versioning;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using DealerOrderDesk.Core;
+using DealerOrderDesk.Simulation;
+
+namespace DealerOrderDesk.Wasm;
+
+public static partial class Program
+{
+    private static readonly OrderDeskService Desk = DemoComposition.Create();
+    public static void Main() { }
+
+    [JSExport, SupportedOSPlatform("browser")]
+    public static async Task<string> Dispatch(string operation, string json)
+    {
+        try
+        {
+            var input = JsonSerializer.Deserialize(json, BridgeJson.Default.Input) ?? new();
+            Response response = operation switch
+            {
+                "getRuntimeInfo" => new() { Runtime = new(Environment.Version.ToString(), "1.0.0",
+                    typeof(Program).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>().Single(a => a.Key == "BuildId").Value!,
+                    Desk.GetDemoStatus().RunId) },
+                "getSession" => new() { Session = Desk.GetSession() },
+                "selectPersona" => new() { Demo = Desk.SelectPersona(input.PersonaId) },
+                "listOrders" => new() { Orders = Desk.ListOrders(input.Search, input.Status) },
+                "getOrder" => new() { Detail = await Desk.GetOrderAsync(input.OrderId) },
+                "getSupportRequest" => new() { Support = Desk.GetSupportRequest(input.Reference) },
+                "setScenario" => new() { Demo = Desk.SetScenario(input.Action) },
+                "resetDemo" => new() { Demo = Desk.ResetDemo() },
+                "getDemoStatus" => new() { Demo = Desk.GetDemoStatus() },
+                _ => new() { Error = "Unknown application operation." }
+            };
+            return JsonSerializer.Serialize(response, BridgeJson.Default.Response);
+        }
+        catch (Exception e) when (e is ArgumentException or JsonException)
+        { return JsonSerializer.Serialize(new Response { Error = "Invalid application request." }, BridgeJson.Default.Response); }
+    }
+}
+public sealed record RuntimeInfo(string DotnetVersion, string ApplicationVersion, string BuildId, string RunId);
+public sealed record Input
+{
+    public string PersonaId { get; init; } = "";
+    public string Search { get; init; } = "";
+    public string Status { get; init; } = "all";
+    public string OrderId { get; init; } = "";
+    public string Reference { get; init; } = "";
+    public string Action { get; init; } = "";
+}
+public sealed record Response
+{
+    public RuntimeInfo? Runtime { get; init; }
+    public Persona? Session { get; init; }
+    public DemoStatus? Demo { get; init; }
+    public ImmutableArray<OrderSummary>? Orders { get; init; }
+    public DetailResult? Detail { get; init; }
+    public SupportResult? Support { get; init; }
+    public string? Error { get; init; }
+}
+[JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase)]
+[JsonSerializable(typeof(Input))]
+[JsonSerializable(typeof(Response))]
+internal partial class BridgeJson : JsonSerializerContext;

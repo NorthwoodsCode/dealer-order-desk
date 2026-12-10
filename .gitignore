@@ -1,0 +1,11 @@
+node_modules/
+**/bin/
+**/obj/
+artifacts/
+test-results/
+playwright-report/
+.env*
+.agents/
+.codex/
+.aws/
+Dealer_Order_Desk_CODEX_BUILD_SPEC*.md

@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DealerOrderDesk.Core/DealerOrderDesk.Core.csproj" />
+    <Project Path="src/DealerOrderDesk.Simulation/DealerOrderDesk.Simulation.csproj" />
+    <Project Path="src/DealerOrderDesk.Wasm/DealerOrderDesk.Wasm.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DealerOrderDesk.Core.Tests/DealerOrderDesk.Core.Tests.csproj" />
+  </Folder>
+</Solution>

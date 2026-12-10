@@ -1,0 +1,22 @@
+{
+  "name": "dealer-order-desk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24 <25" },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "setup:e2e": "playwright install chromium",
+    "dev": "npm run build && npm run preview",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/preview.mjs",
+    "typecheck": "tsc --noEmit -p src/dealer-order-desk-web/tsconfig.json",
+    "test:core": "dotnet test tests/DealerOrderDesk.Core.Tests -c Release --no-restore",
+    "test:e2e": "playwright test",
+    "verify": "npm run test:core && npm run typecheck && npm run build && npm run test:e2e",
+    "screenshots": "node scripts/capture.mjs",
+    "smoke:live": "node scripts/smoke-live.mjs"
+  },
+  "dependencies": { "react": "19.3.1", "react-dom": "19.3.1" },
+  "devDependencies": { "@playwright/test": "1.66.0", "@types/react": "19.2.2", "@types/react-dom": "19.2.2", "typescript": "5.9.3", "vite": "8.4.2" }
+}

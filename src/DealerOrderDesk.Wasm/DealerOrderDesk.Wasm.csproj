@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <WasmEnableHotReload>false</WasmEnableHotReload>
+    <WasmBuildNative>false</WasmBuildNative>
+    <WasmEnableThreads>false</WasmEnableThreads>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <BuildId Condition="'$(BuildId)' == ''">development</BuildId>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../DealerOrderDesk.Simulation/DealerOrderDesk.Simulation.csproj" />
+    <AssemblyMetadata Include="BuildId" Value="$(BuildId)" />
+  </ItemGroup>
+</Project>
