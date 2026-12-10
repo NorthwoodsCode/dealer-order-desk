@@ -1,0 +1,45 @@
+# Architecture
+
+```mermaid
+flowchart LR
+  Pages[GitHub Pages static files] --> React[React / TypeScript]
+  React --> Client[WasmOrderDeskClient]
+  Client --> Bridge[JSExport JSON dispatcher]
+  Bridge --> Core[OrderDeskService]
+  Core --> Source[IOrderSource]
+  Source --> Simulator[SimulatedOrderSource]
+  Core --> Store[ISessionStore / in-memory snapshots and diagnostics]
+  Core --> Clock[TimeProvider]
+```
+
+GitHub Actions compiles the application; Pages serves the resulting files. The visitor's .NET WebAssembly runtime executes the C# services. There is no runtime server and no `/api` dependency. JSON across JavaScript/.NET interop is not a REST API.
+
+`Core` contains the rules and immutable result records. `Simulation` supplies the fictional fixtures, a cancellation-aware 200 ms source adapter, and memory storage. `Wasm` is the composition root and allowlisted dispatcher. React consumes one typed client and handles rendering, navigation, interaction, generation guards, and Central Time formatting. It does not calculate remaining quantities or create support references.
+
+## Refresh and failure
+
+1. C# verifies directory ownership before accessing the source or a snapshot.
+2. It captures session, revision, and the order's read sequence; the source is awaited without holding a lock, with a two-second timeout.
+3. A successful response is validated for identity, statuses, quantities, unique line IDs, and coherent history before the snapshot is committed.
+4. Only declared source unavailability or a classified timeout can use a saved snapshot. Its payload, source timestamp, and verification time are retained unchanged.
+5. Every returned failure reference already identifies a diagnostic containing the actual attempt time, measured duration, outcome, snapshot use, and prior verification. Invalid data and unexpected failures do not masquerade as successful fallback.
+
+`sourceUpdatedAt` is the business event time; `lastVerifiedAt` is the last accepted retrieval; `lastAttemptedAt` belongs to the current attempt. Recovery changes verification, not the source's shipment information.
+
+## State and access
+
+The allowlisted personas are Dealer A, Dealer B, and Support. A reference is not authorization. Dealer access to diagnostics is rejected in C#, and support is scoped to the two seeded accounts. These checks are executable behavior, **not a production security boundary**: the browser receives all fictional data and code.
+
+Reset creates a new run, fixture dates and seed snapshots, returns to Dealer A, and clears diagnostics. Persona/scenario changes advance revision while preserving history. An obsolete request cannot commit snapshots or diagnostics; older same-order reads cannot overwrite newer ones. React also discards results from obsolete navigation generations and clears protected content on persona switches.
+
+Hash navigation preserves the session. Reload creates a new runtime and a clean default Dealer A session, then resolves the requested route. Independent tabs have independent memory. No localStorage, IndexedDB, service worker, origin-wide cache cleanup, or résumé configuration is used.
+
+## Build boundary
+
+The browser host uses the SDK's supported `JSExport` and `dotnet.create()` APIs with source-generated JSON metadata. It is single-threaded and interpreted, with no AOT requirement. The published runtime subtree is copied into `runtime/{buildId}/`; Vite uses `/dealer-order-desk/`. The UI compares the running C# build ID to its own build ID at startup. A failed runtime load displays a reload action; there is no JavaScript data substitute.
+
+`WasmBuildNative=false` uses the ordinary runtime pack. The .NET 10.0.405 SDK requires leaving `RunAOTCompilation` unset for that configuration; explicitly setting it to `false` caused a relinking conflict. Globalization assets are retained. Compressed duplicate files and PDBs are excluded; required uncompressed runtime assets are preserved.
+
+The optional ASP.NET Core/SQLite host and offline PWA are not implemented. A future server can compose the same services with server-enforced identity and durable storage, but that would need separate HTTP, persistence, concurrency and security verification.
+
+References: [Microsoft .NET browser interop](https://learn.microsoft.com/en-us/aspnet/core/client-side/dotnet-interop/wasm-browser-app?view=aspnetcore-10.0), [GitHub Pages custom workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).

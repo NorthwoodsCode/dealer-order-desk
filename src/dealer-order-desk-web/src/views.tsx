@@ -1,0 +1,42 @@
+import {useRef,useState} from 'react';
+import type {Detail,Diagnostic,Support} from './client';
+const timeFormat = new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit',timeZoneName:'short'});
+const dateFormat = new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',month:'short',day:'numeric',year:'numeric'});
+export const time = (value:string|null) => value?timeFormat.format(new Date(value)):'No successful verification';
+export const date = (value:string) => dateFormat.format(new Date(value));
+function age(value:string) {const minutes=Math.max(0,Math.floor((Date.now()-Date.parse(value))/60000));return minutes===0?'less than a minute ago':`${minutes} minute${minutes===1?'':'s'} ago`;}
+export function Icon({name}:{name:'box'|'arrow'|'refresh'|'check'|'warning'|'search'|'support'}) {
+  const paths = {
+    box:<><path d="m3 7 9-4 9 4-9 4-9-4Zm0 0v10l9 4 9-4V7M12 11v10M7.5 5l9 4"/></>,
+    arrow:<path d="m9 5 7 7-7 7"/>,refresh:<><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 6a8 8 0 0 1 14 6M4 12a8 8 0 0 0 14 6"/></>,
+    check:<path d="m5 12 4 4L19 6"/>,warning:<><path d="M12 3 2 21h20L12 3Z"/><path d="M12 9v5m0 3v1"/></>,
+    search:<><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></>,support:<><path d="M4 14v-3a8 8 0 0 1 16 0v3M4 12H2v6h4v-6H4Zm16 0h2v6h-4v-6h2ZM20 18v3h-7"/></>
+  };
+  return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>;
+}
+export function Badge({status}:{status:string}) {return <span className={`badge ${status==='Not checked'?'unchecked':status==='Shipped'?'shipped':status==='Partially shipped'?'partial':''}`}><span className="dot"/>{status}</span>;}
+export function CopyReference({reference}:{reference:string}) {
+  const [feedback,setFeedback]=useState('');
+  const field=useRef<HTMLInputElement>(null);
+  async function copy() {
+    try {await navigator.clipboard.writeText(reference);setFeedback('Reference copied.');}
+    catch {field.current?.focus();field.current?.select();setFeedback('Copy unavailable. Reference selected; use your device’s Copy command.');}
+  }
+  return <div className="reference-block"><label htmlFor="support-reference">Support reference</label><div className="reference-row"><input id="support-reference" ref={field} readOnly value={reference} onFocus={e=>e.target.select()}/><button onClick={()=>void copy()}>Copy reference</button></div><span className="copy-feedback" role="status">{feedback}</span></div>;
+}
+export function DetailView({detail:d,busy,investigate}:{detail:Detail;busy:boolean;investigate:(ref:string)=>void}) {
+  return <>
+    {d.outcome==='fresh' && <div className="fresh-notice" role="status"><Icon name="check"/>{d.message}</div>}
+    {d.outcome!=='fresh' && <section className={`notice-box ${d.outcome==='cached'?'amber':''}`} role="status"><div className="notice-heading"><Icon name="warning"/><div><h2>{d.outcome==='cached'?'Showing last verified information':d.outcome==='unavailable'?'Order status temporarily unavailable':d.outcome==='not_found'?'Order not available':'Order could not be verified'}</h2><p>{d.outcome==='cached'?`We couldn't refresh this order. Showing information last verified at ${time(d.lastVerifiedAt)} (${age(d.lastVerifiedAt!)}).`:d.message}</p></div></div>{d.supportReference && <><CopyReference reference={d.supportReference}/><button className="support-action" disabled={busy} onClick={()=>investigate(d.supportReference!)}><Icon name="support"/>Investigate as demo support<Icon name="arrow"/></button></>}</section>}
+    {d.order && <>
+      <section className="panel order-overview"><div><p className="eyebrow">LAST VERIFIED STATUS</p><Badge status={d.order.status}/><p className="muted">{d.directory?.purchaseOrder} · Placed {date(d.directory!.placedAt)}</p></div><dl className="time-grid"><div><dt>Last verified</dt><dd data-testid="verified-at">{time(d.lastVerifiedAt)}</dd><span>{age(d.lastVerifiedAt!)}</span></div><div><dt>Source last updated</dt><dd data-testid="source-updated-at">{time(d.order.sourceUpdatedAt)}</dd><span>When the business information changed</span></div><div><dt>Latest refresh attempt</dt><dd data-testid="attempted-at">{time(d.lastAttemptedAt)}</dd><span>All times shown in Central Time</span></div></dl></section>
+      <section className="panel line-panel"><div className="section-heading"><div><h2>Shipment details</h2><p>Quantities shown separately for each product.</p></div><span className="small-label">{d.order.lines.length} line items</span></div><table className="lines-table"><thead><tr><th>Product</th><th>Ordered</th><th>Shipped</th><th>Remaining</th></tr></thead><tbody>{d.order.lines.map(l=><tr key={l.sku}><td><strong>{l.description}</strong><span className="subline">{l.sku}</span></td><td data-label="Ordered">{l.ordered}</td><td data-label="Shipped">{l.shipped}</td><td data-label="Remaining"><span className={l.remaining?'remaining':'complete'}>{l.remaining}</span></td></tr>)}</tbody></table></section>
+      <section className="panel history-panel"><h2>Order history</h2><ol className="timeline">{d.order.history.map((h,i)=><li key={i}><span className="timeline-dot"/><div><strong>{h.status}</strong><p>{h.description}</p></div><time>{time(h.at)}</time></li>)}</ol></section>
+    </>}
+  </>;
+}
+export function SupportView({support:s,reference,busy,investigate,returnToOrder}:{support:Support;reference:string;busy:boolean;investigate:(ref:string)=>void;returnToOrder:(d:Diagnostic)=>void}) {
+  const d=s.diagnostic;
+  if (!d) return <section className="panel empty"><Icon name="support"/><h2>{s.outcome==='forbidden'?'Support access required':'Reference not found'}</h2><p>{s.message}</p>{s.outcome==='forbidden' && <button onClick={()=>investigate(reference)}>Investigate as demo support</button>}<a className="button" href="#/orders">Return to orders</a></section>;
+  return <><section className="panel investigation"><div className="section-heading"><div><p className="eyebrow">RECORDED SOURCE ATTEMPT</p><h2>{d.orderId}</h2><p>{d.accountId} · {d.snapshotUsed?'Last verified information was retained':'No saved order information was available'}</p></div><span className="badge unchecked">Failed refresh</span></div><CopyReference reference={d.reference}/><div className="diagnostic-summary"><Icon name="warning"/><p>{d.summary}</p></div><dl className="diagnostic-grid"><div><dt>Attempted at</dt><dd>{time(d.attemptedAt)}</dd></div><div><dt>Previous verification</dt><dd>{time(d.priorVerifiedAt)}</dd></div><div><dt>Snapshot used</dt><dd>{d.snapshotUsed?'Yes — preserved without changes':'No — no details were invented'}</dd></div><div><dt>Measured duration</dt><dd>{d.durationMs} ms</dd></div><div><dt>Recorded outcome</dt><dd>{d.outcome}</dd></div><div><dt>Revision at attempt</dt><dd>{d.revision}</dd></div></dl><div className="investigation-next"><div><strong>Ready to check again?</strong><p>Restore the source in Demo controls, then return to the dealer order for a new read.</p></div><button className="primary" disabled={busy} onClick={()=>returnToOrder(d)}>Return to dealer order<Icon name="arrow"/></button></div></section><p className="session-note">This record belongs to the current demo session. Recovery keeps it; reset or reload clears it.</p></>;
+}

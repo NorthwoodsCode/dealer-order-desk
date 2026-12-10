@@ -25,15 +25,19 @@ jobs:
       - run: npm ci
       - run: dotnet restore --locked-mode
       - run: npx playwright install --with-deps chromium
-      - run: npm run build && npm run test:e2e
+      - run: npm run verify
         env:
           BUILD_ID: ${{ github.sha }}
+      - run: npm run screenshots
       - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: verification-evidence
           path: |
             artifacts/browser-results.json
+            artifacts/core-tests/
+            artifacts/dealer-order-desk-walkthrough.webm
+            docs/screenshots/
             test-results/
       - uses: actions/configure-pages@v5
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -46,6 +50,7 @@ jobs:
     needs: build
     runs-on: ubuntu-24.04
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
@@ -55,3 +60,19 @@ jobs:
       - name: Deploy tested artifact
         id: deployment
         uses: actions/deploy-pages@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Verify the live deployment
+        run: npm run smoke:live -- "${{ steps.deployment.outputs.page_url }}"
+        env:
+          EXPECTED_BUILD_ID: ${{ github.sha }}
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: live-verification
+          path: artifacts/live-smoke.json

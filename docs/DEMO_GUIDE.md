@@ -1,0 +1,30 @@
+# Two-minute demonstration
+
+Open [Dealer Order Desk](https://northwoodscode.github.io/dealer-order-desk/) in a normal browser with internet access. No local server, SDK, login or installation is required on the presentation device. Wait for Orders, then open **Demo controls → Reset demo**. Close the controls for a clear dealer view.
+
+1. **Open DEMO-1042.** Show the partial shipment: 20 siding panels ordered, 12 shipped, 8 remaining. Explain the separate source-update and verification times.
+2. **Simulate source outage**, then **Refresh status**. The last verified data stays unchanged. Show the warning and its new support reference.
+3. **Investigate as demo support.** The same reference retrieves the actual failed attempt, including snapshot use, timing and duration.
+4. **Restore source**, then **Return to dealer order**. A new read clears the warning; the diagnostic remains in this session's history.
+
+Use **Demo controls → Reset demo** to repeat. Source toggles alone never claim a fresh read. Reload starts a new default Dealer A session and clears references. The `Uncached outage` shortcut demonstrates DEMO-1044 without invented shipment details; it is disabled for Dealer B.
+
+Accurate description: “A React/TypeScript order-status proof of concept with real C# application services running through WebAssembly. The data, identities and upstream source are simulated. Static GitHub Pages hosting does not require an application server.”
+
+## Actual-device checklist — Not run; candidate device required
+
+- [ ] Record device, OS/browser version, date, connection and runtime build ID (Demo controls → Runtime & build information).
+- [ ] Load the live URL on that physical tablet and complete the four actions **twice** after reset.
+- [ ] Rotate landscape/portrait, use touch, Browser Back, search/filter and refresh; confirm readable warnings and no horizontal page overflow.
+- [ ] Reload a direct order hash route and confirm the documented new-session behavior.
+- [ ] Bookmark the URL and test the intended connection or phone hotspot.
+- [ ] Save the five screenshots and recording locally to the tablet; disable networking and verify those **backup files** open. This is not an offline website test.
+- [ ] Charge the device, silence notifications, open/reset the tested build, and recheck after any later deployment.
+
+Sign-off: device ______; OS/browser ______; build ______; connection ______; date ______; tester ______; result ______.
+
+## Backup media
+
+`docs/screenshots/` contains actual Orders, Fresh Order, Cached Order, Unavailable Order and Support Investigation captures. The cached/support captures use the same generated reference; `evidence.json` records it and their build. `npm run screenshots` recaptures from the current assembled artifact at 1180×820 and saves a WebM recording to `artifacts/dealer-order-desk-walkthrough.webm`.
+
+Copy these files to the tablet using your normal file-transfer method and open them there. The recording is an automated workflow capture, not a narration or proof of physical-device testing. For a paced tablet recording, enable the device's screen recorder, perform the four steps above, stop recording, then save and open the video locally. In a backup presentation, identify the images/video as a recording of the working demo.

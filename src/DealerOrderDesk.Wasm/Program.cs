@@ -20,6 +20,9 @@ public static partial class Program
         try
         {
             var input = JsonSerializer.Deserialize(json, BridgeJson.Default.Input) ?? new();
+            if (new[] { input.PersonaId, input.Search, input.Status, input.OrderId, input.Reference, input.Action }
+                .Any(value => value is null || value.Length > 100))
+                throw new ArgumentException("Invalid input.");
             Response response = operation switch
             {
                 "getRuntimeInfo" => new() { Runtime = new(Environment.Version.ToString(), "1.0.0",
@@ -42,14 +45,14 @@ public static partial class Program
     }
 }
 public sealed record RuntimeInfo(string DotnetVersion, string ApplicationVersion, string BuildId, string RunId);
-public sealed record Input
+public sealed class Input
 {
-    public string PersonaId { get; init; } = "";
-    public string Search { get; init; } = "";
-    public string Status { get; init; } = "all";
-    public string OrderId { get; init; } = "";
-    public string Reference { get; init; } = "";
-    public string Action { get; init; } = "";
+    public string PersonaId { get; set; } = "";
+    public string Search { get; set; } = "";
+    public string Status { get; set; } = "all";
+    public string OrderId { get; set; } = "";
+    public string Reference { get; set; } = "";
+    public string Action { get; set; } = "";
 }
 public sealed record Response
 {
