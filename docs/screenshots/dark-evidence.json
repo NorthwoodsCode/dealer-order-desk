@@ -1,0 +1,15 @@
+{
+  "status": "Passed",
+  "theme": "dark",
+  "url": "http://127.0.0.1:46869/dealer-order-desk/",
+  "buildId": "local-769dde4f724e",
+  "viewport": {
+    "width": 1180,
+    "height": 820
+  },
+  "capturedAt": "2026-12-11T01:20:46.338Z",
+  "reference": "DOD-243C0A2E4A7144C8AB5BF20E80530065",
+  "verified": "Dec 10, 7:20:43 PM CST",
+  "recoveredAt": "Dec 10, 7:20:45 PM CST",
+  "sourceUpdated": "Dec 10, 5:20:43 PM CST"
+}

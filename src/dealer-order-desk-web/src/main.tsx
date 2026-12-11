@@ -2,6 +2,7 @@ import { createRoot } from 'react-dom/client';
 import { useEffect, useRef, useState } from 'react';
 import { client, type DemoStatus, type Detail, type Diagnostic, type RuntimeInfo, type Summary, type Support } from './client';
 import { Badge, DetailView, SupportView, Icon, date, time } from './views';
+import { ThemeToggle } from './theme';
 import './styles.css';
 
 type View = {kind:'orders'; orders:Summary[]} | {kind:'detail'; detail:Detail} | {kind:'support'; support:Support} | {kind:'loading'} | {kind:'notice'; message:string};
@@ -90,7 +91,7 @@ function App() {
     <a href="#main-content" className="skip-link" onClick={e=>{e.preventDefault();document.getElementById('main-content')?.focus();}}>Skip to content</a>
     <header className="masthead">
       <div className="brand"><span className="brand-icon"><Icon name="box"/></span><div><strong>Dealer Order Desk</strong><span>Independent demo · fictional data</span></div></div>
-      <div className="identity"><span className="avatar">{demo?.persona.role==='SupportAgent'?'DS':demo?.persona.id==='dealer-b'?'LD':'ND'}</span><div><strong>{demo?.persona.name || 'Demo session'}</strong><span>{demo?.persona.role==='SupportAgent'?'Support workspace':demo?.persona.accounts[0] || 'Starting…'}</span></div></div>
+      <div className="header-actions"><div className="identity"><span className="avatar">{demo?.persona.role==='SupportAgent'?'DS':demo?.persona.id==='dealer-b'?'LD':'ND'}</span><div><strong>{demo?.persona.name || 'Demo session'}</strong><span>{demo?.persona.role==='SupportAgent'?'Support workspace':demo?.persona.accounts[0] || 'Starting…'}</span></div></div><ThemeToggle/></div>
     </header>
     <nav className="nav-bar" aria-label="Main navigation"><a className={isOrders || orderId?'active':''} href="#/orders"><Icon name="box"/>Orders</a>{supportReference && <span className="active"><Icon name="support"/>Support investigation</span>}<span className="nav-note">A clearer view of every order.</span></nav>
     <main id="main-content" tabIndex={-1}>

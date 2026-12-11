@@ -11,9 +11,11 @@ A dealer order-status proof of concept: open an order, simulate a source outage,
 | Release browser tests and GitHub Actions → Pages deployment | No ASP.NET backend on Pages; interop JSON is not REST |
 | Tablet-responsive interface and backup screenshots/recording | Offline PWA and ASP.NET Core/SQLite host are optional and unimplemented |
 
-The interface uses red, near-black and white, informed by [Wausau Supply’s public website](https://www.wausausupply.com/). Its red accent (`#EE3D42`) is paired with a darker action red (`#C42430`) for readable links and white button labels. Amber and green retain their warning/success meanings. This remains an independent demo with an original icon and fictional data.
+The interface uses red, near-black and white, informed by [Wausau Supply’s public website](https://www.wausausupply.com/). Its red accent (`#EE3D42`) is paired with a darker action red (`#C42430`) for readable links and white button labels. Amber and green retain their warning/success meanings. This remains an independent demo with an original icon and fictional data. Use **Dark theme** in the header to switch appearances. The initial theme follows your device; a manual choice is remembered across visits. Switching themes preserves the current order and support session.
 
 ![Orders screen from the running application](docs/screenshots/orders.png)
+
+[Dark orders](docs/screenshots/dark-orders.png) · [Dark support investigation](docs/screenshots/dark-support-investigation.png)
 
 [Fresh order](docs/screenshots/fresh-order.png) · [Cached order](docs/screenshots/cached-order.png) · [Matching support investigation](docs/screenshots/support-investigation.png) · [Uncached outage](docs/screenshots/unavailable-order.png)
 
@@ -47,7 +49,7 @@ The uncompressed static artifact is approximately 8 MB. Actual runtime readiness
 
 The workflow builds/tests pull requests with read-only repository permissions. Only eligible `main` runs configure/upload/deploy Pages. Deployment receives the exact verified static directory, then checks the HTTPS site against the expected commit. Verification artifacts include C# results, browser results, screenshots, recording and live smoke JSON. Select a successful [Actions run](https://github.com/NorthwoodsCode/dealer-order-desk/actions) to download them; the video is not part of the website's startup download.
 
-Each browser session owns its C# memory. Hash navigation keeps that state; reload/reset starts a new predictable session and clears support references. A reference cannot be resolved in another visitor's browser. Source recovery preserves historical diagnostics for the current run. No service worker or persistent browser storage is used, and this project does not modify the existing résumé repository/site.
+Each browser session owns its C# memory. Hash navigation keeps that state; reload/reset starts a new predictable session and clears support references. A reference cannot be resolved in another visitor's browser. Source recovery preserves historical diagnostics for the current run. No service worker or business-data persistence is used. Only the appearance choice is stored, under the isolated `dealer-order-desk:theme` key; blocked storage gracefully falls back to the device theme on reload. Other origin storage and the existing résumé repository/site are untouched.
 
 Physical-tablet and locally saved backup checks remain separate from browser emulation. Use the [device checklist](docs/DEMO_GUIDE.md) before declaring presentation readiness.
 

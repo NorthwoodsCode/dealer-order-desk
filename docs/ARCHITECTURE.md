@@ -43,3 +43,7 @@ The browser host uses the SDK's supported `JSExport` and `dotnet.create()` APIs 
 The optional ASP.NET Core/SQLite host and offline PWA are not implemented. A future server can compose the same services with server-enforced identity and durable storage, but that would need separate HTTP, persistence, concurrency and security verification.
 
 References: [Microsoft .NET browser interop](https://learn.microsoft.com/en-us/aspnet/core/client-side/dotnet-interop/wasm-browser-app?view=aspnetcore-10.0), [GitHub Pages custom workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+
+## Appearance preference
+
+The header’s accessible **Dark theme** toggle switches the CSS theme without rebuilding the React application or restarting C# services. The HTML applies the saved/device preference before the application loads, including startup/error states. With no manual selection, device-theme changes are followed. Only `dealer-order-desk:theme` (`light` or `dark`) is written to localStorage; storage denial is handled, and no business data or other project’s keys are read, changed or cleared. The dark palette includes form controls, tables, cached/unavailable notices and support diagnostics.
