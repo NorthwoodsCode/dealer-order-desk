@@ -1,0 +1,16 @@
+{
+  "status": "Passed",
+  "url": "http://127.0.0.1:45377/dealer-order-desk/",
+  "buildId": "local-dc7d400a13db",
+  "palette": {
+    "header": "rgb(15, 15, 15)",
+    "link": "rgb(196, 36, 48)",
+    "canvas": "rgb(245, 245, 245)",
+    "theme": "#0f0f0f"
+  },
+  "viewports": [
+    "768×1024",
+    "390×844"
+  ],
+  "checkedAt": "2026-12-11T01:04:05.070Z"
+}

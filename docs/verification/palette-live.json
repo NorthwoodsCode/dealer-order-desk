@@ -1,0 +1,16 @@
+{
+  "status": "Passed",
+  "url": "https://northwoodscode.github.io/dealer-order-desk/",
+  "buildId": "07ca60d2db908717bbe715755ead3a3f49cdc92a",
+  "palette": {
+    "header": "rgb(15, 15, 15)",
+    "link": "rgb(196, 36, 48)",
+    "canvas": "rgb(245, 245, 245)",
+    "theme": "#0f0f0f"
+  },
+  "viewports": [
+    "768×1024",
+    "390×844"
+  ],
+  "checkedAt": "2026-12-11T01:09:16.192Z"
+}

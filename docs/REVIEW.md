@@ -32,3 +32,7 @@ Re-reviewed December 10, 2026 (Central Time), after the initial delivery. This a
 | Offline PWA and ASP.NET Core/SQLite | **Not applicable — optional and unimplemented**; no expanded claims |
 
 The corrected application was deployed as `2135c2160be9b536f2cf8b7521779b3e1765b0cd` by [successful workflow 48683373548](https://github.com/NorthwoodsCode/dealer-order-desk/actions/runs/48683373548). That workflow passed the 20 C# tests, all 13 browser tests, screenshot capture and live smoke verification. All three targeted review tests also passed directly against the public HTTPS site in independent browser contexts. See [browser results](verification/review-browser-summary.json), [live smoke evidence](verification/review-actions-live-smoke.json), and `IMPLEMENTATION_STATUS.md`. No additional missing required software feature was identified in this review. This is evidence-based verification, not a guarantee against every possible browser/device defect.
+
+## Subsequent palette correction
+
+The user requested Wausau Supply’s red/black/white palette after this review. That visual update is deployed as `07ca60d2db908717bbe715755ead3a3f49cdc92a`. All 20 C# and 13 browser tests passed again, along with live workflow and rendered-color checks. Current screenshots, artifact and evidence are documented in [implementation status](IMPLEMENTATION_STATUS.md#palette-update); the review results above describe the earlier audit.

@@ -1,0 +1,20 @@
+{
+  "deployedBuildId": "07ca60d2db908717bbe715755ead3a3f49cdc92a",
+  "workflow": "https://github.com/NorthwoodsCode/dealer-order-desk/actions/runs/48687108395",
+  "local": {
+    "startTime": "2026-12-11T00:54:00.365Z",
+    "duration": 34088.176,
+    "expected": 13,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "githubActions": {
+    "startTime": "2026-12-11T01:06:00.253Z",
+    "duration": 26201.306,
+    "expected": 13,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
