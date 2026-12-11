@@ -1,8 +1,18 @@
 # Implementation and verification status
 
-The follow-up [specification re-review](REVIEW.md) records the corrected clipboard feedback, expanded push-trigger coverage, clean setup verification, and additional browser cases. The product-explorer extension is recorded first; the original gates, palette and dark-theme proofs below remain historical.
+The follow-up [specification re-review](REVIEW.md) records the corrected clipboard feedback, expanded push-trigger coverage, clean setup verification, and additional browser cases. The delivery-map revision is recorded first; previous extension records and original gates remain below.
 
-The product explorer deployed and was independently checked on December 11, 2026. Earlier deployment records remain below. This record distinguishes the compiled application, hosted deployment, browser emulation and physical device testing.
+This record distinguishes the compiled application, hosted deployment, browser emulation and physical device testing.
+
+## Delivery progress map
+
+The revised tracking view combines a real geographic background with a clear origin/destination route, compact position marker, checkpoint progress, arrival estimate and verification details. Leaflet loads only on the tracking route. Zoom, fit-route and center-on-vehicle controls support keyboard use. Light/dark desktop, portrait-tablet and phone layouts were inspected with no horizontal overflow. The simulation, road-route and proof-of-delivery boundaries remain explicit. [Behavior and provider details](TRACKING.md#delivery-progress-view).
+
+OpenStreetMap tiles are optional. A failed tile or eight-second timeout switches to an original local SVG diagram. Retrying the background preserves the tracking response and timestamps. Map-provider failure remains separate from order-source and location-feed failures; absent verified positions never receive a marker or percentage.
+
+Local Release build `local-ce4f9df23874` passed strict TypeScript, compilation, 54 C# tests and six formatting tests. The complete browser run passed 38 cases and found an extra advance in the new endpoint test, which tried to click the correctly disabled control after reaching the endpoint. That test now waits for progress and stops at 100%; the corrected case passed against the same artifact, validating all 39 unique browser cases. [Local verification record](verification/delivery-map-browser-summary.json).
+
+The actual geographic provider returned successful tiles during the final visual capture. Desktop 1180×820, tablet 768×1024 and phone 390×844 layouts, both themes, saved positions and forced map failure were checked with no page errors or horizontal overflow. [Visual evidence](verification/delivery-map-visual-check.json) and [map screenshot](screenshots/delivery-progress.png). Browser emulation does not establish physical-device sign-off. Existing walkthrough video backups still show the preceding map and are explicitly identified in the demo guide.
 
 ## Product explorer
 

@@ -13,11 +13,12 @@ const browser=await chromium.launch();
 try {
   const context=await browser.newContext({viewport:{width:1180,height:820}});
   const page=await context.newPage();
-  const errors=[];const assets=[];
+  const errors=[];const assets=[];const mapRequests=[];
+  const isMapTile=url=>new URL(url).origin==='https://tile.openstreetmap.org';
   page.on('pageerror',e=>errors.push(e.message));
-  page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
-  page.on('requestfailed',r=>errors.push(r.url()));
-  page.on('response',r=>assets.push({url:r.url(),status:r.status(),type:r.headers()['content-type']}));
+  page.on('console',m=>{if(m.type()==='error' && !isMapTile(m.location().url || url))errors.push(m.text());});
+  page.on('requestfailed',r=>{if(isMapTile(r.url()))mapRequests.push({url:r.url(),error:r.failure()?.errorText});else errors.push(r.url());});
+  page.on('response',r=>{const record={url:r.url(),status:r.status(),type:r.headers()['content-type']};(isMapTile(r.url())?mapRequests:assets).push(record);});
   const started=Date.now();
   await boot(page,url);
   const readyMs=Date.now()-started;
@@ -40,7 +41,7 @@ try {
   expect(wasm.length).toBeGreaterThan(0);
   for(const asset of assets){expect(asset.url.startsWith(url)).toBe(true);expect(asset.status).toBe(200);if(asset.url.endsWith('.wasm'))expect(asset.type).toContain('application/wasm');if(asset.url.endsWith('.js'))expect(asset.type).toMatch(/javascript/);}
   expect(errors).toEqual([]);
-  const result={status:'Passed',url,...build,runtime,readyMs,checkedAt:new Date().toISOString(),workflow,tracking,journeys,insights,products,wasmAssets:wasm.length,errors};
+  const result={status:'Passed',url,...build,runtime,readyMs,checkedAt:new Date().toISOString(),workflow,tracking,journeys,insights,products,wasmAssets:wasm.length,mapRequests,errors};
   mkdirSync(path.join(root,'artifacts'),{recursive:true});
   writeFileSync(path.join(root,'artifacts/live-smoke.json'),JSON.stringify(result,null,2));
   console.log(JSON.stringify(result,null,2));

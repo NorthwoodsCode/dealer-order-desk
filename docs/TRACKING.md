@@ -1,8 +1,18 @@
 # Simulated delivery tracking
 
-Open **DEMO-1042 → Track shipment** in [Dealer Order Desk](https://northwoodscode.github.io/dealer-order-desk/). The same Release build executes the order and tracking services in C# WebAssembly. No server, credentials, location permission, external map tiles or fleet-provider account is needed for this fictional demonstration.
+Open **DEMO-1042 → Track shipment** in [Dealer Order Desk](https://northwoodscode.github.io/dealer-order-desk/). The same Release build executes the order and tracking services in C# WebAssembly. No application server, API credentials, location permission or fleet-provider account is needed. The street background loads OpenStreetMap tiles; a local route diagram remains available when those tiles fail or take more than eight seconds.
 
-This is **not live GPS, a real WSC vehicle, a carrier integration, a road-navigation map or proof of delivery**. Coordinates, vehicle, route and arrival estimates are fictional. The schematic map is drawn locally from the route returned by C#. It does not represent a verified road route. REST, SQL persistence, production authentication and actual enterprise integrations remain unimplemented.
+This is **not live GPS, a real WSC vehicle, a carrier integration, a road-navigation map or proof of delivery**. Coordinates, vehicle, route and arrival estimates are fictional. Real geography provides context, while the route connects C# checkpoints directly and does not follow verified roads. REST, SQL persistence, production authentication and actual enterprise integrations remain unimplemented.
+
+## Delivery progress view
+
+The map pairs an interactive geographic background with a shipment status panel. It shows dispatch and destination, the current or saved position, checkpoint progress, a simulated arrival window and verification age. **Fit route**, zoom and center-on-vehicle controls support keyboard use; the map supports pan and touch zoom. Scrolling over it does not unexpectedly zoom the map. No driver identity, traffic, stops, driving distance or proof of delivery is invented.
+
+Progress is `routeIndex / (route.length - 1) × 100`, rounded to a whole percent. It represents the six-point simulation, not distance traveled, percentage of an order delivered or a delivery guarantee. The final checkpoint says **Endpoint reached · delivery unconfirmed**. Without a verified position, progress is **Unavailable** and no vehicle marker is rendered. Saved positions retain their checkpoint, coordinates and estimate, use amber styling and are explicitly labeled.
+
+Leaflet 1.9.4 loads on demand on the tracking route. OpenStreetMap supplies only the geographic tile background; no order, account or shipment identifiers are sent to it. Tile requests expose the requested map area and normal browser network metadata. Visible attribution, the standard HTTPS tile URL, normal browser caching and referrer behavior follow the [OSM tile policy](https://operations.osmfoundation.org/policies/tiles/). No tile prefetch, bulk download or offline tile cache is implemented. The offline fallback is original SVG geometry, not a copy of map tiles. A production deployment should select a suitable map provider and service agreement.
+
+A failed geographic background does not fail the tracking feed or alter verification. **Retry map** reloads only the background and does not perform a location check. The live verification records third-party tile responses separately from application assets, preserving strict checks on all application requests.
 
 ## Customer journey
 
@@ -31,7 +41,7 @@ The existing **Presenter tools → Simulate source outage** affects the order so
 - Locations more than one minute old are not accepted as current. A packet with an older sequence or observation time cannot replace a newer saved location. Availability failures, timeout, stale packets or out-of-order packets can retain the last verified snapshot with a warning. Invalid or unexpected responses do not return a saved location as successful fallback.
 - A failure reference resolves through the existing support service. Its diagnostic includes `kind: tracking`, shipment identity, actual attempt time, duration, outcome, previous verification and whether a saved location was returned. Recovery preserves prior diagnostics for the session.
 - Session, persona, scenario and read-sequence guards prevent outdated asynchronous reads from committing. Tracking scenario changes use their own revision, independently of the order-source control.
-- React renders the C# results. It projects coordinates into the SVG for display; it does not generate locations, arrival estimates, shipment quantities or diagnostic references. Polling pauses while the document is hidden and ends on navigation. On return to a visible tracking page, a new read checks the latest position. Turning auto-refresh off pauses checks, not the simulated vehicle's clock.
+- React renders the C# results through Leaflet or the offline SVG diagram; it does not generate locations, arrival estimates, shipment quantities or diagnostic references. Polling pauses while the document is hidden and ends on navigation. On return to a visible tracking page, a new read checks the latest position. Turning auto-refresh off pauses checks, not the simulated vehicle's clock.
 - The screen separately shows **Location reported**, **Location last verified**, and **Latest location check**. If a displayed location ages beyond one minute between checks, it is labeled as old even without a new source request. The saved estimate remains explicitly qualified.
 
 The JSON dispatcher adds `getTracking` with `{ "orderId": "DEMO-1042" }` and `setTrackingScenario` with `{ "orderId": "DEMO-1042", "action": "outage" }`. Other allowed actions are `normal`, `advance` and `uncached`. These are JavaScript/.NET interop operations, **not HTTP endpoints**. Only seeded, account-accessible tracking examples can be controlled.
@@ -49,7 +59,7 @@ npm run preview
 
 Open `http://127.0.0.1:4173/dealer-order-desk/`. `npm run verify` includes the C# tracking tests and browser tracking workflow against the real Release artifact. The browser integration does not mock business responses.
 
-`tests/DealerOrderDesk.Core.Tests/TrackingTests.cs` covers shipped/unassigned contents, timed C# playback, cached/uncached failures, matching support records, recovery, feed independence, account rules, invalid/stale/out-of-order packets, overlapping reads, reset, independent sessions, timeout and cancellation. `tests/e2e/tracking.spec.ts` covers the complete customer/support workflow, actual automatic playback, missing locations, direct reload, account scoping, and dark/light responsive touch layouts. The existing order workflow remains part of the required suite.
+`tests/DealerOrderDesk.Core.Tests/TrackingTests.cs` covers shipped/unassigned contents, timed C# playback, cached/uncached failures, matching support records, recovery, feed independence, account rules, invalid/stale/out-of-order packets, overlapping reads, reset, independent sessions, timeout and cancellation. `tests/e2e/tracking.spec.ts` covers the complete customer/support workflow, actual automatic playback, missing locations, direct reload, account scoping, dark/light responsive touch layouts, map controls, checkpoint progress, endpoint semantics and tile failure/retry. Map behavior tests substitute a deterministic image response for tiles; C# business responses remain real. Separate visual/live checks exercise the actual geographic provider. The existing order workflow remains part of the required suite.
 
 ```bash
 npm run screenshots

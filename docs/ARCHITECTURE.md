@@ -54,7 +54,9 @@ The header’s accessible **Dark theme** toggle switches the CSS theme without r
 
 The user-authorized tracking extension adds a fourth hash route, `#/orders/DEMO-1042/tracking`, without introducing a backend dependency. `DemoComposition.CreateSession` composes the order and tracking services with the same C# session store and clock. Tracking has its own source availability, scenario revision, read sequences and account/shipment-keyed snapshots. Reset creates a new shared session, invalidating pending reads in both services. Support diagnostics identify their kind and shipment so the support view can return to the correct workflow.
 
-The route, vehicle, coordinates and arrival window are fictional. The browser's SVG only projects the C# coordinates; C# generates and validates location updates and derives shipped/unassigned contents. See [the tracking design and verification](TRACKING.md) for freshness, failure, playback, account-scoping and production integration boundaries.
+`ShipmentMap` dynamically imports Leaflet for geographic context and renders C# route points and the accepted position as overlays. The only third-party runtime dependency is the optional OpenStreetMap tile background. Failure or an eight-second loading timeout switches to local SVG geometry; map retries never invoke a tracking read. An effect disposes the map, resize observer and loading timer on route/run changes or navigation. The side panel derives checkpoint playback progress from the accepted route index and preserves saved/unknown states. [Map behavior and provider attribution](TRACKING.md#delivery-progress-view).
+
+The route, vehicle, coordinates and arrival window are fictional. The map overlays and fallback diagram project the C# coordinates; C# generates and validates location updates and derives shipped/unassigned contents. See [the tracking design and verification](TRACKING.md) for freshness, failure, playback, account-scoping and production integration boundaries.
 
 ## Customer journeys and presentation state
 

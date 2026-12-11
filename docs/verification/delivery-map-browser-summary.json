@@ -1,0 +1,135 @@
+{
+  "buildId": "local-ce4f9df23874",
+  "checkedAt": "2026-12-11T22:49:41.250Z",
+  "core": {
+    "passed": 54,
+    "failed": 0
+  },
+  "formatting": {
+    "passed": 6,
+    "failed": 0
+  },
+  "typecheck": "Passed",
+  "releaseBuild": "Passed",
+  "browser": {
+    "initial": {
+      "startTime": "2026-12-11T22:44:52.784Z",
+      "duration": 213218,
+      "expected": 38,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0
+    },
+    "correction": "Endpoint test now waits for observed progress and stops at 100%; the initial version attempted to click the correctly disabled advance control.",
+    "correctedCase": {
+      "startTime": "2026-12-11T22:48:56.473Z",
+      "duration": 8305.921999999999,
+      "expected": 1,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "uniqueCasesVerified": 39
+  },
+  "visual": {
+    "url": "http://127.0.0.1:35585/dealer-order-desk/",
+    "buildId": "local-ce4f9df23874",
+    "builtAt": "2026-12-11T22:44:21.308Z",
+    "checkedAt": "2026-12-11T22:48:04.596Z",
+    "layouts": [
+      {
+        "name": "delivery-progress",
+        "width": 1180,
+        "height": 820,
+        "overflow": false,
+        "mapState": "ready"
+      },
+      {
+        "name": "dark-delivery-progress",
+        "width": 1180,
+        "height": 820,
+        "overflow": false,
+        "mapState": "ready"
+      },
+      {
+        "name": "delivery-progress-tablet",
+        "width": 768,
+        "height": 1024,
+        "overflow": false,
+        "mapState": "ready"
+      },
+      {
+        "name": "delivery-progress-phone",
+        "width": 390,
+        "height": 844,
+        "overflow": false,
+        "mapState": "ready"
+      },
+      {
+        "name": "delivery-progress-saved",
+        "width": 1180,
+        "height": 820,
+        "overflow": false,
+        "mapState": "ready"
+      },
+      {
+        "name": "delivery-progress-offline",
+        "width": 1180,
+        "height": 820,
+        "overflow": false,
+        "mapState": "unavailable"
+      }
+    ],
+    "tiles": [
+      {
+        "url": "https://tile.openstreetmap.org/10/256/369.png",
+        "status": 200
+      },
+      {
+        "url": "https://tile.openstreetmap.org/10/256/368.png",
+        "status": 200
+      },
+      {
+        "url": "https://tile.openstreetmap.org/10/257/370.png",
+        "status": 200
+      },
+      {
+        "url": "https://tile.openstreetmap.org/10/257/369.png",
+        "status": 200
+      },
+      {
+        "url": "https://tile.openstreetmap.org/10/257/368.png",
+        "status": 200
+      },
+      {
+        "url": "https://tile.openstreetmap.org/10/256/370.png",
+        "status": 200
+      },
+      {
+        "url": "https://tile.openstreetmap.org/10/255/368.png",
+        "status": 200
+      },
+      {
+        "url": "https://tile.openstreetmap.org/10/258/369.png",
+        "status": 200
+      },
+      {
+        "url": "https://tile.openstreetmap.org/10/258/368.png",
+        "status": 200
+      },
+      {
+        "url": "https://tile.openstreetmap.org/10/255/369.png",
+        "status": 200
+      },
+      {
+        "url": "https://tile.openstreetmap.org/10/258/370.png",
+        "status": 200
+      },
+      {
+        "url": "https://tile.openstreetmap.org/10/255/370.png",
+        "status": 200
+      }
+    ],
+    "errors": []
+  }
+}

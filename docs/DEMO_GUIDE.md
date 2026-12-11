@@ -31,7 +31,7 @@ Copy these files to the tablet using your normal file-transfer method and open t
 
 A local H.264 backup is also available at `artifacts/dealer-order-desk-walkthrough.mp4`. It shows the actual automated capture slowed 4×; it does not represent real-time interaction speed. It is separate from the site's download and the reproducible WebM capture command.
 
-The current screenshots and WebM come from the tested product-explorer deployment `a79c047`, including 3D/configuration, session/business metrics, guided journeys, tracking and both appearances. The MP4 was refreshed from that WebM on December 11, 2026 and checked by decoding the complete file. This verifies the local media file; the actual-device checklist above still needs to be completed on the presentation tablet.
+The existing walkthrough WebM/MP4 and earlier screenshots come from the tested product-explorer deployment `a79c047`, including 3D/configuration, session/business metrics, guided journeys, tracking and both appearances. They show the earlier schematic tracking map. The separate `delivery-progress*.png` and `dark-delivery-progress.png` screenshots show the geographic map revision; `node scripts/capture-delivery.mjs` refreshes those from the local release artifact, or accepts a deployed base URL. The MP4 was checked by decoding the complete file. This verifies the local media file; the actual-device checklist above still needs to be completed on the presentation tablet.
 
 ### Light and dark appearance
 
@@ -47,6 +47,8 @@ After the order walkthrough, open **DEMO-1042 → Track shipment**. This extra s
 4. Follow **Investigate as demo support**, show the actual tracking failure reference, return to tracking, and select **Restore tracking feed**.
 
 Use **Uncached tracking outage** to show the separate case with no known vehicle position. Reaching the route endpoint does not confirm delivery. The [tracking guide](TRACKING.md) includes the customer story, precise behavior, tests and future real-provider requirements.
+
+In **Delivery progress**, show the real geographic context, **Fit route**, zoom and center-on-vehicle controls, then connect the marker to the checkpoint and arrival details beside it. Explain that percentage progress follows simulated checkpoints rather than driving distance. The fictional line does not follow a computed road itinerary. If map tiles are unavailable, use the offline diagram and its unchanged shipment information; **Retry map** affects only geographic rendering.
 
 ## Optional guided customer journeys
 

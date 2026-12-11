@@ -49,9 +49,11 @@ Published and verified: **54 C# tests, six time-formatting tests and all 37 brow
 
 Open **DEMO-1042 → Track shipment**. Follow a fictional vehicle on an illustrative map, advance its location, simulate a tracking outage, investigate its reference, then restore the tracking feed. The 12 shipped siding panels are assigned to SHIP-1042-A; the eight unshipped panels have no vehicle position or arrival estimate. C# produces the playback, timestamps and estimated arrival window. React displays the results, with automatic checks every 15 seconds while the tracking page is visible.
 
-**This is simulated delivery tracking, not live GPS or a WSC/carrier integration.** The route and arrival window are fictional; vehicle position does not prove delivery. The Pages demo uses no external map service, location permission or API credentials. Order-source and tracking-feed outages are independent. See the [customer walkthrough, architecture and tests](docs/TRACKING.md).
+The **Delivery progress** panel pairs a pannable OpenStreetMap background with current/saved position, checkpoint progress, origin/destination, arrival estimate and verification age. Zoom, fit-route and center-on-vehicle controls support keyboard use. If geographic tiles fail, a local diagram preserves the route and shipment context; retrying the map does not change tracking data.
 
-[Tracking map](docs/screenshots/tracking.png) · [Tracking outage](docs/screenshots/tracking-outage.png) · [Tracking support](docs/screenshots/tracking-support.png) · [Dark tracking map](docs/screenshots/dark-tracking.png)
+**This is simulated delivery tracking, not live GPS or a WSC/carrier integration.** The route and arrival window are fictional; vehicle position does not prove delivery. The route connects checkpoints directly rather than calculating a road itinerary. OpenStreetMap provides geographic tiles without API credentials or location permission. Order-source, tracking-feed and map-background failures are independent. See the [customer walkthrough, architecture and tests](docs/TRACKING.md).
+
+[Delivery progress](docs/screenshots/delivery-progress.png) · [Saved position](docs/screenshots/delivery-progress-saved.png) · [Offline diagram](docs/screenshots/delivery-progress-offline.png) · [Dark delivery map](docs/screenshots/dark-delivery-progress.png)
 
 ## Alignment with the Customer Solutions Developer role
 
