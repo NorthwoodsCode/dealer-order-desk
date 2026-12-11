@@ -35,6 +35,8 @@ Open [Portal insights](https://northwoodscode.github.io/dealer-order-desk/#/insi
 
 **This demo session** measures actual interactions with simulated sources. **Fictional business example** calculates population/support/delivery metrics from inspectable example records: 60% adoption, 75% positive feedback, nine contacts per 100 orders and 80% arrival-estimate accuracy. These are fictional illustrations, not Wausau results or targets. Use the guided measurement walkthrough, feed/age filters and JSON evidence download to explain how a decision follows from the data. [Definitions, examples and walkthrough](docs/PORTAL_INSIGHTS.md).
 
+Published and verified: **47 C# tests, six time-formatting tests and 30 browser tests** passed locally and in GitHub Actions. Hosted and independent live checks also passed the metrics walkthrough. [Deployment evidence](docs/IMPLEMENTATION_STATUS.md#portal-insights).
+
 ## Delivery tracking example
 
 Open **DEMO-1042 → Track shipment**. Follow a fictional vehicle on an illustrative map, advance its location, simulate a tracking outage, investigate its reference, then restore the tracking feed. The 12 shipped siding panels are assigned to SHIP-1042-A; the eight unshipped panels have no vehicle position or arrival estimate. C# produces the playback, timestamps and estimated arrival window. React displays the results, with automatic checks every 15 seconds while the tracking page is visible.

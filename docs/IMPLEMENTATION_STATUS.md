@@ -2,7 +2,7 @@
 
 The follow-up [specification re-review](REVIEW.md) records the corrected clipboard feedback, expanded push-trigger coverage, clean setup verification, and additional browser cases. The portal-insights extension is recorded first; the original gates, palette and dark-theme proofs below remain historical.
 
-Deployment observed on December 10, 2026 (Central Time); delivery evidence and backup media finalized December 11. This record distinguishes the compiled application, hosted deployment, browser emulation and physical device testing.
+Portal insights deployed and independently checked on December 11, 2026. Earlier deployment records remain below. This record distinguishes the compiled application, hosted deployment, browser emulation and physical device testing.
 
 ## Portal insights
 
@@ -12,7 +12,13 @@ The new **Portal insights** route demonstrates ten related measures across deale
 
 Final local build `local-4a9af123dc23` passed **47 C# tests, six time-formatting tests and all 30 browser cases**, strict TypeScript and Release compilation through one complete `npm run verify`. No browser cases were skipped or flaky. The new cases cover arithmetic, account scope, cancellation, observed recovery, the full metrics walkthrough, download, filters, settled searches, reset/reload, keyboard use and responsive themes. [Recorded results](verification/insights-browser-summary.json).
 
-Light/dark session and example screenshots were captured from that build. Desktop (1180×820), portrait tablet (768×1024) and narrow phone (390×844) views were visually inspected with no page-level horizontal overflow. These are browser checks, not physical-device sign-off. Publication verification is pending.
+Light/dark session and example screenshots were captured from that build. Desktop (1180×820), portrait tablet (768×1024) and narrow phone (390×844) views were visually inspected with no page-level horizontal overflow. These are browser checks, not physical-device sign-off.
+
+[Insights workflow 48840304284](https://github.com/NorthwoodsCode/dealer-order-desk/actions/runs/48840304284) successfully built, tested, captured and deployed commit `153a0677e93c910d3068e5d18da551d0ce8bed88` on its first attempt. Hosted verification passed **47 C# tests, six time-formatting tests and all 30 browser cases**, strict TypeScript and Release compilation. The browser suite took 74.3 seconds, with no skipped or flaky cases.
+
+Both the [Actions live check](verification/insights-actions-live-smoke.json) and [independent public-browser check](verification/insights-independent-live-smoke.json) passed order/tracking workflows, all four guided journeys, the session metrics walkthrough and calculated business examples, expected build ID, real .NET runtime, direct-order reload and asset MIME checks, with zero console/request errors. Each observed 28 WebAssembly asset responses across initial load and reload.
+
+The downloaded Pages artifact, extracted directory and deployable ZIP contain the same 25 files, verified byte for byte. Light/dark screenshots and the WebM recording match the hosted capture. The 84.76-second H.264 MP4 backup was refreshed from that recording, slowed 4×, and fully decoded without errors. The backup media and artifact checksum are recorded in the [verification summary](verification/insights-browser-summary.json). The slide deck remains an archived earlier interface.
 
 ## Customer-interface update (historical)
 
@@ -51,15 +57,15 @@ Single-run startup-to-Orders observations were 1,209 ms on the GitHub runner and
 | Node / npm | 24.24.0 / 11.21.3 |
 | React / Vite / TypeScript | 19.3.1 / 8.4.2 / 5.9.3 |
 | Playwright / Chromium | 1.66.0 / 160.0.8195.19 |
-| Local application build | `local-1cc37ef47b65` — local results and targeted browser rerun described above |
-| Deployed application commit | `5048dbccfbb2b72bf01109c0e433cb4940783fff` |
-| Deployable static directory | `artifacts/ux-deployed-pages/` — exact tested/uploaded Pages artifact downloaded from customer-interface Actions; `artifacts/pages/` retains the local build |
+| Local application build | `local-4a9af123dc23` — all 47 core, six formatting and 30 browser cases passed |
+| Deployed application commit | `153a0677e93c910d3068e5d18da551d0ce8bed88` |
+| Deployable static directory | `artifacts/insights-deployed-pages/` — exact tested/uploaded Pages artifact downloaded from Insights Actions; `artifacts/pages/` retains the local build |
 | Deployable ZIP | `artifacts/dealer-order-desk-deployed.zip` with adjacent SHA-256 file |
-| Core results | Local: `artifacts/core-tests/core.trx`; hosted: `artifacts/ux-actions/verification-evidence/artifacts/core-tests/core.trx` |
-| Browser results | Local: `artifacts/browser-results.json`; hosted: `artifacts/ux-actions/verification-evidence/artifacts/browser-results.json` |
+| Core results | Local: `artifacts/core-tests/core.trx`; hosted: `artifacts/insights-actions/verification-evidence/artifacts/core-tests/core.trx` |
+| Browser results | Local: `artifacts/browser-results.json`; hosted: `artifacts/insights-actions/verification-evidence/artifacts/browser-results.json` |
 | Screenshots and capture provenance | `docs/screenshots/`, including `evidence.json` (light) and `dark-evidence.json` (dark) |
 | Automated recording | `artifacts/dealer-order-desk-walkthrough.webm`; local H.264 MP4 backup also prepared, slowed 4× for easier viewing |
-| Live results | `docs/verification/ux-actions-live-smoke.json`, `ux-independent-live-smoke.json`, and `ux-browser-summary.json`; earlier records retained separately |
+| Live results | `docs/verification/insights-actions-live-smoke.json`, `insights-independent-live-smoke.json`, and `insights-browser-summary.json`; earlier records retained separately |
 
 Local build/test environment: Linux, isolated temporary .NET/Node/browser installations, static loopback server at `/dealer-order-desk/`. Restricted-environment MSBuild process communication required running the build outside the sandbox. No such workaround is required in the GitHub-hosted Ubuntu workflow.
 

@@ -1,0 +1,62 @@
+{
+  "status": "Passed",
+  "url": "https://northwoodscode.github.io/dealer-order-desk/",
+  "buildId": "153a0677e93c910d3068e5d18da551d0ce8bed88",
+  "builtAt": "2026-12-11T17:49:50.543Z",
+  "runtime": "Connected · .NET 10.0.16",
+  "readyMs": 1099,
+  "checkedAt": "2026-12-11T17:52:50.947Z",
+  "workflow": {
+    "reference": "DOD-F7C353257C5E43E4B72DE5E7B015EB8A",
+    "verified": "Dec 11, 11:52:41 AM CST",
+    "recoveredAt": "Dec 11, 11:52:42 AM CST",
+    "sourceUpdated": "Dec 11, 9:52:41 AM CST"
+  },
+  "tracking": {
+    "initial": "44.62,-89.83",
+    "position": "44.66,-89.78",
+    "reported": "2026-12-11T17:52:43.73+00:00",
+    "verified": "2026-12-11T17:52:43.93+00:00",
+    "recovered": "2026-12-11T17:52:44.912+00:00",
+    "reference": "DOD-DEBCC21B066040DC8F75540ED21B7194",
+    "orderVerified": "Dec 11, 11:52:43 AM CST",
+    "shipment": "SHIP-1042-A"
+  },
+  "journeys": [
+    {
+      "scenario": "partial",
+      "result": "verified order loaded"
+    },
+    {
+      "scenario": "saved",
+      "reference": "DOD-A79448E17AE24116AFFFB5B0DF149F0F",
+      "result": "matching diagnostic and recovery verified"
+    },
+    {
+      "scenario": "unavailable",
+      "reference": "DOD-E3C371C42BE54A0B9BF9A26DD4D947BC",
+      "result": "matching diagnostic and recovery verified"
+    },
+    {
+      "scenario": "delivery",
+      "reference": "DOD-55130B0BE1D54101A666F13D22BF7E66",
+      "result": "matching diagnostic and recovery verified"
+    }
+  ],
+  "insights": {
+    "session": {
+      "verification": "66.7%",
+      "answers": "100%",
+      "recovery": "0.7 seconds"
+    },
+    "example": {
+      "adoption": "60%",
+      "answers": "75%",
+      "verification": "80%",
+      "arrival": "80%"
+    },
+    "result": "Live workflow, feedback, recovery and calculated fictional examples verified"
+  },
+  "wasmAssets": 28,
+  "errors": []
+}

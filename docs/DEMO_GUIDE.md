@@ -31,7 +31,7 @@ Copy these files to the tablet using your normal file-transfer method and open t
 
 A local H.264 backup is also available at `artifacts/dealer-order-desk-walkthrough.mp4`. It shows the actual automated capture slowed 4×; it does not represent real-time interaction speed. It is separate from the site's download and the reproducible WebM capture command.
 
-The current screenshots and WebM come from the tested customer-interface deployment `5048dbc`, including guided journeys, tracking and both appearances. The MP4 was refreshed from that WebM on December 11, 2026 and checked by decoding the complete file. This verifies the local media file; the actual-device checklist above still needs to be completed on the presentation tablet.
+The current screenshots and WebM come from the tested Insights deployment `153a067`, including session/business metrics, guided journeys, tracking and both appearances. The MP4 was refreshed from that WebM on December 11, 2026 and checked by decoding the complete file. This verifies the local media file; the actual-device checklist above still needs to be completed on the presentation tablet.
 
 ### Light and dark appearance
 
