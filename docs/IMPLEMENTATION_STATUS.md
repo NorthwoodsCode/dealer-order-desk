@@ -1,6 +1,6 @@
 # Implementation and verification status
 
-The follow-up [specification re-review](REVIEW.md) records the corrected clipboard feedback, expanded push-trigger coverage, clean setup verification, and additional browser cases. The current results below include the subsequent red/black/white palette update requested by the user; the earlier G0 and review proofs remain historical.
+The follow-up [specification re-review](REVIEW.md) records the corrected clipboard feedback, expanded push-trigger coverage, clean setup verification, and additional browser cases. The current results below include the subsequent palette and dark-theme updates requested by the user; the earlier G0 and review proofs remain historical.
 
 Observed on December 10, 2026. This record distinguishes the compiled application, hosted deployment, browser emulation and physical device testing.
 
@@ -13,15 +13,15 @@ Observed on December 10, 2026. This record distinguishes the compiled applicatio
 | Node / npm | 24.24.0 / 11.21.3 |
 | React / Vite / TypeScript | 19.3.1 / 8.4.2 / 5.9.3 |
 | Playwright / Chromium | 1.66.0 / 160.0.8195.19 |
-| Local final application build | `local-dc7d400a13db` |
-| Deployed application commit | `07ca60d2db908717bbe715755ead3a3f49cdc92a` |
+| Local final application build | `local-769dde4f724e` |
+| Deployed application commit | `24db4545f94eb678249fff9e6b5cd71773966d4b` |
 | Deployable static directory | `artifacts/pages/` — exact tested/uploaded Pages artifact downloaded from the successful Actions run; original local build preserved in `artifacts/local-pages/` |
 | Deployable ZIP | `artifacts/dealer-order-desk-deployed.zip` with adjacent SHA-256 file |
 | Core results | `artifacts/core-tests/core.trx` |
 | Browser results | `artifacts/browser-results.json` |
-| Screenshots and capture provenance | `docs/screenshots/`, including `evidence.json` |
+| Screenshots and capture provenance | `docs/screenshots/`, including `evidence.json` (light) and `dark-evidence.json` (dark) |
 | Automated recording | `artifacts/dealer-order-desk-walkthrough.webm`; local H.264 MP4 backup also prepared, slowed 4× for easier viewing |
-| Live results | `docs/verification/palette-actions-live-smoke.json`, `palette-independent-live-smoke.json`, `palette-browser-summary.json`, and `palette-live.json`; original delivery/review records retained separately |
+| Live results | `docs/verification/theme-actions-live-smoke.json` and `theme-browser-summary.json`; original delivery/review/palette records retained separately |
 
 Local build/test environment: Linux, isolated temporary .NET/Node/browser installations, static loopback server at `/dealer-order-desk/`. Restricted-environment MSBuild process communication required running the build outside the sandbox. No such workaround is required in the GitHub-hosted Ubuntu workflow.
 
@@ -32,17 +32,17 @@ Local build/test environment: Linux, isolated temporary .NET/Node/browser instal
 | G0 / B1 foundation | **Passed** locally and on Pages | Commit `964b3bba32ef574e02c058d789d0762d2d3f990e`: React read DEMO-1042 through C#, toggled the actual C# source and received an unchanged saved fallback. Live Chromium observed .NET 10.0.16 and 14 WASM assets. [G0 workflow](https://github.com/NorthwoodsCode/dealer-order-desk/actions/runs/48651951316) |
 | G1 / C1–C8 | **Passed** | 20 xUnit cases; `npm run test:core`. Includes exact fixtures, ownership, fallback/history, no invented uncached details, invalid inputs, cancellation/timeout, same-order sequencing, reset/persona/scenario invalidation |
 | Strict TypeScript / Release assembly | **Passed** | `npm run verify`; source-generated serialization exercised after trimming |
-| G2 / B1–B8 | **Passed** | `npm run verify`; 13 Playwright tests passed in 34.1 s locally against build `local-dc7d400a13db`, including four touch viewports |
+| G2 / B1–B8 | **Passed** | `npm run verify`; 16 Playwright tests passed in 53.4 s locally against build `local-769dde4f724e`, including four touch viewports |
 | Screenshots / recording | **Passed** | `npm run screenshots`, actual workflow; cached/support references match in capture evidence |
-| G3 / D1–D2 completed interface | **Passed** | [Palette workflow 48687108395](https://github.com/NorthwoodsCode/dealer-order-desk/actions/runs/48687108395) built, tested, captured, uploaded and deployed commit `07ca60d`. Its live smoke passed at 01:07 UTC Dec 11 (Dec 10 Central Time), including matching build, full C# workflow, direct-route reload and correct asset MIME types, with zero console/request errors. An independent HTTPS smoke and rendered-color/layout check also passed |
-| D3 résumé preservation | **Passed** | Only the separate `NorthwoodsCode/dealer-order-desk` repository/environment was modified; no persistent origin storage or service worker operations |
+| G3 / D1–D2 completed interface | **Passed** | [Dark-theme workflow 48689472738](https://github.com/NorthwoodsCode/dealer-order-desk/actions/runs/48689472738) built, tested, captured, uploaded and deployed commit `24db454`. Its live smoke passed at 01:24 UTC Dec 11 (Dec 10 Central Time), including matching build, full C# workflow, direct-route reload and correct asset MIME types, with zero console/request errors |
+| D3 résumé preservation | **Passed** | Only the separate `NorthwoodsCode/dealer-order-desk` repository/environment was modified; only the isolated appearance key `dealer-order-desk:theme` is persisted; no other origin storage or service worker operations |
 | G4 / T1 physical tablet walkthrough | **Not run** | Candidate device required; browser emulation is not physical-device evidence |
 | G4 / T2 local backup on tablet | **Not run** | Media exists locally; candidate must transfer and open it on the device |
 | Offline PWA / separate ASP.NET Core–SQLite host | **Not applicable** | Unselected optional extensions, not implemented or claimed |
 
-Tested layouts: 1180×820 and 1024×768 landscape, 768×1024 portrait, and 390×844 narrow; touch emulation, rotation, clipboard rejection, visible controls and no page-level overflow. All five landscape captures and additional portrait/narrow captures were visually inspected. Public screenshots were refreshed from the successful Actions artifact, so their capture metadata identifies the deployed commit. Core tests use a manual UTC clock and controlled asynchronous sources; the bounded-timeout test also verifies actual timer cancellation. No business responses are intercepted in browser tests.
+Tested layouts: 1180×820 and 1024×768 landscape, 768×1024 portrait, and 390×844 narrow; touch emulation, rotation, clipboard rejection, visible controls and no page-level overflow. All five landscape captures and additional portrait/narrow captures were visually inspected. Light screenshots were refreshed from the successful Actions artifact; dark screenshots were captured from the public HTTPS application. Both capture records identify the deployed commit. Core tests use a manual UTC clock and controlled asynchronous sources; the bounded-timeout test also verifies actual timer cancellation. No business responses are intercepted in browser tests.
 
-Original delivery single-run timing: local C# handshake 666 ms; live startup-to-Orders 844 ms on the GitHub runner and 4,444 ms from the independent local browser. These are environment-specific observations, not device or network guarantees. Live smoke loaded 14 WASM assets per startup (28 across its initial navigation and reload). The palette deployment startup-to-Orders took 1,407 ms on its GitHub runner and 3,010 ms in the independent browser check.
+Original delivery single-run timing: local C# handshake 666 ms; live startup-to-Orders 844 ms on the GitHub runner and 4,444 ms from the independent local browser. These are environment-specific observations, not device or network guarantees. Live smoke loaded 14 WASM assets per startup (28 across its initial navigation and reload). The palette deployment startup-to-Orders took 1,407 ms on its GitHub runner and 3,010 ms in the independent browser check. The dark-theme deployment measured 1,287 ms on its GitHub runner.
 
 Live URL: **https://northwoodscode.github.io/dealer-order-desk/**. Repository: **https://github.com/NorthwoodsCode/dealer-order-desk**. The subsequent evidence/documentation-only commit does not change the deployed application; its CI skip preserves the verified application build ID above.
 
@@ -64,3 +64,9 @@ The header, active navigation, buttons, links, focus rings, timeline, favicon an
 ## Remaining candidate action
 
 Complete and sign the [physical-tablet and backup checklist](DEMO_GUIDE.md). Do not call the project physically tablet-verified or reliably offline-capable before the corresponding checks actually run.
+
+## Dark theme
+
+The header now includes a keyboard-accessible **Dark theme** toggle with an announced pressed state. It follows the device preference until a manual selection, then remembers that choice across reloads. The preference is applied before app rendering, and switching appearances leaves the C# session, saved verification and diagnostic reference intact. If storage is blocked, the toggle still works and reload uses the device setting. The preference key is isolated from other projects.
+
+The dark palette covers tables, fields, native controls, notices, status badges, diagnostics, loading and startup errors. Three additional browser tests cover system changes, keyboard interaction, persistence, unrelated-storage preservation, denied storage/runtime failure, the full dark workflow, text contrast and touch layouts. Local and Actions verification passed all 20 C# and 16 browser cases. Dark screenshots include [orders](screenshots/dark-orders.png), [cached order](screenshots/dark-cached-order.png), and [support investigation](screenshots/dark-support-investigation.png).
