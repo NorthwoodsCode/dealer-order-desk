@@ -27,7 +27,7 @@ Use **Explore scenarios** in the navigation to choose one of four customer situa
 
 **Presenter tools** consolidates persona selection, independent order/location simulation settings, reset and actual runtime evidence. It is collapsed by default. Customer information reports the result of actual reads; a normal simulator setting is not a claim that current data was retrieved. The shipment summary precedes the map, verification ages update without changing their timestamps, and arrival windows use readable Central Time ranges with precise details available on demand.
 
-See [the journey and UI guide](docs/CUSTOMER_JOURNEYS.md). The presentation deck remains a dated capture of the earlier interface.
+The update is deployed and verified: 40 C# tests, six time-formatting tests and 27 browser cases passed in GitHub Actions, and both hosted and independent live checks completed all four journeys. See [the journey and UI guide](docs/CUSTOMER_JOURNEYS.md) and [deployment evidence](docs/IMPLEMENTATION_STATUS.md#customer-interface-update). The presentation deck remains a dated capture of the earlier interface.
 
 ## Delivery tracking example
 

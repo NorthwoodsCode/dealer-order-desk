@@ -1,0 +1,48 @@
+{
+  "status": "Passed",
+  "url": "https://northwoodscode.github.io/dealer-order-desk/",
+  "buildId": "5048dbccfbb2b72bf01109c0e433cb4940783fff",
+  "builtAt": "2026-12-11T05:09:06.681Z",
+  "runtime": "Connected · .NET 10.0.16",
+  "readyMs": 2751,
+  "checkedAt": "2026-12-11T05:11:57.020Z",
+  "workflow": {
+    "reference": "DOD-E41DD4D806C84A248CE6F13C4752C549",
+    "verified": "Dec 10, 11:11:47 PM CST",
+    "recoveredAt": "Dec 10, 11:11:48 PM CST",
+    "sourceUpdated": "Dec 10, 9:11:47 PM CST"
+  },
+  "tracking": {
+    "initial": "44.62,-89.83",
+    "position": "44.66,-89.78",
+    "reported": "2026-12-11T05:11:50.077+00:00",
+    "verified": "2026-12-11T05:11:50.278+00:00",
+    "recovered": "2026-12-11T05:11:51.511+00:00",
+    "reference": "DOD-E6E420F6934648B7AD2179A12DC5E6E8",
+    "orderVerified": "Dec 10, 11:11:49 PM CST",
+    "shipment": "SHIP-1042-A"
+  },
+  "journeys": [
+    {
+      "scenario": "partial",
+      "result": "verified order loaded"
+    },
+    {
+      "scenario": "saved",
+      "reference": "DOD-A05C15CC20924163836F373E591D672D",
+      "result": "matching diagnostic and recovery verified"
+    },
+    {
+      "scenario": "unavailable",
+      "reference": "DOD-25FC04AF1EFC43C5B7877AF12BC7F78B",
+      "result": "matching diagnostic and recovery verified"
+    },
+    {
+      "scenario": "delivery",
+      "reference": "DOD-63E39D6CE72048C692B9B4E3918B06EB",
+      "result": "matching diagnostic and recovery verified"
+    }
+  ],
+  "wasmAssets": 28,
+  "errors": []
+}

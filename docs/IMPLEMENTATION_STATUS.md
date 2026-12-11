@@ -2,7 +2,7 @@
 
 The follow-up [specification re-review](REVIEW.md) records the corrected clipboard feedback, expanded push-trigger coverage, clean setup verification, and additional browser cases. The current customer-interface update is recorded first; the original gates, palette and dark-theme proofs below remain historical.
 
-Observed on December 10, 2026. This record distinguishes the compiled application, hosted deployment, browser emulation and physical device testing.
+Deployment observed on December 10, 2026 (Central Time); delivery evidence and backup media finalized December 11. This record distinguishes the compiled application, hosted deployment, browser emulation and physical device testing.
 
 ## Customer-interface update
 
@@ -10,7 +10,13 @@ The five requested enhancements are implemented: shipment contents before the ma
 
 The C# tracking result now carries the freshness cutoff from its existing policy. React formats ages and ranges without advancing verification or moving an estimate. Guide progress observes actual C# results, the expected order/run and matching support reference. It follows a newer successful verification when the dealer reopens an order before an outage. The default Orders route, existing workflow, account scoping, reset behavior, red/black/white palette and dark theme are retained.
 
-Final local build `local-1cc37ef47b65` passed **40 C# tests**, **six time-formatting tests**, strict TypeScript and Release compilation. A combined process ended with signal 143 after reporting 26 passing browser cases, leaving its preview server on the test port. After that process was stopped, a complete standalone run passed 26 browser cases and found one exact-name test locator missing the Back link’s arrow. The corrected navigation test passed separately against the same artifact; no application change was needed. The preceding complete build had passed all 27 browser cases. [Local results and targeted rerun](verification/ux-browser-summary.json). Publication is pending; the artifact table still identifies the previously deployed tracking build.
+Final local build `local-1cc37ef47b65` passed **40 C# tests**, **six time-formatting tests**, strict TypeScript and Release compilation. A combined process ended with signal 143 after reporting 26 passing browser cases, leaving its preview server on the test port. After that process was stopped, a complete standalone run passed 26 browser cases and found one exact-name test locator missing the Back link’s arrow. The corrected navigation test passed separately against the same artifact; no application change was needed. The preceding complete build had passed all 27 browser cases. [Local results, targeted rerun and hosted results](verification/ux-browser-summary.json).
+
+[Customer-interface workflow 48717563705](https://github.com/NorthwoodsCode/dealer-order-desk/actions/runs/48717563705) successfully built, tested, captured and deployed commit `5048dbccfbb2b72bf01109c0e433cb4940783fff`. Its successful rerun passed **40 C# tests, six time-formatting tests and all 27 browser cases**, strict TypeScript and Release compilation. The hosted browser suite took 74.7 seconds, with no skipped or flaky cases. The first attempt stopped during browser dependency installation when the Microsoft package mirror returned HTTP 403; the unchanged rerun completed successfully.
+
+Both the [Actions live check](verification/ux-actions-live-smoke.json) and the [independent public-browser check](verification/ux-independent-live-smoke.json) passed the order and tracking workflows, all four guided journeys, expected build ID, real .NET runtime, direct-order reload and asset MIME checks, with zero console/request errors. Both used the normal smoke script and assertion budget. Single-run startup-to-Orders observations were 1,475 ms on the GitHub runner and 2,751 ms independently; these are environment-specific observations, not performance guarantees. Each check recorded 28 WebAssembly asset responses across initial load and reload. The public build ID was reconfirmed December 11.
+
+The downloaded Pages artifact, extracted directory and deployable ZIP contain the same 25 files, verified byte for byte. Light/dark screenshots and the WebM recording match the hosted capture; the H.264 MP4 backup was refreshed and fully decoded without errors. Its playback is slowed 4× for presentation. The ZIP checksum and media details are in the [verification summary](verification/ux-browser-summary.json).
 
 Desktop, portrait-tablet and narrow-phone captures were visually inspected in light/dark themes. Selected dark scenario text passed 4.5:1 contrast checks with no horizontal page overflow. These are browser/visual checks, not a complete accessibility audit or physical-device sign-off. New screenshots include [scenario cards](screenshots/scenarios.png), [guided recovery](screenshots/journey-saved-complete.png), and [presenter tools](screenshots/presenter-tools.png). The slide deck remains an archived earlier capture.
 
@@ -35,15 +41,15 @@ Single-run startup-to-Orders observations were 1,209 ms on the GitHub runner and
 | Node / npm | 24.24.0 / 11.21.3 |
 | React / Vite / TypeScript | 19.3.1 / 8.4.2 / 5.9.3 |
 | Playwright / Chromium | 1.66.0 / 160.0.8195.19 |
-| Local verified application build | `local-a929d83353b3` |
-| Deployed application commit | `8a53dfbe155668a8ccd4d918e8023b10b10925f9` |
-| Deployable static directory | `artifacts/tracking-deployed-pages/` — exact tested/uploaded Pages artifact downloaded from tracking Actions; `artifacts/pages/` retains the locally verified build |
+| Local application build | `local-1cc37ef47b65` — local results and targeted browser rerun described above |
+| Deployed application commit | `5048dbccfbb2b72bf01109c0e433cb4940783fff` |
+| Deployable static directory | `artifacts/ux-deployed-pages/` — exact tested/uploaded Pages artifact downloaded from customer-interface Actions; `artifacts/pages/` retains the local build |
 | Deployable ZIP | `artifacts/dealer-order-desk-deployed.zip` with adjacent SHA-256 file |
-| Core results | Local: `artifacts/core-tests/core.trx`; hosted: `artifacts/tracking-actions/verification-evidence/artifacts/core-tests/core.trx` |
-| Browser results | Local: `artifacts/browser-results.json`; hosted: `artifacts/tracking-actions/verification-evidence/artifacts/browser-results.json` |
+| Core results | Local: `artifacts/core-tests/core.trx`; hosted: `artifacts/ux-actions/verification-evidence/artifacts/core-tests/core.trx` |
+| Browser results | Local: `artifacts/browser-results.json`; hosted: `artifacts/ux-actions/verification-evidence/artifacts/browser-results.json` |
 | Screenshots and capture provenance | `docs/screenshots/`, including `evidence.json` (light) and `dark-evidence.json` (dark) |
 | Automated recording | `artifacts/dealer-order-desk-walkthrough.webm`; local H.264 MP4 backup also prepared, slowed 4× for easier viewing |
-| Live results | `docs/verification/tracking-actions-live-smoke.json`, `tracking-independent-live-smoke.json`, and `tracking-browser-summary.json`; earlier records retained separately |
+| Live results | `docs/verification/ux-actions-live-smoke.json`, `ux-independent-live-smoke.json`, and `ux-browser-summary.json`; earlier records retained separately |
 
 Local build/test environment: Linux, isolated temporary .NET/Node/browser installations, static loopback server at `/dealer-order-desk/`. Restricted-environment MSBuild process communication required running the build outside the sandbox. No such workaround is required in the GitHub-hosted Ubuntu workflow.
 
