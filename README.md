@@ -2,7 +2,7 @@
 
 A dealer order-status proof of concept: open an order, simulate a source outage, retain its last verified information, investigate the matching support reference, then restore the source and refresh.
 
-[Open the demo](https://northwoodscode.github.io/dealer-order-desk/) · [Build/deployment runs](https://github.com/NorthwoodsCode/dealer-order-desk/actions/workflows/pages.yml) · [Two-minute demo guide](docs/DEMO_GUIDE.md) · [Verification record](docs/IMPLEMENTATION_STATUS.md)
+[Open the demo](https://northwoodscode.github.io/dealer-order-desk/) · [Role alignment](#alignment-with-the-customer-solutions-developer-role) · [Build and run](#build-and-run) · [Build/deployment runs](https://github.com/NorthwoodsCode/dealer-order-desk/actions/workflows/pages.yml) · [Two-minute demo guide](docs/DEMO_GUIDE.md) · [Verification record](docs/IMPLEMENTATION_STATUS.md)
 
 | Real implementation | Simulated or intentionally absent |
 |---|---|
@@ -18,6 +18,66 @@ The interface uses red, near-black and white, informed by [Wausau Supply’s pub
 [Dark orders](docs/screenshots/dark-orders.png) · [Dark support investigation](docs/screenshots/dark-support-investigation.png)
 
 [Fresh order](docs/screenshots/fresh-order.png) · [Cached order](docs/screenshots/cached-order.png) · [Matching support investigation](docs/screenshots/support-investigation.png) · [Uncached outage](docs/screenshots/unavailable-order.png)
+
+## Alignment with the Customer Solutions Developer role
+
+This independent portfolio project addresses the dealer-facing order visibility and support responsibilities in the supplied Wausau Supply Company Customer Solutions Developer posting. Its strongest evidence is working C# and React code, clear communication of uncertain order information, traceable failures, and repeatable testing and delivery. The mapping below explains the relevance of the current implementation; it does not claim that the project implements WSC's platforms or establishes every qualification for the role.
+
+### Responsibilities: what is demonstrated, how, and why
+
+| Role responsibility | How the project addresses it and why it matters | Evidence and current boundary |
+|---|---|---|
+| **E-commerce development** — develop, test and deploy customer-facing enhancements | Searchable, account-scoped order lists and shipment detail views demonstrate a B2B post-order workflow. Last-verified timestamps, explicit outage states, responsive layouts, and light/dark themes help dealers understand the information available to them. | [React interface](src/dealer-order-desk-web/src/main.tsx), [order/support views](src/dealer-order-desk-web/src/views.tsx), and [browser tests](tests/e2e/application.spec.ts). This is an independent interface, not an Optimizely extension, catalog, quoting tool, checkout or order-placement system. |
+| **Integrations** — connect customer platforms to ERP, product, pricing and order systems | The `IOrderSource` boundary feeds shared C# validation and refresh logic. Timeouts, source failure classification, and preserved verified snapshots demonstrate how a customer interface can remain understandable during an upstream failure. | [Source contract](src/DealerOrderDesk.Core/Models.cs) and [application service](src/DealerOrderDesk.Core/OrderDeskService.cs). The source is simulated. There is no actual Infor M3, ION, Dynamics 365, PIM, pricing, middleware or external REST integration. |
+| **Configurator, CPQ and visualization support** | Order/account identity checks, unique SKU checks, quantity validation, and separate source/verification timestamps illustrate attention to data accuracy across system boundaries. Those concepts are relevant when product options and pricing must remain consistent. | [Validation tests](tests/DealerOrderDesk.Core.Tests/WorkflowTests.cs) exercise order data only. EQ, CPQ, configuration rules, pricing calculations and 3D/visualization are not implemented. |
+| **EDI onboarding and maintenance** | Recorded failure references and repeatable troubleshooting scenarios provide a related support pattern for investigating failed exchanges. | No X12 transactions, partner onboarding, EDI mappings, acknowledgments or EDI transport are implemented. This project does not establish EDI experience. |
+| **Customer-facing AI and automation** | The order/support workflow is a concrete customer task that can be explained and tested independently of an AI interface. | No customer-facing agent, LLM integration or AI automation is implemented. AI-assisted development of this repository is distinct from delivering a customer-facing AI feature. |
+| **Production support and root-cause analysis** | Recorded source failures have references tied to the actual attempt, outcome, duration and snapshot use. Support can investigate it, restore the simulated source and verify recovery. This connects a dealer's symptom to inspectable technical evidence. | [Support view](src/dealer-order-desk-web/src/views.tsx), [review findings and fixes](docs/REVIEW.md), and [recovery tests](tests/e2e/application.spec.ts). Diagnostics are limited to the current browser session; this is not a shared production support system or evidence of production incident/on-call experience. |
+| **Quality, security and release management** | Input validation, account/role rules, cancellation and stale-request guards protect the demonstrated workflow. Git, locked dependencies, Release tests, automated deployment and live checks make changes reviewable and reproducible. | [Core tests](tests/DealerOrderDesk.Core.Tests/WorkflowTests.cs), [review tests](tests/e2e/review.spec.ts), and [Pages workflow](.github/workflows/pages.yml). Browser persona checks are not production authentication or authorization. Independent code review, production load testing and adherence to WSC-specific standards require separate evidence. |
+| **Agile delivery with product managers and the architect** | The small dealer-to-support scenario has observable acceptance conditions and a repeatable demo. It provides a concrete way to discuss customer priorities, failure behavior, tradeoffs and completion evidence with technical and non-technical stakeholders. | [Demo guide](docs/DEMO_GUIDE.md) and [verification status](docs/IMPLEMENTATION_STATUS.md). The repository does not establish participation in an actual sprint team, stakeholder-approved backlog or estimation process. |
+| **Vendor and contract-developer collaboration** | A documented source boundary, typed result contracts, setup commands and failure evidence give another developer specific behavior to implement or investigate. This supports handoffs and technical discussions. | [Architecture](docs/ARCHITECTURE.md) and [code walkthrough](docs/CODE_WALKTHROUGH.md). Vendor engagement, contract-developer review and platform knowledge transfer require examples beyond this repository. |
+| **Technical documentation** | Build instructions, architecture, a presenter walkthrough, recorded limitations and verification evidence explain how the application runs and how to reproduce its behavior. This makes the work easier to review and support. | [Architecture](docs/ARCHITECTURE.md), [demo guide](docs/DEMO_GUIDE.md), [review record](docs/REVIEW.md), and [implementation status](docs/IMPLEMENTATION_STATUS.md). These describe the actual application and distinguish simulated and optional capabilities. |
+| **Occasional after-hours support and other assigned work** | A repeatable failure/recovery scenario, deployment evidence and backup presentation material support a discussion of preparation and troubleshooting discipline. | The project does not establish availability for a support rotation, operational response times or experience with additional duties. Those require separate discussion and examples. |
+
+### Technical skills and remaining gaps
+
+| Skill in the posting | Current evidence | What remains |
+|---|---|---|
+| **C#/.NET, JavaScript/TypeScript, HTML/CSS, React** | React 19 and TypeScript render the interface; actual .NET 10 services execute validation, quantities, snapshots and diagnostics through WebAssembly. | The present runtime is the browser. No ASP.NET Core server is implemented. |
+| **Optimizely or comparable B2B commerce** | A working dealer order-status scenario demonstrates relevant workflow design. | No Optimizely or other commercial B2B platform implementation is present. Identify the target product and version before studying its APIs and extension points; study alone is not hands-on experience. |
+| **REST/JSON APIs and SQL** | Typed DTOs and serialized JSON cross the JavaScript/.NET interop boundary. | Interop is not HTTP. The proposed ASP.NET Core REST API and EF Core/SQLite mode are unimplemented, and business data is currently held in memory. |
+| **Azure cloud services** | GitHub Actions builds the app and GitHub Pages hosts its static files. | This does not demonstrate Azure deployment, Azure identity or Azure integration services. |
+| **M3/ION, Dynamics/Power Platform, EDI, configurators and AI/LLM tools** | Failure handling and explicit data contracts provide related integration concepts. The project is AI-assisted. | Actual platform integrations and customer-facing implementations are absent. AI assistance does not establish experience delivering an AI product. |
+
+The most directly relevant next technical extension is the optional REST/SQLite host: it would add real HTTP contracts and durable data access while reusing the existing C# rules. It should be described as implemented only after real HTTP, file-backed SQLite, restart, isolation and browser workflow checks pass. The published Pages demo must remain independently usable. Optimizely study can strengthen interview preparation, with sources and product/version distinctions, but should remain clearly identified as study.
+
+### Professional capabilities and experience
+
+| Capability in the posting | What this repository can help demonstrate |
+|---|---|
+| **Maintainable, tested code and ownership** | Separated C# rules, source simulation and React rendering; regression tests and documented fixes. The presenter should explain the design and make a small change or debug a failure. Production ownership requires additional experience. |
+| **Analytical and problem-solving skills** | Distinguishing source failure from invalid data; preserving the last verified payload; separating business-event, verification and attempt timestamps; preventing older requests from overwriting newer state. |
+| **Customer understanding and clear communication** | Dealer-readable status messages, explicit uncertainty, touch layouts, theme choice and a support handoff tied to a real diagnostic reference. Documentation serves both a technical reviewer and a demo audience. |
+| **Independent prioritization, organization, flexibility and attention to detail** | A bounded workflow, explicit optional scope, repeatable commands, verification records and documented interface/review corrections provide concrete material for discussing these habits. They do not independently prove workplace performance. |
+| **Learning new technologies** | The React/.NET WebAssembly integration and documented toolchain provide a specific learning topic to explain. The presenter should be candid about AI assistance and distinguish concepts understood from features merely observed working. |
+
+Education, the posting's two years of related development experience with a qualifying degree or four years of equivalent experience, and prior e-commerce/web/integration employment must be supported by the candidate's résumé and examples. Git and automated delivery are visible here; agile-team experience, building-materials/manufacturing/distribution experience and collaboration history require separate evidence. Fictional dealer data supplies industry context, not industry employment experience.
+
+The Schofield/Wausau location preference, possible on-site attendance equivalent to one week per month, occasional travel, after-hours availability and office/computer working demands are candidate-specific considerations. A software demonstration cannot establish those commitments. In a team discussion, frame this work around how a developer would clarify requirements with product managers and the architect, report evidence and limitations to the Customer Platform Technology Director, and follow the team's standards. Accurate claims and explicit limitations support the posting's emphasis on integrity.
+
+### A focused interview demonstration
+
+1. Open **DEMO-1042** and explain ordered, shipped and remaining quantities, plus the three timestamps.
+2. Simulate a source outage and refresh. Explain why the saved payload and last-verification time remain unchanged.
+3. Follow the generated reference into **Support investigation** and connect the dealer-facing message to the recorded failed attempt.
+4. Restore the source and return to the order. Show that verification advances without inventing a shipment change. Use **Uncached outage** to show the separate case where no details can be presented.
+5. Show the shared C# service, a relevant regression test and the deployment evidence. Explain the browser execution model and the boundaries of simulated identity and source data.
+
+A concise introduction for the current implementation:
+
+> This dealer order-status proof of concept explores how to keep customers informed when an upstream order source is unavailable. React provides the interface, and real C# services handle validation, verified snapshots and traceable support diagnostics. The published demo runs C# through WebAssembly, with fictional source data and identities. It gives me concrete code, tests and failure scenarios to discuss in relation to customer-platform development and support.
+
+Use the project alongside examples of prior work, collaboration, prioritization and support. Be prepared to explain and modify its code, including the parts produced with AI assistance. It is supporting evidence for the role, not a prediction of a hiring outcome.
 
 ## Build and run
 
