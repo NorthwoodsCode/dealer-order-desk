@@ -1,0 +1,101 @@
+{
+  "url": "https://northwoodscode.github.io/dealer-order-desk/",
+  "buildId": "220d7c741c289e520ea6d8e1f96798407cd21778",
+  "builtAt": "2026-12-11T22:51:52.277Z",
+  "checkedAt": "2026-12-11T22:55:25.701Z",
+  "layouts": [
+    {
+      "name": "delivery-progress",
+      "width": 1180,
+      "height": 820,
+      "overflow": false,
+      "mapState": "ready"
+    },
+    {
+      "name": "dark-delivery-progress",
+      "width": 1180,
+      "height": 820,
+      "overflow": false,
+      "mapState": "ready"
+    },
+    {
+      "name": "delivery-progress-tablet",
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "mapState": "ready"
+    },
+    {
+      "name": "delivery-progress-phone",
+      "width": 390,
+      "height": 844,
+      "overflow": false,
+      "mapState": "ready"
+    },
+    {
+      "name": "delivery-progress-saved",
+      "width": 1180,
+      "height": 820,
+      "overflow": false,
+      "mapState": "ready"
+    },
+    {
+      "name": "delivery-progress-offline",
+      "width": 1180,
+      "height": 820,
+      "overflow": false,
+      "mapState": "unavailable"
+    }
+  ],
+  "tiles": [
+    {
+      "url": "https://tile.openstreetmap.org/10/257/369.png",
+      "status": 200
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/256/368.png",
+      "status": 200
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/257/370.png",
+      "status": 200
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/256/370.png",
+      "status": 200
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/257/368.png",
+      "status": 200
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/256/369.png",
+      "status": 200
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/255/369.png",
+      "status": 200
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/258/369.png",
+      "status": 200
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/255/368.png",
+      "status": 200
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/258/370.png",
+      "status": 200
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/258/368.png",
+      "status": 200
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/255/370.png",
+      "status": 200
+    }
+  ],
+  "errors": []
+}

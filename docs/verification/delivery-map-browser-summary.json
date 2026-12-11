@@ -131,5 +131,50 @@
       }
     ],
     "errors": []
+  },
+  "deployment": {
+    "commit": "220d7c741c289e520ea6d8e1f96798407cd21778",
+    "workflow": "https://github.com/NorthwoodsCode/dealer-order-desk/actions/runs/48892678869",
+    "status": "success",
+    "core": {
+      "total": "54",
+      "executed": "54",
+      "passed": "54",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "formattingPassed": 6,
+    "browser": {
+      "startTime": "2026-12-11T22:51:52.769Z",
+      "duration": 96023.017,
+      "expected": 39,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "zipFiles": 27,
+    "zipSha256": "0dd7a2d0a007e48c5e144d98c5af0eb6d387ab90ccd9a5b027cf5159ed5558ba",
+    "video": {
+      "codec": "h264",
+      "width": 1180,
+      "height": 820,
+      "durationSeconds": 99.8,
+      "speed": "4x slower playback",
+      "fullDecode": "Passed"
+    },
+    "publicSmoke": "delivery-map-independent-live-smoke.json",
+    "hostedSmoke": "delivery-map-actions-live-smoke.json",
+    "publicVisualCheck": "delivery-map-live-visual-check.json"
   }
 }

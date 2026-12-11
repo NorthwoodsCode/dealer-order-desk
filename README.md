@@ -43,7 +43,7 @@ Open **DEMO-1042 → View products in 3D** to explore an illustrative Diamond Ko
 
 **Portal insights → 3D experience** measures rendering, time until interactive, configuration acceptance and optional helpfulness, with raw evidence and a separate fictional dataset. The interface loads 3D on demand and provides a static fallback. [Sources, walkthrough, architecture and metric definitions](docs/PRODUCT_EXPLORER.md).
 
-Published and verified: **54 C# tests, six time-formatting tests and all 37 browser tests** passed in GitHub Actions. Hosted and independent live checks also completed the actual 3D/configuration workflow. [Deployment evidence](docs/IMPLEMENTATION_STATUS.md#product-explorer).
+Published and verified: **54 C# tests, six time-formatting tests and all 39 browser tests** passed in GitHub Actions. Hosted and independent live checks completed the updated delivery map and actual 3D/configuration workflow. [Latest deployment evidence](docs/IMPLEMENTATION_STATUS.md#delivery-progress-map).
 
 ## Delivery tracking example
 

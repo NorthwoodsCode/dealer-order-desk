@@ -12,7 +12,13 @@ OpenStreetMap tiles are optional. A failed tile or eight-second timeout switches
 
 Local Release build `local-ce4f9df23874` passed strict TypeScript, compilation, 54 C# tests and six formatting tests. The complete browser run passed 38 cases and found an extra advance in the new endpoint test, which tried to click the correctly disabled control after reaching the endpoint. That test now waits for progress and stops at 100%; the corrected case passed against the same artifact, validating all 39 unique browser cases. [Local verification record](verification/delivery-map-browser-summary.json).
 
-The actual geographic provider returned successful tiles during the final visual capture. Desktop 1180×820, tablet 768×1024 and phone 390×844 layouts, both themes, saved positions and forced map failure were checked with no page errors or horizontal overflow. [Visual evidence](verification/delivery-map-visual-check.json) and [map screenshot](screenshots/delivery-progress.png). Browser emulation does not establish physical-device sign-off. Existing walkthrough video backups still show the preceding map and are explicitly identified in the demo guide.
+The actual geographic provider returned successful tiles during local and deployed visual captures. Desktop 1180×820, tablet 768×1024 and phone 390×844 layouts, both themes, saved positions and forced map failure were checked with no page errors or horizontal overflow. [Deployed visual evidence](verification/delivery-map-live-visual-check.json) and [map screenshot](screenshots/delivery-progress.png). Browser emulation does not establish physical-device sign-off.
+
+[Delivery-map workflow 48892678869](https://github.com/NorthwoodsCode/dealer-order-desk/actions/runs/48892678869) built and deployed commit `220d7c741c289e520ea6d8e1f96798407cd21778` on its first attempt. The hosted run passed **54 C# tests, six formatting tests and all 39 browser cases** in one complete verification, plus strict TypeScript, compilation and screenshot capture. The browser suite took 96.0 seconds with no skipped, failed or flaky cases.
+
+Both [Actions live verification](verification/delivery-map-actions-live-smoke.json) and the [independent public-browser check](verification/delivery-map-independent-live-smoke.json) passed the order, tracking, journey, Insights and actual WebGL/configuration workflows, exact deployed build, runtime assets and direct-route reload. There were no application errors or failed tile responses. The independent map capture additionally checked real geographic rendering, responsive themes and a deliberately failed background on the published site.
+
+The downloaded Pages artifact contains 27 files, repackaged and verified byte for byte in `artifacts/dealer-order-desk-deployed.zip`. The preceding product-explorer ZIP is preserved as `artifacts/products-deployed-backup.zip`. Hosted screenshots and the WebM recording were refreshed. The separate map-panel screenshots show the final local build; the public visual check independently confirmed the same layouts. The H.264 MP4 backup was regenerated from the hosted WebM, slowed 4× to 99.80 seconds, and decoded completely without errors. [Verification and artifact summary](verification/delivery-map-browser-summary.json).
 
 ## Product explorer
 
@@ -85,16 +91,17 @@ Single-run startup-to-Orders observations were 1,209 ms on the GitHub runner and
 | Node / npm | 24.24.0 / 11.21.3 |
 | React / Vite / TypeScript | 19.3.1 / 8.4.2 / 5.9.3 |
 | React Three Fiber / Three.js | 9.8.2 / 0.187.0 |
+| Leaflet / TypeScript definitions | 1.9.4 / 1.9.21 |
 | Playwright / Chromium | 1.66.0 / 160.0.8195.19 |
-| Local application build | `local-59cd195efa86` — 54 core, six formatting and 37 browser cases passed as recorded above |
-| Deployed application commit | `a79c0478f8d898b4b0a42984c8113b1506d15671` |
-| Deployable static directory | `artifacts/products-deployed-pages/` — exact tested/uploaded Pages artifact downloaded from product-explorer Actions; `artifacts/pages/` retains the local build |
+| Local application build | `local-ce4f9df23874` — 54 core, six formatting and 39 unique browser cases verified as recorded above |
+| Deployed application commit | `220d7c741c289e520ea6d8e1f96798407cd21778` |
+| Deployable static directory | `artifacts/delivery-map-deployed-pages/` — exact tested/uploaded Pages artifact downloaded from delivery-map Actions; `artifacts/pages/` retains the local build |
 | Deployable ZIP | `artifacts/dealer-order-desk-deployed.zip` with adjacent SHA-256 file |
-| Core results | Local: `artifacts/core-tests/core.trx`; hosted: `artifacts/products-actions/verification-evidence/artifacts/core-tests/core.trx` |
-| Browser results | Local: `artifacts/products-browser-a.json`, `-b.json`, `-c.json`; hosted: `artifacts/products-actions/verification-evidence/artifacts/browser-results.json` |
+| Core results | Local: `artifacts/core-tests/core.trx`; hosted: `artifacts/delivery-map-actions/verification-evidence/artifacts/core-tests/core.trx` |
+| Browser results | Local: `artifacts/delivery-map-browser-initial.json` plus corrected-case `artifacts/browser-results.json`; hosted full run: `artifacts/delivery-map-actions/verification-evidence/artifacts/browser-results.json` |
 | Screenshots and capture provenance | `docs/screenshots/`, including `evidence.json` (light) and `dark-evidence.json` (dark) |
 | Automated recording | `artifacts/dealer-order-desk-walkthrough.webm`; local H.264 MP4 backup also prepared, slowed 4× for easier viewing |
-| Live results | `docs/verification/products-actions-live-smoke.json`, `products-independent-live-smoke.json`, and `products-browser-summary.json`; earlier records retained separately |
+| Live results | `docs/verification/delivery-map-actions-live-smoke.json`, `delivery-map-independent-live-smoke.json`, `delivery-map-live-visual-check.json` and `delivery-map-browser-summary.json`; earlier records retained separately |
 
 Local build/test environment: Linux, isolated temporary .NET/Node/browser installations, static loopback server at `/dealer-order-desk/`. Restricted-environment MSBuild process communication required running the build outside the sandbox. No such workaround is required in the GitHub-hosted Ubuntu workflow.
 
