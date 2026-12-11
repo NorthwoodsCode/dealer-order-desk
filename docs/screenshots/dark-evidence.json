@@ -1,33 +1,33 @@
 {
-  "buildId": "local-a929d83353b3",
-  "builtAt": "2026-12-11T03:39:53.211Z",
+  "buildId": "8a53dfbe155668a8ccd4d918e8023b10b10925f9",
+  "builtAt": "2026-12-11T03:48:42.985Z",
   "viewport": {
     "width": 1180,
     "height": 820
   },
-  "capturedAt": "2026-12-11T03:46:35.993Z",
-  "reference": "DOD-9E36B35278F74530B61F9B8CAB7A4924",
-  "verified": "Dec 10, 9:46:29 PM CST",
-  "recoveredAt": "Dec 10, 9:46:31 PM CST",
-  "sourceUpdated": "Dec 10, 7:46:28 PM CST",
+  "capturedAt": "2026-12-11T03:49:57.218Z",
+  "reference": "DOD-13ECE2A251EC4649A71C5256FA393CAF",
+  "verified": "Dec 10, 9:49:52 PM CST",
+  "recoveredAt": "Dec 10, 9:49:53 PM CST",
+  "sourceUpdated": "Dec 10, 7:49:52 PM CST",
   "tracking": {
     "initial": "44.62,-89.83",
     "position": "44.66,-89.78",
-    "reported": "2026-12-11T03:46:32.993+00:00",
-    "verified": "2026-12-11T03:46:33.193+00:00",
-    "recovered": "2026-12-11T03:46:34.948+00:00",
-    "reference": "DOD-9F1E8AB428CD4F68B5DC54347BC56EED",
-    "orderVerified": "Dec 10, 9:46:32 PM CST",
+    "reported": "2026-12-11T03:49:54.941+00:00",
+    "verified": "2026-12-11T03:49:55.142+00:00",
+    "recovered": "2026-12-11T03:49:56.525+00:00",
+    "reference": "DOD-B85D73D035034491AAD912BBE0B4E3BE",
+    "orderVerified": "Dec 10, 9:49:54 PM CST",
     "shipment": "SHIP-1042-A"
   },
   "darkTracking": {
     "initial": "44.62,-89.83",
     "position": "44.66,-89.78",
-    "reported": "2026-12-11T03:46:32.993+00:00",
-    "verified": "2026-12-11T03:46:33.193+00:00",
-    "recovered": "2026-12-11T03:46:34.948+00:00",
-    "reference": "DOD-9F1E8AB428CD4F68B5DC54347BC56EED",
-    "orderVerified": "Dec 10, 9:46:32 PM CST",
+    "reported": "2026-12-11T03:49:54.941+00:00",
+    "verified": "2026-12-11T03:49:55.142+00:00",
+    "recovered": "2026-12-11T03:49:56.525+00:00",
+    "reference": "DOD-B85D73D035034491AAD912BBE0B4E3BE",
+    "orderVerified": "Dec 10, 9:49:54 PM CST",
     "shipment": "SHIP-1042-A"
   }
 }

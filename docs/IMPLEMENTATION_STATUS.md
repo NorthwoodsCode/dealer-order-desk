@@ -12,7 +12,9 @@ Local Release build `local-a929d83353b3` passed **40 C# tests and 20 browser tes
 
 Light/dark tracking, outage, support and recovery screenshots were refreshed. The final map precedes scenario controls, and manual tracking changes preserve the displayed page. The 768×1024 portrait and 390×844 narrow layouts were visually inspected; selected dark tracking text passed 4.5:1 contrast checks with no page-level horizontal overflow. These checks are not a complete accessibility audit or physical-device test.
 
-Publication of the tracking extension is pending. The table below records the previous deployed build until the new Actions run and live smoke have completed. The existing presentation is archived at its original build and does not claim to show tracking or the expanded test counts.
+[Tracking workflow 48708400516](https://github.com/NorthwoodsCode/dealer-order-desk/actions/runs/48708400516) successfully built, tested, captured and deployed commit `8a53dfbe155668a8ccd4d918e8023b10b10925f9`. All **40 C# and 20 browser cases passed in Actions**, with no skipped or flaky browser cases. The hosted browser suite took 61.3 seconds. Both the [Actions live check](verification/tracking-actions-live-smoke.json) and the [independent public-browser check](verification/tracking-independent-live-smoke.json) passed the complete order and tracking workflows, expected build ID, real .NET runtime, direct-order reload and asset MIME checks with zero console/request errors. Both used the normal smoke script without an increased assertion budget.
+
+Single-run startup-to-Orders observations were 1,209 ms on the GitHub runner and 5,964 ms independently. These are environment-specific measurements, not performance guarantees. Each check recorded 28 WebAssembly asset responses across initial load and reload. The exact tested Pages artifact was downloaded and packaged as the ZIP below; its checksum is recorded in the [verification summary](verification/tracking-browser-summary.json). Light/dark screenshots and WebM/MP4 backups were refreshed from that run. The existing presentation is archived at its original build and does not claim to show tracking or the expanded test counts.
 
 ## Toolchain and artifacts
 
@@ -23,15 +25,15 @@ Publication of the tracking extension is pending. The table below records the pr
 | Node / npm | 24.24.0 / 11.21.3 |
 | React / Vite / TypeScript | 19.3.1 / 8.4.2 / 5.9.3 |
 | Playwright / Chromium | 1.66.0 / 160.0.8195.19 |
-| Local final application build | `local-769dde4f724e` |
-| Deployed application commit | `24db4545f94eb678249fff9e6b5cd71773966d4b` |
-| Deployable static directory | `artifacts/pages/` — exact tested/uploaded Pages artifact downloaded from the successful Actions run; original local build preserved in `artifacts/local-pages/` |
+| Local verified application build | `local-a929d83353b3` |
+| Deployed application commit | `8a53dfbe155668a8ccd4d918e8023b10b10925f9` |
+| Deployable static directory | `artifacts/tracking-deployed-pages/` — exact tested/uploaded Pages artifact downloaded from tracking Actions; `artifacts/pages/` retains the locally verified build |
 | Deployable ZIP | `artifacts/dealer-order-desk-deployed.zip` with adjacent SHA-256 file |
-| Core results | `artifacts/core-tests/core.trx` |
-| Browser results | `artifacts/browser-results.json` |
+| Core results | Local: `artifacts/core-tests/core.trx`; hosted: `artifacts/tracking-actions/verification-evidence/artifacts/core-tests/core.trx` |
+| Browser results | Local: `artifacts/browser-results.json`; hosted: `artifacts/tracking-actions/verification-evidence/artifacts/browser-results.json` |
 | Screenshots and capture provenance | `docs/screenshots/`, including `evidence.json` (light) and `dark-evidence.json` (dark) |
 | Automated recording | `artifacts/dealer-order-desk-walkthrough.webm`; local H.264 MP4 backup also prepared, slowed 4× for easier viewing |
-| Live results | `docs/verification/theme-actions-live-smoke.json` and `theme-browser-summary.json`; original delivery/review/palette records retained separately |
+| Live results | `docs/verification/tracking-actions-live-smoke.json`, `tracking-independent-live-smoke.json`, and `tracking-browser-summary.json`; earlier records retained separately |
 
 Local build/test environment: Linux, isolated temporary .NET/Node/browser installations, static loopback server at `/dealer-order-desk/`. Restricted-environment MSBuild process communication required running the build outside the sandbox. No such workaround is required in the GitHub-hosted Ubuntu workflow.
 
