@@ -29,4 +29,4 @@ Sign-off: device ______; OS/browser ______; build ______; connection ______; dat
 
 Copy these files to the tablet using your normal file-transfer method and open them there. The recording is an automated workflow capture, not a narration or proof of physical-device testing. For a paced tablet recording, enable the device's screen recorder, perform the four steps above, stop recording, then save and open the video locally. In a backup presentation, identify the images/video as a recording of the working demo.
 
-A local H.264 backup is also available at `artifacts/dealer-order-desk-walkthrough.mp4`. It shows the actual automated capture slowed 4× to 26 seconds; it does not represent real-time interaction speed. It is separate from the site's download and the reproducible WebM capture command.
+A local H.264 backup is also available at `artifacts/dealer-order-desk-walkthrough.mp4`. It shows the actual automated capture slowed 4×; it does not represent real-time interaction speed. It is separate from the site's download and the reproducible WebM capture command.

@@ -1,0 +1,29 @@
+{
+  "deployedBuildId": "2135c2160be9b536f2cf8b7521779b3e1765b0cd",
+  "workflow": "https://github.com/NorthwoodsCode/dealer-order-desk/actions/runs/48683373548",
+  "cleanSource": {
+    "startTime": "2026-12-11T00:36:27.788Z",
+    "duration": 37929.698000000004,
+    "expected": 13,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "githubActions": {
+    "startTime": "2026-12-11T00:40:27.438Z",
+    "duration": 21203.434,
+    "expected": 13,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "independentLiveReview": {
+    "startTime": "2026-12-11T00:43:03.893Z",
+    "duration": 17219.865999999998,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "liveUrl": "https://northwoodscode.github.io/dealer-order-desk/"
+}

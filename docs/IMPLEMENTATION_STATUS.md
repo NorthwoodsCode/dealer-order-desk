@@ -1,6 +1,6 @@
 # Implementation and verification status
 
-The follow-up [specification re-review](REVIEW.md) records the corrected clipboard feedback, expanded push-trigger coverage, clean setup verification, and additional browser cases. The original delivery evidence below remains historical; the review deployment result is appended after publication.
+The follow-up [specification re-review](REVIEW.md) records the corrected clipboard feedback, expanded push-trigger coverage, clean setup verification, and additional browser cases. The current results below include the completed review deployment; the earlier G0 proof remains historical.
 
 Observed on December 10, 2026. This record distinguishes the compiled application, hosted deployment, browser emulation and physical device testing.
 
@@ -13,15 +13,15 @@ Observed on December 10, 2026. This record distinguishes the compiled applicatio
 | Node / npm | 24.24.0 / 11.21.3 |
 | React / Vite / TypeScript | 19.3.1 / 8.4.2 / 5.9.3 |
 | Playwright / Chromium | 1.66.0 / 160.0.8195.19 |
-| Local final application build | `local-b443880bc9b9` |
-| Deployed application commit | `fedf140cacf469cea4cbfc2ffa0c073664befcf2` |
+| Local final application build | `local-f0413fbdc70b` |
+| Deployed application commit | `2135c2160be9b536f2cf8b7521779b3e1765b0cd` |
 | Deployable static directory | `artifacts/pages/` — exact tested/uploaded Pages artifact downloaded from the successful Actions run; original local build preserved in `artifacts/local-pages/` |
 | Deployable ZIP | `artifacts/dealer-order-desk-deployed.zip` with adjacent SHA-256 file |
 | Core results | `artifacts/core-tests/core.trx` |
 | Browser results | `artifacts/browser-results.json` |
 | Screenshots and capture provenance | `docs/screenshots/`, including `evidence.json` |
-| Automated recording | `artifacts/dealer-order-desk-walkthrough.webm`; local H.264 MP4 backup also prepared, slowed 4× to 26 seconds for easier viewing |
-| Live results | `docs/verification/actions-live-smoke.json` and `docs/verification/independent-live-smoke.json` |
+| Automated recording | `artifacts/dealer-order-desk-walkthrough.webm`; local H.264 MP4 backup also prepared, slowed 4× for easier viewing |
+| Live results | `docs/verification/review-actions-live-smoke.json` and `docs/verification/review-browser-summary.json`; original delivery records retained separately |
 
 Local build/test environment: Linux, isolated temporary .NET/Node/browser installations, static loopback server at `/dealer-order-desk/`. Restricted-environment MSBuild process communication required running the build outside the sandbox. No such workaround is required in the GitHub-hosted Ubuntu workflow.
 
@@ -32,9 +32,9 @@ Local build/test environment: Linux, isolated temporary .NET/Node/browser instal
 | G0 / B1 foundation | **Passed** locally and on Pages | Commit `964b3bba32ef574e02c058d789d0762d2d3f990e`: React read DEMO-1042 through C#, toggled the actual C# source and received an unchanged saved fallback. Live Chromium observed .NET 10.0.16 and 14 WASM assets. [G0 workflow](https://github.com/NorthwoodsCode/dealer-order-desk/actions/runs/48651951316) |
 | G1 / C1–C8 | **Passed** | 20 xUnit cases; `npm run test:core`. Includes exact fixtures, ownership, fallback/history, no invented uncached details, invalid inputs, cancellation/timeout, same-order sequencing, reset/persona/scenario invalidation |
 | Strict TypeScript / Release assembly | **Passed** | `npm run verify`; source-generated serialization exercised after trimming |
-| G2 / B1–B8 | **Passed** | `npm run verify`; 10 Playwright tests passed in 30.1 s against build `local-b443880bc9b9`, including four touch viewports |
+| G2 / B1–B8 | **Passed** | `npm run verify`; 13 Playwright tests passed in 37.9 s from a clean source copy against build `local-f0413fbdc70b`, including four touch viewports |
 | Screenshots / recording | **Passed** | `npm run screenshots`, actual workflow; cached/support references match in capture evidence |
-| G3 / D1–D2 completed interface | **Passed** | [Full workflow 48676641150](https://github.com/NorthwoodsCode/dealer-order-desk/actions/runs/48676641150) built, tested, captured, uploaded and deployed commit `fedf140`. Its live smoke passed at 23:56 UTC Dec 10; an independent new Chromium context passed at 00:07 UTC Dec 11 (Dec 10 Central Time), including matching build, full C# workflow, direct-route reload and correct asset MIME types. Both observed zero console/request errors |
+| G3 / D1–D2 completed interface | **Passed** | [Review workflow 48683373548](https://github.com/NorthwoodsCode/dealer-order-desk/actions/runs/48683373548) built, tested, captured, uploaded and deployed commit `2135c21`. Its live smoke passed at 00:42 UTC Dec 11 (Dec 10 Central Time), including matching build, full C# workflow, direct-route reload and correct asset MIME types, with zero console/request errors. All three targeted review tests also passed independently against the HTTPS site |
 | D3 résumé preservation | **Passed** | Only the separate `NorthwoodsCode/dealer-order-desk` repository/environment was modified; no persistent origin storage or service worker operations |
 | G4 / T1 physical tablet walkthrough | **Not run** | Candidate device required; browser emulation is not physical-device evidence |
 | G4 / T2 local backup on tablet | **Not run** | Media exists locally; candidate must transfer and open it on the device |
@@ -42,7 +42,7 @@ Local build/test environment: Linux, isolated temporary .NET/Node/browser instal
 
 Tested layouts: 1180×820 and 1024×768 landscape, 768×1024 portrait, and 390×844 narrow; touch emulation, rotation, clipboard rejection, visible controls and no page-level overflow. All five landscape captures and additional portrait/narrow captures were visually inspected. Public screenshots were refreshed from the successful Actions artifact, so their capture metadata identifies the deployed commit. Core tests use a manual UTC clock and controlled asynchronous sources; the bounded-timeout test also verifies actual timer cancellation. No business responses are intercepted in browser tests.
 
-Observed single-run timing: local C# handshake 666 ms; live startup-to-Orders 844 ms on the GitHub runner and 4,444 ms from the independent local browser. These are environment-specific observations, not device or network guarantees. Live smoke loaded 14 WASM assets per startup (28 across its initial navigation and reload).
+Original delivery single-run timing: local C# handshake 666 ms; live startup-to-Orders 844 ms on the GitHub runner and 4,444 ms from the independent local browser. These are environment-specific observations, not device or network guarantees. Live smoke loaded 14 WASM assets per startup (28 across its initial navigation and reload). The reviewed deployment startup-to-Orders took 1,158 ms on its GitHub runner.
 
 Live URL: **https://northwoodscode.github.io/dealer-order-desk/**. Repository: **https://github.com/NorthwoodsCode/dealer-order-desk**. The subsequent evidence/documentation-only commit does not change the deployed application; its CI skip preserves the verified application build ID above.
 
