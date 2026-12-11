@@ -17,5 +17,24 @@
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0
+  },
+  "independentLiveInitial": {
+    "assertionTimeoutMs": 5000,
+    "startTime": "2026-12-11T01:25:56.172Z",
+    "duration": 30194.575,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0,
+    "note": "Recovery completed just after the assertion deadline; the trace shows Orders and successful runtime responses."
+  },
+  "independentLiveTheme": {
+    "assertionTimeoutMs": 20000,
+    "startTime": "2026-12-11T01:28:05.034Z",
+    "duration": 23156.357,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
   }
 }

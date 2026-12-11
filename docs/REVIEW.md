@@ -36,3 +36,5 @@ The corrected application was deployed as `2135c2160be9b536f2cf8b7521779b3e1765b
 ## Subsequent palette correction
 
 The user requested Wausau Supply’s red/black/white palette after this review. That visual update is deployed as `07ca60d2db908717bbe715755ead3a3f49cdc92a`. All 20 C# and 13 browser tests passed again, along with live workflow and rendered-color checks. Current screenshots, artifact and evidence are documented in [implementation status](IMPLEMENTATION_STATUS.md#palette-update); the review results above describe the earlier audit.
+
+The later dark-theme addition is deployed as `24db4545f94eb678249fff9e6b5cd71773966d4b`, with 20 C# and 16 browser cases passing locally and in Actions. Current appearance behavior and independent live verification, including a cold-start test timeout and successful rerun, are recorded in [implementation status](IMPLEMENTATION_STATUS.md#dark-theme).
