@@ -1,33 +1,33 @@
 {
-  "buildId": "5048dbccfbb2b72bf01109c0e433cb4940783fff",
-  "builtAt": "2026-12-11T05:09:06.681Z",
+  "buildId": "local-4a9af123dc23",
+  "builtAt": "2026-12-11T17:42:50.473Z",
   "viewport": {
     "width": 1180,
     "height": 820
   },
-  "capturedAt": "2026-12-11T05:10:40.527Z",
-  "reference": "DOD-A45A44DCE1E04DD7ABE73E59FF430D0F",
-  "verified": "Dec 10, 11:10:33 PM CST",
-  "recoveredAt": "Dec 10, 11:10:35 PM CST",
-  "sourceUpdated": "Dec 10, 9:10:33 PM CST",
+  "capturedAt": "2026-12-11T17:44:54.700Z",
+  "reference": "DOD-0EA2C07A336144BEA33A433CF8A41410",
+  "verified": "Dec 11, 11:44:35 AM CST",
+  "recoveredAt": "Dec 11, 11:44:37 AM CST",
+  "sourceUpdated": "Dec 11, 9:44:34 AM CST",
   "tracking": {
     "initial": "44.62,-89.83",
     "position": "44.66,-89.78",
-    "reported": "2026-12-11T05:10:36.451+00:00",
-    "verified": "2026-12-11T05:10:36.651+00:00",
-    "recovered": "2026-12-11T05:10:38.019+00:00",
-    "reference": "DOD-C1A05FAA3F6C47958FE1591A367DED5E",
-    "orderVerified": "Dec 10, 11:10:35 PM CST",
+    "reported": "2026-12-11T17:44:39.548+00:00",
+    "verified": "2026-12-11T17:44:39.749+00:00",
+    "recovered": "2026-12-11T17:44:43.058+00:00",
+    "reference": "DOD-7C85B9B8D3EE4C538DAF418D7C89186F",
+    "orderVerified": "Dec 11, 11:44:38 AM CST",
     "shipment": "SHIP-1042-A"
   },
   "darkTracking": {
     "initial": "44.62,-89.83",
     "position": "44.66,-89.78",
-    "reported": "2026-12-11T05:10:36.451+00:00",
-    "verified": "2026-12-11T05:10:36.651+00:00",
-    "recovered": "2026-12-11T05:10:38.019+00:00",
-    "reference": "DOD-C1A05FAA3F6C47958FE1591A367DED5E",
-    "orderVerified": "Dec 10, 11:10:35 PM CST",
+    "reported": "2026-12-11T17:44:39.548+00:00",
+    "verified": "2026-12-11T17:44:39.749+00:00",
+    "recovered": "2026-12-11T17:44:43.058+00:00",
+    "reference": "DOD-7C85B9B8D3EE4C538DAF418D7C89186F",
+    "orderVerified": "Dec 11, 11:44:38 AM CST",
     "shipment": "SHIP-1042-A"
   },
   "journeys": [
@@ -37,23 +37,51 @@
     },
     {
       "scenario": "saved",
-      "reference": "DOD-75C0CA8EE93B44278715BC543510BEB5",
+      "reference": "DOD-5CFEC3BFA2CD4BD68625B5811B4DF6FA",
       "result": "matching diagnostic and recovery verified"
     },
     {
       "scenario": "unavailable",
-      "reference": "DOD-970B574660A64F628B01D724394A9436",
+      "reference": "DOD-D96CDC508F8E415DA6603FC5F393890D",
       "result": "matching diagnostic and recovery verified"
     },
     {
       "scenario": "delivery",
-      "reference": "DOD-373051FAA87041F38EF9D6E6A3AC0AF9",
+      "reference": "DOD-056A02F8A4164E9F8CEF820809601093",
       "result": "matching diagnostic and recovery verified"
     }
   ],
   "darkJourney": {
     "scenario": "delivery",
-    "reference": "DOD-3465D2DD21A24FA9A47F61AE4B3EAA7F",
+    "reference": "DOD-DA03951AE13743DA81BAD89A2E647E81",
     "result": "matching diagnostic and recovery verified"
+  },
+  "insights": {
+    "session": {
+      "verification": "66.7%",
+      "answers": "100%",
+      "recovery": "0.8 seconds"
+    },
+    "example": {
+      "adoption": "60%",
+      "answers": "75%",
+      "verification": "80%",
+      "arrival": "80%"
+    },
+    "result": "Live workflow, feedback, recovery and calculated fictional examples verified"
+  },
+  "darkInsights": {
+    "session": {
+      "verification": "66.7%",
+      "answers": "100%",
+      "recovery": "0.9 seconds"
+    },
+    "example": {
+      "adoption": "60%",
+      "answers": "75%",
+      "verification": "80%",
+      "arrival": "80%"
+    },
+    "result": "Live workflow, feedback, recovery and calculated fictional examples verified"
   }
 }

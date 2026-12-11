@@ -27,7 +27,13 @@ Use **Explore scenarios** in the navigation to choose one of four customer situa
 
 **Presenter tools** consolidates persona selection, independent order/location simulation settings, reset and actual runtime evidence. It is collapsed by default. Customer information reports the result of actual reads; a normal simulator setting is not a claim that current data was retrieved. The shipment summary precedes the map, verification ages update without changing their timestamps, and arrival windows use readable Central Time ranges with precise details available on demand.
 
-The update is deployed and verified: 40 C# tests, six time-formatting tests and 27 browser cases passed in GitHub Actions, and both hosted and independent live checks completed all four journeys. See [the journey and UI guide](docs/CUSTOMER_JOURNEYS.md) and [deployment evidence](docs/IMPLEMENTATION_STATUS.md#customer-interface-update). The presentation deck remains a dated capture of the earlier interface.
+The earlier customer-interface update was deployed and verified: 40 C# tests, six time-formatting tests and 27 browser cases passed in GitHub Actions, and both hosted and independent live checks completed all four journeys. See [the journey and UI guide](docs/CUSTOMER_JOURNEYS.md) and [deployment evidence](docs/IMPLEMENTATION_STATUS.md#customer-interface-update-historical). The presentation deck remains a dated capture of the earlier interface.
+
+## Portal insights and business value
+
+Open [Portal insights](https://northwoodscode.github.io/dealer-order-desk/#/insights) to explore dealer adoption, answers found, lookup speed, search friction, successful verification, freshness, support demand, partial-shipment questions, arrival-estimate accuracy and observed feed recovery. Each metric explains its calculation, example and possible use by Wausau's customer-platform, support or operations teams.
+
+**This demo session** measures actual interactions with simulated sources. **Fictional business example** calculates population/support/delivery metrics from inspectable example records: 60% adoption, 75% positive feedback, nine contacts per 100 orders and 80% arrival-estimate accuracy. These are fictional illustrations, not Wausau results or targets. Use the guided measurement walkthrough, feed/age filters and JSON evidence download to explain how a decision follows from the data. [Definitions, examples and walkthrough](docs/PORTAL_INSIGHTS.md).
 
 ## Delivery tracking example
 

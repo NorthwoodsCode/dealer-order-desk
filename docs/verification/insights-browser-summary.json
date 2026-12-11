@@ -1,0 +1,73 @@
+{
+  "local": {
+    "build": {
+      "buildId": "local-4a9af123dc23",
+      "builtAt": "2026-12-11T17:42:50.473Z"
+    },
+    "core": {
+      "total": "47",
+      "executed": "47",
+      "passed": "47",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "timeFormatting": {
+      "passed": 6,
+      "failed": 0,
+      "command": "npm run test:ui"
+    },
+    "browser": {
+      "startTime": "2026-12-11T17:42:51.560Z",
+      "duration": 143333.09,
+      "expected": 30,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "command": "npm run verify"
+  },
+  "visual": {
+    "viewports": [
+      {
+        "name": "desktop",
+        "viewport": {
+          "width": 1180,
+          "height": 820
+        },
+        "overflow": false,
+        "firstMetricY": 778.296875
+      },
+      {
+        "name": "portrait",
+        "viewport": {
+          "width": 768,
+          "height": 1024
+        },
+        "overflow": false,
+        "firstMetricY": 804.796875
+      },
+      {
+        "name": "phone-dark",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "overflow": false,
+        "firstMetricY": 1120.09375
+      }
+    ],
+    "note": "Visual inspection and browser emulation; no physical device sign-off or complete accessibility audit."
+  },
+  "publication": "Pending hosted deployment and independent live check."
+}

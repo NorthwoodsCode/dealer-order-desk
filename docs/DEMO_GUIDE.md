@@ -50,6 +50,8 @@ Use **Uncached tracking outage** to show the separate case with no known vehicle
 
 ## Optional guided customer journeys
 
+For a measurement-focused extension, open **Portal insights → Start fresh metrics walkthrough**. Complete the saved-information outage journey, answer the optional order feedback, and return to Insights. Then switch to the fictional business example to discuss adoption, support demand and delivery estimates. [Worked examples and measurement boundaries](PORTAL_INSIGHTS.md).
+
 Open **Explore scenarios** for the who/what/when/why of each task, then **Start fresh scenario**. This resets the session and clears previous references; the guide remains visible through its dealer/support transitions. Follow its instructions using the existing customer actions and **Presenter tools**. The observed result advances only when the corresponding service response is received. Dismissing the guide keeps the current business state.
 
 The delivery guide starts with automatic checks off for a controlled walkthrough. The fictional route clock still advances. Use **Check location** or the tracking actions in **Presenter tools** for a new read. Reload resets the browser session and dismisses the active guide.

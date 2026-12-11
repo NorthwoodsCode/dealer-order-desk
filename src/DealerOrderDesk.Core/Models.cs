@@ -18,7 +18,7 @@ public sealed record DiagnosticRecord(string Reference, string AccountId, string
     long Revision, string Summary, string Kind = "order", string? ShipmentId = null);
 public sealed record DetailResult(string Outcome, OrderDetails? Order, OrderDirectoryEntry? Directory,
     DateTimeOffset? LastVerifiedAt, DateTimeOffset? LastAttemptedAt, string? SupportReference, string Message,
-    string RunId, long Revision, bool HasTrackingExample = false);
+    string RunId, long Revision, bool HasTrackingExample = false, string? ObservationId = null);
 public sealed record SupportResult(string Outcome, DiagnosticRecord? Diagnostic, string Message);
 public sealed record DemoStatus(Persona Persona, bool SourceAvailable, long Revision, string RunId, DateTimeOffset SeedBaseAt, bool TrackingAvailable);
 public sealed record SeedData(ImmutableArray<OrderDirectoryEntry> Directory, ImmutableDictionary<string, OrderDetails> Orders,
@@ -39,6 +39,7 @@ public interface ISessionStore
 }
 public sealed class SessionState
 {
+    public InsightState Insights { get; } = new();
     public required SeedData Seed { get; init; }
     public required DateTimeOffset SeedBaseAt { get; init; }
     public string RunId { get; } = Guid.NewGuid().ToString("N");

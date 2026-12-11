@@ -10,28 +10,28 @@ for(const id of Object.keys(scenarioNames)) test(`journey: ${id} uses real C# re
 
 test('journey: dismissal, reset, navigation and a later run cannot fabricate completion',async({page})=>{
   await boot(page);await startJourney(page,'saved');
-  await expect(page.getByRole('complementary')).toContainText('Explain the partial shipment.');
+  await expect(page.getByRole('complementary',{name:'Customer journey guide'})).toContainText('Explain the partial shipment.');
   await page.getByRole('link',{name:'← Back to orders',exact:true}).click();
-  await expect(page.getByRole('complementary')).toHaveCount(0);
+  await expect(page.getByRole('complementary',{name:'Customer journey guide'})).toHaveCount(0);
   await page.getByRole('link',{name:'DEMO-1042',exact:true}).click();
   await expect(page.getByRole('button',{name:'Refresh status',exact:true})).toBeEnabled();
-  await expect(page.getByRole('complementary')).toContainText('Explain the partial shipment.');
+  await expect(page.getByRole('complementary',{name:'Customer journey guide'})).toContainText('Explain the partial shipment.');
   await controls(page);await page.getByRole('button',{name:'Simulate source outage',exact:true}).click();await controls(page,false);
-  await expect(page.getByRole('complementary')).toContainText('Explain the partial shipment.');
+  await expect(page.getByRole('complementary',{name:'Customer journey guide'})).toContainText('Explain the partial shipment.');
   await page.getByRole('button',{name:'Refresh status',exact:true}).click();
   const ref=await page.getByLabel('Support reference',{exact:true}).inputValue();
   const run=await page.getByTestId('run-id').textContent();
   await page.getByRole('button',{name:'Dismiss guide',exact:true}).click();
-  await expect(page.getByRole('complementary')).toHaveCount(0);
+  await expect(page.getByRole('complementary',{name:'Customer journey guide'})).toHaveCount(0);
   await expect(page.getByLabel('Support reference',{exact:true})).toHaveValue(ref);
   expect(await page.getByTestId('run-id').textContent()).toBe(run);
   await startJourney(page,'delivery');
   await controls(page);await page.getByRole('button',{name:'Reset demo',exact:true}).click();await controls(page,false);
-  await expect(page.getByRole('complementary')).toHaveCount(0);
+  await expect(page.getByRole('complementary',{name:'Customer journey guide'})).toHaveCount(0);
   await expect(page.getByRole('heading',{name:'Orders',exact:true})).toBeVisible();
   await page.evaluate(()=>{location.hash='#/scenarios';});await page.reload();
   await expect(page.getByRole('heading',{name:'Explore scenarios',exact:true})).toBeVisible();
-  await expect(page.getByRole('complementary')).toHaveCount(0);
+  await expect(page.getByRole('complementary',{name:'Customer journey guide'})).toHaveCount(0);
 });
 
 test('UX: independent feed labels, summary before map, accessible presenter panel and theme',async({page})=>{

@@ -11,7 +11,7 @@ namespace DealerOrderDesk.Wasm;
 
 public static partial class Program
 {
-    private static readonly (OrderDeskService Desk, TrackingService Tracking) Services = DemoComposition.CreateSession();
+    private static readonly (OrderDeskService Desk, TrackingService Tracking, InsightsService Insights) Services = DemoComposition.CreateSession();
     private static OrderDeskService Desk => Services.Desk;
     public static void Main() { }
 
@@ -21,7 +21,7 @@ public static partial class Program
         try
         {
             var input = JsonSerializer.Deserialize(json, BridgeJson.Default.Input) ?? new();
-            if (new[] { input.PersonaId, input.Search, input.Status, input.OrderId, input.Reference, input.Action }
+            if (new[] { input.PersonaId, input.Search, input.Status, input.OrderId, input.Reference, input.Action, input.Trigger, input.Source, input.Feed, input.RunId, input.ObservationId }
                 .Any(value => value is null || value.Length > 100))
                 throw new ArgumentException("Invalid input.");
             Response response = operation switch
@@ -31,9 +31,11 @@ public static partial class Program
                     Desk.GetDemoStatus().RunId) },
                 "getSession" => new() { Session = Desk.GetSession() },
                 "selectPersona" => new() { Demo = Desk.SelectPersona(input.PersonaId) },
-                "listOrders" => new() { Orders = Desk.ListOrders(input.Search, input.Status) },
-                "getOrder" => new() { Detail = await Desk.GetOrderAsync(input.OrderId) },
-                "getTracking" => new() { Tracking = await Services.Tracking.GetTrackingAsync(input.OrderId) },
+                "listOrders" => new() { Orders = Desk.ListOrders(input.Search, input.Status, input.RecordSearch) },
+                "getOrder" => new() { Detail = await Desk.GetOrderAsync(input.OrderId, trigger: input.Trigger) },
+                "getTracking" => new() { Tracking = await Services.Tracking.GetTrackingAsync(input.OrderId, trigger: input.Trigger) },
+                "getInsights" => new() { Insights = Services.Insights.GetReport(input.Source, input.Feed, input.OrderAgeMinutes) },
+                "recordInsight" => new() { Recorded = Services.Insights.RecordUi(input.RunId, input.Action, input.ObservationId, input.DurationMs, input.Answered) },
                 "setTrackingScenario" => SetTrackingScenario(input.OrderId, input.Action),
                 "getSupportRequest" => new() { Support = Desk.GetSupportRequest(input.Reference) },
                 "setScenario" => new() { Demo = Desk.SetScenario(input.Action) },
@@ -55,6 +57,15 @@ public static partial class Program
 public sealed record RuntimeInfo(string DotnetVersion, string ApplicationVersion, string BuildId, string RunId);
 public sealed class Input
 {
+    public string Trigger { get; set; } = "navigation";
+    public string Source { get; set; } = "session";
+    public string Feed { get; set; } = "all";
+    public string RunId { get; set; } = "";
+    public string ObservationId { get; set; } = "";
+    public int OrderAgeMinutes { get; set; } = 15;
+    public double DurationMs { get; set; }
+    public bool Answered { get; set; }
+    public bool RecordSearch { get; set; }
     public string PersonaId { get; set; } = "";
     public string Search { get; set; } = "";
     public string Status { get; set; } = "all";
@@ -64,6 +75,8 @@ public sealed class Input
 }
 public sealed record Response
 {
+    public InsightsReport? Insights { get; init; }
+    public bool? Recorded { get; init; }
     public RuntimeInfo? Runtime { get; init; }
     public Persona? Session { get; init; }
     public DemoStatus? Demo { get; init; }

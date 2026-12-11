@@ -1,5 +1,7 @@
 # Architecture
 
+The [Portal insights extension](PORTAL_INSIGHTS.md) adds a C# observation store and calculation service in the existing browser session. Accepted order/tracking reads create scoped observations after revision checks; React reports result-ready timing and optional feedback. Example business metrics are calculated from an independent deterministic record set. No telemetry backend, external analytics calls or persistent business storage is introduced.
+
 ```mermaid
 flowchart LR
   Pages[GitHub Pages static files] --> React[React / TypeScript]

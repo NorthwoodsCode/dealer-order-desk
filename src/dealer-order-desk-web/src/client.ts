@@ -4,23 +4,27 @@ export interface RuntimeInfo { dotnetVersion: string; applicationVersion: string
 export interface DirectoryEntry { orderId: string; accountId: string; dealerName: string; purchaseOrder: string; placedAt: string }
 export interface Summary { directory: DirectoryEntry; status: string; lastVerifiedAt: string | null }
 export interface Order { orderId: string; accountId: string; status: string; sourceUpdatedAt: string; lines: {sku: string; description: string; ordered: number; shipped: number; remaining: number}[]; history: {status: string; at: string; description: string}[] }
-export interface Detail { outcome: 'fresh'|'cached'|'unavailable'|'not_found'|'invalid_source_data'|'demo_state_changed'|'unexpected_error'; order: Order|null; directory: DirectoryEntry|null; lastVerifiedAt: string|null; lastAttemptedAt: string|null; supportReference: string|null; message: string; runId: string; revision: number; hasTrackingExample: boolean }
+export type CheckTrigger = 'navigation'|'manual'|'automatic'|'scenario';
+export interface Detail { observationId:string|null; outcome: 'fresh'|'cached'|'unavailable'|'not_found'|'invalid_source_data'|'demo_state_changed'|'unexpected_error'; order: Order|null; directory: DirectoryEntry|null; lastVerifiedAt: string|null; lastAttemptedAt: string|null; supportReference: string|null; message: string; runId: string; revision: number; hasTrackingExample: boolean }
 export interface Diagnostic { reference: string; accountId: string; orderId: string; attemptedAt: string; durationMs: number; outcome: string; snapshotUsed: boolean; priorVerifiedAt: string|null; runId: string; revision: number; summary: string; kind: 'order'|'tracking'; shipmentId: string|null }
 export interface Support { outcome: 'found'|'forbidden'|'not_found'; diagnostic: Diagnostic|null; message: string }
 export interface GeoPoint { latitude:number; longitude:number }
 export interface ShipmentLine { sku:string; description:string; quantity:number }
 export interface Shipment { shipmentId:string; orderId:string; accountId:string; vehicleLabel:string; originLabel:string; destinationLabel:string; route:GeoPoint[]; lines:ShipmentLine[]; unassignedLines:ShipmentLine[] }
 export interface VehicleLocation { shipmentId:string; accountId:string; sequence:number; routeIndex:number; position:GeoPoint; reportedAt:string; arrivalWindowStart:string; arrivalWindowEnd:string }
-export interface Tracking { locationFreshUntil:string|null; outcome:'fresh'|'cached'|'unavailable'|'not_found'|'not_tracked'|'invalid_source_data'|'demo_state_changed'|'unexpected_error'; shipment:Shipment|null; location:VehicleLocation|null; lastVerifiedAt:string|null; lastAttemptedAt:string|null; supportReference:string|null; message:string; runId:string; revision:number }
+export interface Tracking { observationId:string|null; locationFreshUntil:string|null; outcome:'fresh'|'cached'|'unavailable'|'not_found'|'not_tracked'|'invalid_source_data'|'demo_state_changed'|'unexpected_error'; shipment:Shipment|null; location:VehicleLocation|null; lastVerifiedAt:string|null; lastAttemptedAt:string|null; supportReference:string|null; message:string; runId:string; revision:number }
 export type TrackingAction = 'normal'|'outage'|'advance'|'uncached';
 export interface OrderDeskClient {
   getRuntimeInfo(): Promise<RuntimeInfo>; getSession(): Promise<Persona>; getDemoStatus(): Promise<DemoStatus>;
   selectPersona(personaId: string): Promise<DemoStatus>; setScenario(action: 'normal'|'outage'|'uncached'): Promise<DemoStatus>;
-  resetDemo(): Promise<DemoStatus>; listOrders(search: string, status: string): Promise<Summary[]>;
-  getTracking(orderId:string): Promise<Tracking>; setTrackingScenario(orderId:string,action:TrackingAction): Promise<DemoStatus>;
-  getOrder(orderId: string): Promise<Detail>; getSupportRequest(reference: string): Promise<Support>;
+  resetDemo(): Promise<DemoStatus>; listOrders(search: string, status: string, recordSearch?:boolean): Promise<Summary[]>;
+  getTracking(orderId:string,trigger?:CheckTrigger): Promise<Tracking>; setTrackingScenario(orderId:string,action:TrackingAction): Promise<DemoStatus>;
+  getOrder(orderId: string,trigger?:CheckTrigger): Promise<Detail>; getSupportRequest(reference: string): Promise<Support>;
 }
-type Envelope = { runtime?: RuntimeInfo; session?: Persona; demo?: DemoStatus; orders?: Summary[]; detail?: Detail; support?: Support; tracking?: Tracking; error?: string };
+export interface InsightCheck {id:string;accountId:string;orderId:string;kind:string;trigger:string;outcome:string;at:string;verifiedAt:string|null;reportedAt:string|null;durationMs:number;reference:string|null;partial:boolean;resultReadyMs:number|null}
+export interface InsightMetric {id:string;value:number|null;unit:string;numerator:number|null;denominator:number|null;detail:string}
+export interface InsightsReport {source:'session'|'example';runId:string;from:string;to:string;scope:string;feed:string;orderAgeMinutes:number;capped:boolean;metrics:InsightMetric[];checks:InsightCheck[];searches:{id:string;accountId:string;at:string;results:number}[];feedback:{checkId:string;accountId:string;orderId:string;answered:boolean}[];investigations:{reference:string;accountId:string;orderId:string;at:string}[];journeys:{id:string;accountId:string}[];dealers:{id:string;visits:string[]}[];orders:{id:string;partial:boolean}[];tickets:{id:string;orderId:string;openedAt:string;resolvedAt:string|null}[];deliveries:{id:string;estimateRecordedAt:string;windowStart:string;windowEnd:string;deliveredAt:string|null}[]}
+type Envelope = { insights?:InsightsReport; recorded?:boolean; runtime?: RuntimeInfo; session?: Persona; demo?: DemoStatus; orders?: Summary[]; detail?: Detail; support?: Support; tracking?: Tracking; error?: string };
 type Dispatcher = (operation: string, input: string) => Promise<string>;
 let initialized: Promise<Dispatcher> | undefined;
 function initialize(): Promise<Dispatcher> {
@@ -40,16 +44,26 @@ export class WasmOrderDeskClient implements OrderDeskClient {
     if (response.error || response[key] == null) throw new Error(response.error || 'Invalid C# response.');
     return response[key]!;
   }
+  private observations:Promise<unknown> = Promise.resolve();
+  recordInsight(runId:string, action:'result'|'feedback'|'journey', observationId:string, durationMs=0, answered=false) {
+    const result=this.observations.then(()=>this.call('recordInsight','recorded',{runId,action,observationId,durationMs,answered}));
+    this.observations=result.catch(()=>undefined);
+    return result;
+  }
+  async getInsights(source:'session'|'example'='session',feed='all',orderAgeMinutes=15) {
+    await this.observations;
+    return this.call('getInsights','insights',{source,feed,orderAgeMinutes});
+  }
   getRuntimeInfo = () => this.call('getRuntimeInfo', 'runtime');
   getSession = () => this.call('getSession', 'session');
   getDemoStatus = () => this.call('getDemoStatus', 'demo');
   selectPersona = (personaId: string) => this.call('selectPersona', 'demo', {personaId});
   setScenario = (action: 'normal'|'outage'|'uncached') => this.call('setScenario', 'demo', {action});
   resetDemo = () => this.call('resetDemo', 'demo');
-  listOrders = (search: string, status: string) => this.call('listOrders', 'orders', {search, status});
-  getTracking = (orderId:string) => this.call('getTracking','tracking',{orderId});
+  listOrders = (search: string, status: string, recordSearch=false) => this.call('listOrders', 'orders', {search, status, recordSearch});
+  getTracking = (orderId:string,trigger:CheckTrigger='navigation') => this.call('getTracking','tracking',{orderId,trigger});
   setTrackingScenario = (orderId:string,action:TrackingAction) => this.call('setTrackingScenario','demo',{orderId,action});
-  getOrder = (orderId: string) => this.call('getOrder', 'detail', {orderId});
+  getOrder = (orderId: string,trigger:CheckTrigger='navigation') => this.call('getOrder', 'detail', {orderId,trigger});
   getSupportRequest = (reference: string) => this.call('getSupportRequest', 'support', {reference});
 }
 export const client = new WasmOrderDeskClient();

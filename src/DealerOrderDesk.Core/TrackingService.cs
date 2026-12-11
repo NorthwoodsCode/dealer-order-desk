@@ -30,8 +30,9 @@ public sealed class TrackingService(ITrackingSource source, ISessionStore store,
         }
     }
 
-    public async Task<TrackingResult> GetTrackingAsync(string orderId, CancellationToken cancellationToken = default)
+    public async Task<TrackingResult> GetTrackingAsync(string orderId, CancellationToken cancellationToken = default, string trigger = "navigation")
     {
+        InsightsService.ValidateTrigger(trigger);
         SessionState captured; Shipment shipment; long revision; long trackingRevision; long sequence;
         lock (store.Gate)
         {
@@ -86,7 +87,9 @@ public sealed class TrackingService(ITrackingSource source, ISessionStore store,
                 {
                     var verified = clock.GetUtcNow();
                     s.TrackingSnapshots[key] = new(accepted, verified);
-                    return new("fresh", shipment, accepted, verified, attempted, null, "Simulated location verified.", s.RunId, s.Revision, accepted.ReportedAt + LocationFreshness);
+                    var observation = InsightsService.RecordCheck(s, shipment.AccountId, orderId, "tracking", trigger, "fresh", attempted,
+                        verified, accepted.ReportedAt, stopwatch.Elapsed.TotalMilliseconds, null, !shipment.UnassignedLines.IsEmpty);
+                    return new("fresh", shipment, accepted, verified, attempted, null, "Simulated location verified.", s.RunId, s.Revision, accepted.ReportedAt + LocationFreshness, observation);
                 }
             }
             var canFallback = failure is "tracking_unavailable" or "tracking_timeout" or "out_of_order_location" or "stale_location";
@@ -95,9 +98,13 @@ public sealed class TrackingService(ITrackingSource source, ISessionStore store,
             s.Diagnostics.Add(reference, new(reference, shipment.AccountId, orderId, attempted,
                 Math.Round(stopwatch.Elapsed.TotalMilliseconds, 1), failure!, useSnapshot, previous?.LastVerifiedAt,
                 s.RunId, s.Revision, summary, "tracking", shipment.ShipmentId));
-            return new(useSnapshot ? "cached" : canFallback ? "unavailable" : failure == "invalid_tracking_data" ? "invalid_source_data" : "unexpected_error", shipment,
+            var outcome = useSnapshot ? "cached" : canFallback ? "unavailable" : failure == "invalid_tracking_data" ? "invalid_source_data" : "unexpected_error";
+            var failureObservation = InsightsService.RecordCheck(s, shipment.AccountId, orderId, "tracking", trigger, outcome, attempted,
+                useSnapshot ? previous!.LastVerifiedAt : null, useSnapshot ? previous!.Location.ReportedAt : null,
+                stopwatch.Elapsed.TotalMilliseconds, reference, !shipment.UnassignedLines.IsEmpty);
+            return new(outcome, shipment,
                 useSnapshot ? previous!.Location : null, useSnapshot ? previous!.LastVerifiedAt : null, attempted, reference,
-                summary, s.RunId, s.Revision, useSnapshot ? previous!.Location.ReportedAt + LocationFreshness : null);
+                summary, s.RunId, s.Revision, useSnapshot ? previous!.Location.ReportedAt + LocationFreshness : null, failureObservation);
         }
     }
     private static TrackingResult Empty(string outcome, string message, SessionState s) =>

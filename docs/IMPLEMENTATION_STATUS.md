@@ -1,10 +1,20 @@
 # Implementation and verification status
 
-The follow-up [specification re-review](REVIEW.md) records the corrected clipboard feedback, expanded push-trigger coverage, clean setup verification, and additional browser cases. The current customer-interface update is recorded first; the original gates, palette and dark-theme proofs below remain historical.
+The follow-up [specification re-review](REVIEW.md) records the corrected clipboard feedback, expanded push-trigger coverage, clean setup verification, and additional browser cases. The portal-insights extension is recorded first; the original gates, palette and dark-theme proofs below remain historical.
 
 Deployment observed on December 10, 2026 (Central Time); delivery evidence and backup media finalized December 11. This record distinguishes the compiled application, hosted deployment, browser emulation and physical device testing.
 
-## Customer-interface update
+## Portal insights
+
+The new **Portal insights** route demonstrates ten related measures across dealer adoption, answers found, lookup speed, search friction, verification, freshness, support demand, partial-shipment questions, arrival estimates and observed recovery. Each card explains its calculation, a worked example, its possible value to Wausau Supply Company and a next action. [Definitions and walkthrough](PORTAL_INSIGHTS.md).
+
+**This demo session** uses accepted C# observations plus validated browser timing and optional feedback. **Fictional business example** calculates population/support/delivery measures from inspectable records. The two sources are clearly labeled; neither claims real Wausau results. Account scope, empty denominators, feedback updates, automatic checks, reset/reload and the 2,000-observation limits are explicit. Reports are passive; filters never change operational timestamps or source behavior. Evidence can be downloaded as JSON.
+
+Final local build `local-4a9af123dc23` passed **47 C# tests, six time-formatting tests and all 30 browser cases**, strict TypeScript and Release compilation through one complete `npm run verify`. No browser cases were skipped or flaky. The new cases cover arithmetic, account scope, cancellation, observed recovery, the full metrics walkthrough, download, filters, settled searches, reset/reload, keyboard use and responsive themes. [Recorded results](verification/insights-browser-summary.json).
+
+Light/dark session and example screenshots were captured from that build. Desktop (1180×820), portrait tablet (768×1024) and narrow phone (390×844) views were visually inspected with no page-level horizontal overflow. These are browser checks, not physical-device sign-off. Publication verification is pending.
+
+## Customer-interface update (historical)
 
 The five requested enhancements are implemented: shipment contents before the map; observed freshness distinct from simulator settings; four optional who/what/when/why journeys; consolidated, collapsed **Presenter tools**; and compact Central Time arrival windows with exact details available. [Behavior and walkthrough](CUSTOMER_JOURNEYS.md).
 

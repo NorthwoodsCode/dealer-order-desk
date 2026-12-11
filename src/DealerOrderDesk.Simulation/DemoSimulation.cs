@@ -48,13 +48,13 @@ public sealed class SimulatedOrderSource(ISessionStore store) : IOrderSource
 public static class DemoComposition
 {
     public static OrderDeskService Create() => CreateSession().Desk;
-    public static (OrderDeskService Desk, TrackingService Tracking) CreateSession()
+    public static (OrderDeskService Desk, TrackingService Tracking, InsightsService Insights) CreateSession()
     {
         var clock = TimeProvider.System;
         var seeds = new DemoSeedFactory();
         var store = new InMemorySessionStore(seeds, clock);
         var service = new OrderDeskService(new SimulatedOrderSource(store), store, seeds, clock);
         service.ResetDemo();
-        return (service, new TrackingService(new SimulatedTrackingSource(store, clock), store, clock));
+        return (service, new TrackingService(new SimulatedTrackingSource(store, clock), store, clock), new InsightsService(store, clock));
     }
 }
