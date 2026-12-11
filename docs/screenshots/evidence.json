@@ -1,13 +1,13 @@
 {
-  "buildId": "2135c2160be9b536f2cf8b7521779b3e1765b0cd",
-  "builtAt": "2026-12-11T00:40:26.954Z",
+  "buildId": "local-dc7d400a13db",
+  "builtAt": "2026-12-11T00:53:59.293Z",
   "viewport": {
     "width": 1180,
     "height": 820
   },
-  "capturedAt": "2026-12-11T00:40:51.774Z",
-  "reference": "DOD-6DED8E17C0174CC8ACAD4624F9718E77",
-  "verified": "Dec 10, 6:40:50 PM CST",
-  "recoveredAt": "Dec 10, 6:40:51 PM CST",
-  "sourceUpdated": "Dec 10, 4:40:49 PM CST"
+  "capturedAt": "2026-12-11T01:02:28.201Z",
+  "reference": "DOD-F3018C00E3704A7E986CF6883629B70C",
+  "verified": "Dec 10, 7:02:25 PM CST",
+  "recoveredAt": "Dec 10, 7:02:27 PM CST",
+  "sourceUpdated": "Dec 10, 5:02:24 PM CST"
 }

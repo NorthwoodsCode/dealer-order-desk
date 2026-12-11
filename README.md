@@ -11,6 +11,8 @@ A dealer order-status proof of concept: open an order, simulate a source outage,
 | Release browser tests and GitHub Actions → Pages deployment | No ASP.NET backend on Pages; interop JSON is not REST |
 | Tablet-responsive interface and backup screenshots/recording | Offline PWA and ASP.NET Core/SQLite host are optional and unimplemented |
 
+The interface uses red, near-black and white, informed by [Wausau Supply’s public website](https://www.wausausupply.com/). Its red accent (`#EE3D42`) is paired with a darker action red (`#C42430`) for readable links and white button labels. Amber and green retain their warning/success meanings. This remains an independent demo with an original icon and fictional data.
+
 ![Orders screen from the running application](docs/screenshots/orders.png)
 
 [Fresh order](docs/screenshots/fresh-order.png) · [Cached order](docs/screenshots/cached-order.png) · [Matching support investigation](docs/screenshots/support-investigation.png) · [Uncached outage](docs/screenshots/unavailable-order.png)
