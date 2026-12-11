@@ -1,0 +1,17 @@
+{
+  "status": "Passed",
+  "url": "https://northwoodscode.github.io/dealer-order-desk/",
+  "buildId": "fedf140cacf469cea4cbfc2ffa0c073664befcf2",
+  "builtAt": "2026-12-10T23:55:04.950Z",
+  "runtime": "Connected · .NET 10.0.16",
+  "readyMs": 844,
+  "checkedAt": "2026-12-10T23:56:18.359Z",
+  "workflow": {
+    "reference": "DOD-8EDB41B87B4A4BD795E71600A677456A",
+    "verified": "Dec 10, 5:56:16 PM CST",
+    "recoveredAt": "Dec 10, 5:56:17 PM CST",
+    "sourceUpdated": "Dec 10, 3:56:16 PM CST"
+  },
+  "wasmAssets": 28,
+  "errors": []
+}
