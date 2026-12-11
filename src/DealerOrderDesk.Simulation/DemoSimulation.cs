@@ -19,7 +19,14 @@ public sealed class DemoSeedFactory : IDemoSeedFactory
                 : [new("Processing", d.PlacedAt.AddHours(1), "Order received and being prepared."),
                    new(statuses[i], now.AddHours(-2), i == 0 ? "First shipment sent. Eight siding panels remain." : "All listed items shipped.")]))
             .ToImmutableDictionary(o => o.OrderId);
-        return new(directory, orders, ["DEMO-1043", "DEMO-1045", "DEMO-2042", "DEMO-2043"]);
+        var partial = orders["DEMO-1042"];
+        var shipment = new Shipment("SHIP-1042-A", partial.OrderId, partial.AccountId, "Demo vehicle 07",
+            "Demo dispatch", "Northwoods Demo", [new(44.62, -89.83), new(44.66, -89.78),
+                new(44.70, -89.76), new(44.72, -89.68), new(44.78, -89.65), new(44.82, -89.59)],
+            partial.Lines.Where(l => l.Shipped > 0).Select(l => new ShipmentLine(l.Sku, l.Description, l.Shipped)).ToImmutableArray(),
+            partial.Lines.Where(l => l.Remaining > 0).Select(l => new ShipmentLine(l.Sku, l.Description, l.Remaining)).ToImmutableArray());
+        return new(directory, orders, ["DEMO-1043", "DEMO-1045", "DEMO-2042", "DEMO-2043"])
+            { Shipments = ImmutableDictionary<string, Shipment>.Empty.Add(partial.OrderId, shipment) };
     }
 }
 public sealed class InMemorySessionStore(IDemoSeedFactory seeds, TimeProvider clock) : ISessionStore
@@ -40,13 +47,14 @@ public sealed class SimulatedOrderSource(ISessionStore store) : IOrderSource
 }
 public static class DemoComposition
 {
-    public static OrderDeskService Create()
+    public static OrderDeskService Create() => CreateSession().Desk;
+    public static (OrderDeskService Desk, TrackingService Tracking) CreateSession()
     {
         var clock = TimeProvider.System;
         var seeds = new DemoSeedFactory();
         var store = new InMemorySessionStore(seeds, clock);
         var service = new OrderDeskService(new SimulatedOrderSource(store), store, seeds, clock);
         service.ResetDemo();
-        return service;
+        return (service, new TrackingService(new SimulatedTrackingSource(store, clock), store, clock));
     }
 }

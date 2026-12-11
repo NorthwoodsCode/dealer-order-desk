@@ -1,8 +1,18 @@
 # Implementation and verification status
 
-The follow-up [specification re-review](REVIEW.md) records the corrected clipboard feedback, expanded push-trigger coverage, clean setup verification, and additional browser cases. The current results below include the subsequent palette and dark-theme updates requested by the user; the earlier G0 and review proofs remain historical.
+The follow-up [specification re-review](REVIEW.md) records the corrected clipboard feedback, expanded push-trigger coverage, clean setup verification, and additional browser cases. The current tracking extension is recorded first; the original gates, palette and dark-theme proofs below remain historical.
 
 Observed on December 10, 2026. This record distinguishes the compiled application, hosted deployment, browser emulation and physical device testing.
+
+## Delivery tracking extension
+
+The user authorized a fictional delivery-tracking extension after the original v3 gates. It adds shipment assignment, a schematic vehicle map, C# playback and illustrative arrival windows, independent tracking-feed failures, saved-location fallback, matching support diagnostics, and recovery. It does not add live GPS, a real fleet integration, delivery confirmation, REST, SQL or production authentication. See [tracking behavior and walkthrough](TRACKING.md).
+
+Local Release build `local-a929d83353b3` passed **40 C# tests and 20 browser tests** with `npm run verify`. This includes the existing order and theme cases and the new tracking cases. The browser tests execute the real trimmed C# WebAssembly service. The first automatic-playback check exposed a polling/start-time boundary; polling now starts after the initial tracking result, and the final suite passed. [Recorded local results](verification/tracking-browser-summary.json).
+
+Light/dark tracking, outage, support and recovery screenshots were refreshed. The final map precedes scenario controls, and manual tracking changes preserve the displayed page. The 768×1024 portrait and 390×844 narrow layouts were visually inspected; selected dark tracking text passed 4.5:1 contrast checks with no page-level horizontal overflow. These checks are not a complete accessibility audit or physical-device test.
+
+Publication of the tracking extension is pending. The table below records the previous deployed build until the new Actions run and live smoke have completed. The existing presentation is archived at its original build and does not claim to show tracking or the expanded test counts.
 
 ## Toolchain and artifacts
 
@@ -25,7 +35,7 @@ Observed on December 10, 2026. This record distinguishes the compiled applicatio
 
 Local build/test environment: Linux, isolated temporary .NET/Node/browser installations, static loopback server at `/dealer-order-desk/`. Restricted-environment MSBuild process communication required running the build outside the sandbox. No such workaround is required in the GitHub-hosted Ubuntu workflow.
 
-## Gate and check results
+## Original gate and check results (historical)
 
 | Gate / check | Result | Evidence |
 |---|---|---|

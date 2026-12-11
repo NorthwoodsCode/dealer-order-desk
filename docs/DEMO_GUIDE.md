@@ -34,3 +34,14 @@ A local H.264 backup is also available at `artifacts/dealer-order-desk-walkthrou
 ### Light and dark appearance
 
 Use **Dark theme** in the header at any point, including while investigating a reference. The toggle is keyboard-accessible and does not reset the demo. Its pressed state means dark mode is on. The device theme is used until you select an appearance; your selection is remembered when browser storage is available. Check both appearances on the actual presentation tablet.
+
+## Delivery tracking walkthrough
+
+After the order walkthrough, open **DEMO-1042 → Track shipment**. This extra scenario is a customer preparing to receive a delivery. It is clearly labeled as fictional playback, not live GPS.
+
+1. Show the shipment contents and explain why the eight unshipped siding panels have no vehicle location.
+2. Use **Advance simulated location** to move the fictional vehicle, or wait for the next automatic check. Turn auto-refresh off for a controlled presentation.
+3. Select **Simulate tracking outage**. The marker, timestamps and arrival estimate remain those of the saved update.
+4. Follow **Investigate as demo support**, show the actual tracking failure reference, return to tracking, and select **Restore tracking feed**.
+
+Use **Uncached tracking outage** to show the separate case with no known vehicle position. Reaching the route endpoint does not confirm delivery. The [tracking guide](TRACKING.md) includes the customer story, precise behavior, tests and future real-provider requirements.

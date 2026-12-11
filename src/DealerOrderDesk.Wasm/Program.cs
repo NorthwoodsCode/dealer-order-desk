@@ -11,7 +11,8 @@ namespace DealerOrderDesk.Wasm;
 
 public static partial class Program
 {
-    private static readonly OrderDeskService Desk = DemoComposition.Create();
+    private static readonly (OrderDeskService Desk, TrackingService Tracking) Services = DemoComposition.CreateSession();
+    private static OrderDeskService Desk => Services.Desk;
     public static void Main() { }
 
     [JSExport, SupportedOSPlatform("browser")]
@@ -32,6 +33,8 @@ public static partial class Program
                 "selectPersona" => new() { Demo = Desk.SelectPersona(input.PersonaId) },
                 "listOrders" => new() { Orders = Desk.ListOrders(input.Search, input.Status) },
                 "getOrder" => new() { Detail = await Desk.GetOrderAsync(input.OrderId) },
+                "getTracking" => new() { Tracking = await Services.Tracking.GetTrackingAsync(input.OrderId) },
+                "setTrackingScenario" => SetTrackingScenario(input.OrderId, input.Action),
                 "getSupportRequest" => new() { Support = Desk.GetSupportRequest(input.Reference) },
                 "setScenario" => new() { Demo = Desk.SetScenario(input.Action) },
                 "resetDemo" => new() { Demo = Desk.ResetDemo() },
@@ -42,6 +45,11 @@ public static partial class Program
         }
         catch (Exception e) when (e is ArgumentException or JsonException)
         { return JsonSerializer.Serialize(new Response { Error = "Invalid application request." }, BridgeJson.Default.Response); }
+    }
+    private static Response SetTrackingScenario(string orderId, string action)
+    {
+        Services.Tracking.SetScenario(orderId, action);
+        return new() { Demo = Desk.GetDemoStatus() };
     }
 }
 public sealed record RuntimeInfo(string DotnetVersion, string ApplicationVersion, string BuildId, string RunId);
@@ -62,6 +70,7 @@ public sealed record Response
     public ImmutableArray<OrderSummary>? Orders { get; init; }
     public DetailResult? Detail { get; init; }
     public SupportResult? Support { get; init; }
+    public TrackingResult? Tracking { get; init; }
     public string? Error { get; init; }
 }
 [JsonSourceGenerationOptions(PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase)]

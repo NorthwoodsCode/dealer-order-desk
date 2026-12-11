@@ -15,14 +15,17 @@ public sealed record OrderSnapshot(OrderDetails Order, DateTimeOffset LastVerifi
 public sealed record OrderSummary(OrderDirectoryEntry Directory, string Status, DateTimeOffset? LastVerifiedAt);
 public sealed record DiagnosticRecord(string Reference, string AccountId, string OrderId, DateTimeOffset AttemptedAt,
     double DurationMs, string Outcome, bool SnapshotUsed, DateTimeOffset? PriorVerifiedAt, string RunId,
-    long Revision, string Summary);
+    long Revision, string Summary, string Kind = "order", string? ShipmentId = null);
 public sealed record DetailResult(string Outcome, OrderDetails? Order, OrderDirectoryEntry? Directory,
     DateTimeOffset? LastVerifiedAt, DateTimeOffset? LastAttemptedAt, string? SupportReference, string Message,
-    string RunId, long Revision);
+    string RunId, long Revision, bool HasTrackingExample = false);
 public sealed record SupportResult(string Outcome, DiagnosticRecord? Diagnostic, string Message);
-public sealed record DemoStatus(Persona Persona, bool SourceAvailable, long Revision, string RunId, DateTimeOffset SeedBaseAt);
+public sealed record DemoStatus(Persona Persona, bool SourceAvailable, long Revision, string RunId, DateTimeOffset SeedBaseAt, bool TrackingAvailable);
 public sealed record SeedData(ImmutableArray<OrderDirectoryEntry> Directory, ImmutableDictionary<string, OrderDetails> Orders,
-    ImmutableArray<string> InitiallySaved);
+    ImmutableArray<string> InitiallySaved)
+{
+    public ImmutableDictionary<string, Shipment> Shipments { get; init; } = ImmutableDictionary<string, Shipment>.Empty;
+}
 
 public interface IOrderSource
 {
@@ -42,6 +45,12 @@ public sealed class SessionState
     public long Revision { get; set; }
     public string PersonaId { get; set; } = "dealer-a";
     public bool SourceAvailable { get; set; } = true;
+    public bool TrackingAvailable { get; set; } = true;
+    public long TrackingRevision { get; set; }
+    public DateTimeOffset? TrackingStartedAt { get; set; }
+    public int TrackingStepOffset { get; set; }
+    public Dictionary<(string Account, string Shipment), TrackingSnapshot> TrackingSnapshots { get; } = [];
+    public Dictionary<string, long> TrackingReadSequences { get; } = [];
     public Dictionary<(string Account, string Order), OrderSnapshot> Snapshots { get; } = [];
     public Dictionary<string, DiagnosticRecord> Diagnostics { get; } = [];
     public Dictionary<string, long> ReadSequences { get; } = [];

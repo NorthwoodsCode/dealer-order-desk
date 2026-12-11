@@ -25,3 +25,9 @@ Next read `WorkflowTests.cs`. The controlled source proves the difficult cases w
 Then run `npm run verify`. Playwright exercises the compiled Release artifact, not Vite's development server or intercepted business responses. Only static-file failure and clipboard denial are simulated by browser tests. The same workflow helper drives tests, screenshots and live verification.
 
 The code is AI-assisted project work. It supplies demonstrable application behavior, not claims of prior professional platform integration. Real ERP adapters, production authentication, REST/SQL hosting and offline cold startup would each need additional implementation and evidence.
+
+## Tracking extension
+
+Start at `TrackingService.GetTrackingAsync` and `TrackingTests.T2_OutagePreservesLocationTimestampAndEstimateAndSupportResolvesActualAttempt`. The user-visible promise is that a failed tracking check cannot silently move a vehicle, refresh its verification time, or update its arrival estimate. `T6` proves older packets cannot move the marker backward; `T8`/`T9` cover state changes and overlapping reads. The TypeScript workflow in `tests/e2e/tracking-workflow.mjs` exercises those customer-visible behaviors through the real WebAssembly service and is reused for captures and live deployment verification.
+
+`SimulatedTrackingSource` owns accelerated playback; `tracking.tsx` only projects and renders its coordinates. The code does not implement real GPS, a carrier API, road routing or delivery confirmation. See [tracking documentation](TRACKING.md).

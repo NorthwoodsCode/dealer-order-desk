@@ -1,0 +1,126 @@
+{
+  "local": {
+    "build": {
+      "buildId": "local-a929d83353b3",
+      "builtAt": "2026-12-11T03:39:53.211Z"
+    },
+    "core": {
+      "total": "40",
+      "executed": "40",
+      "passed": "40",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "browser": {
+      "startTime": "2026-12-11T03:39:54.367Z",
+      "duration": 108070.603,
+      "expected": 20,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "command": "npm run verify",
+    "transport": "Real Release C# WebAssembly; business responses not mocked"
+  },
+  "visual": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "darkTextContrast": [
+      {
+        "text": "SIMULATED DELIVERY TRACKING",
+        "ratio": 19.168645448127652
+      },
+      {
+        "text": "Prepare for an incoming shipment with its last reported position. Fictional",
+        "ratio": 9.801007323707958
+      },
+      {
+        "text": "Location updates unavailable",
+        "ratio": 9.143099896067435
+      },
+      {
+        "text": "The simulated tracking feed is unavailable.",
+        "ratio": 9.143099896067435
+      },
+      {
+        "text": "The marker and arrival estimate are from the last verified update.",
+        "ratio": 9.143099896067435
+      },
+      {
+        "text": "Delivery map",
+        "ratio": 15.761075593227458
+      },
+      {
+        "text": "Location & arrival",
+        "ratio": 15.761075593227458
+      },
+      {
+        "text": "Saved simulated arrival window",
+        "ratio": 8.311108285122048
+      },
+      {
+        "text": "Dec 10, 10:10:15 PM CST \u2013 Dec 10, 10:25:15 PM CST",
+        "ratio": 14.553357404588928
+      },
+      {
+        "text": "Illustrative estimate, not a delivery commitment.",
+        "ratio": 8.311108285122048
+      },
+      {
+        "text": "Location reported",
+        "ratio": 9.000810074519546
+      },
+      {
+        "text": "Dec 10, 9:45:15 PM CST",
+        "ratio": 15.761075593227458
+      },
+      {
+        "text": "Location last verified",
+        "ratio": 9.000810074519546
+      },
+      {
+        "text": "Dec 10, 9:45:15 PM CST",
+        "ratio": 15.761075593227458
+      },
+      {
+        "text": "Latest location check",
+        "ratio": 9.000810074519546
+      },
+      {
+        "text": "Dec 10, 9:45:15 PM CST",
+        "ratio": 15.761075593227458
+      },
+      {
+        "text": "Fictional coordinates",
+        "ratio": 9.000810074519546
+      },
+      {
+        "text": "44.6200, -89.8300",
+        "ratio": 15.761075593227458
+      },
+      {
+        "text": "On this shipment",
+        "ratio": 15.761075593227458
+      },
+      {
+        "text": "8 sample siding panels remain unshipped. No vehicle location or arrival est",
+        "ratio": 9.631138284852785
+      }
+    ],
+    "overflow": false
+  },
+  "publication": "Pending tracking deployment; previous live build remains documented below."
+}

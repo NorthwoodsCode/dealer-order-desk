@@ -2,6 +2,7 @@ import {chromium,expect} from '@playwright/test';
 import {mkdirSync,writeFileSync} from 'node:fs';
 import path from 'node:path';
 import {root} from './common.mjs';
+import {trackingWorkflow} from '../tests/e2e/tracking-workflow.mjs';
 import {boot,mainWorkflow} from '../tests/e2e/workflow.mjs';
 const url=process.argv[2];
 if(!url || new URL(url).protocol!=='https:') throw new Error('Usage: npm run smoke:live -- https://owner.github.io/dealer-order-desk/');
@@ -22,6 +23,7 @@ try {
   if(process.env.EXPECTED_BUILD_ID) expect(build.buildId).toBe(process.env.EXPECTED_BUILD_ID);
   const runtime=await page.getByTestId('runtime-ready').textContent();
   const workflow=await mainWorkflow(page);
+  const tracking=await trackingWorkflow(page);
   await page.reload();
   await expect(page.getByRole('heading',{name:'DEMO-1042',exact:true})).toBeVisible();
   await expect(page.getByText('Order information verified just now.',{exact:true})).toBeVisible();
@@ -29,7 +31,7 @@ try {
   expect(wasm.length).toBeGreaterThan(0);
   for(const asset of assets){expect(asset.url.startsWith(url)).toBe(true);expect(asset.status).toBe(200);if(asset.url.endsWith('.wasm'))expect(asset.type).toContain('application/wasm');if(asset.url.endsWith('.js'))expect(asset.type).toMatch(/javascript/);}
   expect(errors).toEqual([]);
-  const result={status:'Passed',url,...build,runtime,readyMs,checkedAt:new Date().toISOString(),workflow,wasmAssets:wasm.length,errors};
+  const result={status:'Passed',url,...build,runtime,readyMs,checkedAt:new Date().toISOString(),workflow,tracking,wasmAssets:wasm.length,errors};
   mkdirSync(path.join(root,'artifacts'),{recursive:true});
   writeFileSync(path.join(root,'artifacts/live-smoke.json'),JSON.stringify(result,null,2));
   console.log(JSON.stringify(result,null,2));

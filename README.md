@@ -1,6 +1,6 @@
 # Dealer Order Desk
 
-A dealer order-status proof of concept: open an order, simulate a source outage, retain its last verified information, investigate the matching support reference, then restore the source and refresh.
+A dealer order-status proof of concept: open an order, simulate a source outage, retain its last verified information, investigate the matching support reference, then restore the source and refresh. The delivery-tracking extension shows a fictional shipment on a map, with a separate location feed, outage fallback and matching support diagnostics.
 
 [Open the demo](https://northwoodscode.github.io/dealer-order-desk/) · [Role alignment](#alignment-with-the-customer-solutions-developer-role) · [Build and run](#build-and-run) · [Build/deployment runs](https://github.com/NorthwoodsCode/dealer-order-desk/actions/workflows/pages.yml) · [Two-minute demo guide](docs/DEMO_GUIDE.md) · [Verification record](docs/IMPLEMENTATION_STATUS.md)
 
@@ -20,6 +20,14 @@ The interface uses red, near-black and white, informed by [Wausau Supply’s pub
 [Dark orders](docs/screenshots/dark-orders.png) · [Dark support investigation](docs/screenshots/dark-support-investigation.png)
 
 [Fresh order](docs/screenshots/fresh-order.png) · [Cached order](docs/screenshots/cached-order.png) · [Matching support investigation](docs/screenshots/support-investigation.png) · [Uncached outage](docs/screenshots/unavailable-order.png)
+
+## Delivery tracking example
+
+Open **DEMO-1042 → Track shipment**. Follow a fictional vehicle on an illustrative map, advance its location, simulate a tracking outage, investigate its reference, then restore the tracking feed. The 12 shipped siding panels are assigned to SHIP-1042-A; the eight unshipped panels have no vehicle position or arrival estimate. C# produces the playback, timestamps and estimated arrival window. React displays the results, with automatic checks every 15 seconds while the tracking page is visible.
+
+**This is simulated delivery tracking, not live GPS or a WSC/carrier integration.** The route and arrival window are fictional; vehicle position does not prove delivery. The Pages demo uses no external map service, location permission or API credentials. Order-source and tracking-feed outages are independent. See the [customer walkthrough, architecture and tests](docs/TRACKING.md).
+
+[Tracking map](docs/screenshots/tracking.png) · [Tracking outage](docs/screenshots/tracking-outage.png) · [Tracking support](docs/screenshots/tracking-support.png) · [Dark tracking map](docs/screenshots/dark-tracking.png)
 
 ## Alignment with the Customer Solutions Developer role
 

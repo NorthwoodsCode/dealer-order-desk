@@ -1,15 +1,33 @@
 {
-  "status": "Passed",
-  "theme": "dark",
-  "url": "https://northwoodscode.github.io/dealer-order-desk/",
-  "buildId": "24db4545f94eb678249fff9e6b5cd71773966d4b",
+  "buildId": "local-a929d83353b3",
+  "builtAt": "2026-12-11T03:39:53.211Z",
   "viewport": {
     "width": 1180,
     "height": 820
   },
-  "capturedAt": "2026-12-11T01:28:34.806Z",
-  "reference": "DOD-689D7F04A1C944309AD9604CB434E144",
-  "verified": "Dec 10, 7:28:32 PM CST",
-  "recoveredAt": "Dec 10, 7:28:34 PM CST",
-  "sourceUpdated": "Dec 10, 5:28:31 PM CST"
+  "capturedAt": "2026-12-11T03:46:35.993Z",
+  "reference": "DOD-9E36B35278F74530B61F9B8CAB7A4924",
+  "verified": "Dec 10, 9:46:29 PM CST",
+  "recoveredAt": "Dec 10, 9:46:31 PM CST",
+  "sourceUpdated": "Dec 10, 7:46:28 PM CST",
+  "tracking": {
+    "initial": "44.62,-89.83",
+    "position": "44.66,-89.78",
+    "reported": "2026-12-11T03:46:32.993+00:00",
+    "verified": "2026-12-11T03:46:33.193+00:00",
+    "recovered": "2026-12-11T03:46:34.948+00:00",
+    "reference": "DOD-9F1E8AB428CD4F68B5DC54347BC56EED",
+    "orderVerified": "Dec 10, 9:46:32 PM CST",
+    "shipment": "SHIP-1042-A"
+  },
+  "darkTracking": {
+    "initial": "44.62,-89.83",
+    "position": "44.66,-89.78",
+    "reported": "2026-12-11T03:46:32.993+00:00",
+    "verified": "2026-12-11T03:46:33.193+00:00",
+    "recovered": "2026-12-11T03:46:34.948+00:00",
+    "reference": "DOD-9F1E8AB428CD4F68B5DC54347BC56EED",
+    "orderVerified": "Dec 10, 9:46:32 PM CST",
+    "shipment": "SHIP-1042-A"
+  }
 }

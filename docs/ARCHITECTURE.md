@@ -32,7 +32,7 @@ The allowlisted personas are Dealer A, Dealer B, and Support. A reference is not
 
 Reset creates a new run, fixture dates and seed snapshots, returns to Dealer A, and clears diagnostics. Persona/scenario changes advance revision while preserving history. An obsolete request cannot commit snapshots or diagnostics; older same-order reads cannot overwrite newer ones. React also discards results from obsolete navigation generations and clears protected content on persona switches.
 
-Hash navigation preserves the session. Reload creates a new runtime and a clean default Dealer A session, then resolves the requested route. Independent tabs have independent memory. No localStorage, IndexedDB, service worker, origin-wide cache cleanup, or résumé configuration is used.
+Hash navigation preserves the session. Reload creates a new runtime and a clean default Dealer A session, then resolves the requested route. Independent tabs have independent memory. Business state is not persisted. Only the isolated appearance preference uses localStorage; no IndexedDB, service worker, origin-wide cache cleanup, or résumé configuration is used.
 
 ## Build boundary
 
@@ -47,3 +47,9 @@ References: [Microsoft .NET browser interop](https://learn.microsoft.com/en-us/a
 ## Appearance preference
 
 The header’s accessible **Dark theme** toggle switches the CSS theme without rebuilding the React application or restarting C# services. The HTML applies the saved/device preference before the application loads, including startup/error states. With no manual selection, device-theme changes are followed. Only `dealer-order-desk:theme` (`light` or `dark`) is written to localStorage; storage denial is handled, and no business data or other project’s keys are read, changed or cleared. The dark palette includes form controls, tables, cached/unavailable notices and support diagnostics.
+
+## Delivery tracking extension
+
+The user-authorized tracking extension adds a fourth hash route, `#/orders/DEMO-1042/tracking`, without introducing a backend dependency. `DemoComposition.CreateSession` composes the order and tracking services with the same C# session store and clock. Tracking has its own source availability, scenario revision, read sequences and account/shipment-keyed snapshots. Reset creates a new shared session, invalidating pending reads in both services. Support diagnostics identify their kind and shipment so the support view can return to the correct workflow.
+
+The route, vehicle, coordinates and arrival window are fictional. The browser's SVG only projects the C# coordinates; C# generates and validates location updates and derives shipped/unassigned contents. See [the tracking design and verification](TRACKING.md) for freshness, failure, playback, account-scoping and production integration boundaries.

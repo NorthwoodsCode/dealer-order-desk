@@ -1,19 +1,26 @@
 export interface Persona { id: string; name: string; role: 'DealerUser' | 'SupportAgent'; accounts: string[] }
-export interface DemoStatus { persona: Persona; sourceAvailable: boolean; revision: number; runId: string; seedBaseAt: string }
+export interface DemoStatus { persona: Persona; sourceAvailable: boolean; revision: number; runId: string; seedBaseAt: string; trackingAvailable: boolean }
 export interface RuntimeInfo { dotnetVersion: string; applicationVersion: string; buildId: string; runId: string }
 export interface DirectoryEntry { orderId: string; accountId: string; dealerName: string; purchaseOrder: string; placedAt: string }
 export interface Summary { directory: DirectoryEntry; status: string; lastVerifiedAt: string | null }
 export interface Order { orderId: string; accountId: string; status: string; sourceUpdatedAt: string; lines: {sku: string; description: string; ordered: number; shipped: number; remaining: number}[]; history: {status: string; at: string; description: string}[] }
-export interface Detail { outcome: 'fresh'|'cached'|'unavailable'|'not_found'|'invalid_source_data'|'demo_state_changed'|'unexpected_error'; order: Order|null; directory: DirectoryEntry|null; lastVerifiedAt: string|null; lastAttemptedAt: string|null; supportReference: string|null; message: string; runId: string; revision: number }
-export interface Diagnostic { reference: string; accountId: string; orderId: string; attemptedAt: string; durationMs: number; outcome: string; snapshotUsed: boolean; priorVerifiedAt: string|null; runId: string; revision: number; summary: string }
+export interface Detail { outcome: 'fresh'|'cached'|'unavailable'|'not_found'|'invalid_source_data'|'demo_state_changed'|'unexpected_error'; order: Order|null; directory: DirectoryEntry|null; lastVerifiedAt: string|null; lastAttemptedAt: string|null; supportReference: string|null; message: string; runId: string; revision: number; hasTrackingExample: boolean }
+export interface Diagnostic { reference: string; accountId: string; orderId: string; attemptedAt: string; durationMs: number; outcome: string; snapshotUsed: boolean; priorVerifiedAt: string|null; runId: string; revision: number; summary: string; kind: 'order'|'tracking'; shipmentId: string|null }
 export interface Support { outcome: 'found'|'forbidden'|'not_found'; diagnostic: Diagnostic|null; message: string }
+export interface GeoPoint { latitude:number; longitude:number }
+export interface ShipmentLine { sku:string; description:string; quantity:number }
+export interface Shipment { shipmentId:string; orderId:string; accountId:string; vehicleLabel:string; originLabel:string; destinationLabel:string; route:GeoPoint[]; lines:ShipmentLine[]; unassignedLines:ShipmentLine[] }
+export interface VehicleLocation { shipmentId:string; accountId:string; sequence:number; routeIndex:number; position:GeoPoint; reportedAt:string; arrivalWindowStart:string; arrivalWindowEnd:string }
+export interface Tracking { outcome:'fresh'|'cached'|'unavailable'|'not_found'|'not_tracked'|'invalid_source_data'|'demo_state_changed'|'unexpected_error'; shipment:Shipment|null; location:VehicleLocation|null; lastVerifiedAt:string|null; lastAttemptedAt:string|null; supportReference:string|null; message:string; runId:string; revision:number }
+export type TrackingAction = 'normal'|'outage'|'advance'|'uncached';
 export interface OrderDeskClient {
   getRuntimeInfo(): Promise<RuntimeInfo>; getSession(): Promise<Persona>; getDemoStatus(): Promise<DemoStatus>;
   selectPersona(personaId: string): Promise<DemoStatus>; setScenario(action: 'normal'|'outage'|'uncached'): Promise<DemoStatus>;
   resetDemo(): Promise<DemoStatus>; listOrders(search: string, status: string): Promise<Summary[]>;
+  getTracking(orderId:string): Promise<Tracking>; setTrackingScenario(orderId:string,action:TrackingAction): Promise<DemoStatus>;
   getOrder(orderId: string): Promise<Detail>; getSupportRequest(reference: string): Promise<Support>;
 }
-type Envelope = { runtime?: RuntimeInfo; session?: Persona; demo?: DemoStatus; orders?: Summary[]; detail?: Detail; support?: Support; error?: string };
+type Envelope = { runtime?: RuntimeInfo; session?: Persona; demo?: DemoStatus; orders?: Summary[]; detail?: Detail; support?: Support; tracking?: Tracking; error?: string };
 type Dispatcher = (operation: string, input: string) => Promise<string>;
 let initialized: Promise<Dispatcher> | undefined;
 function initialize(): Promise<Dispatcher> {
@@ -40,6 +47,8 @@ export class WasmOrderDeskClient implements OrderDeskClient {
   setScenario = (action: 'normal'|'outage'|'uncached') => this.call('setScenario', 'demo', {action});
   resetDemo = () => this.call('resetDemo', 'demo');
   listOrders = (search: string, status: string) => this.call('listOrders', 'orders', {search, status});
+  getTracking = (orderId:string) => this.call('getTracking','tracking',{orderId});
+  setTrackingScenario = (orderId:string,action:TrackingAction) => this.call('setTrackingScenario','demo',{orderId,action});
   getOrder = (orderId: string) => this.call('getOrder', 'detail', {orderId});
   getSupportRequest = (reference: string) => this.call('getSupportRequest', 'support', {reference});
 }

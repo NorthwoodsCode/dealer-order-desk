@@ -26,6 +26,6 @@ The files have not been inspected in Microsoft PowerPoint or on a physical prese
 
 ## Scope and maintenance
 
-This deck describes the current GitHub Pages/WebAssembly application. REST, SQL persistence, Optimizely, live ERP, EDI, CPQ and production authentication are not implemented. The support handoff belongs to one browser session, rather than a shared support database. Reload/reset clears business state; only the theme preference is remembered.
+This deck records the GitHub Pages/WebAssembly application at commit `24db454`. The subsequently added [delivery tracking simulation](../TRACKING.md) is not shown in these slides; the deck's original test counts and screenshots remain a dated record. REST, SQL persistence, Optimizely, live ERP, EDI, CPQ and production authentication are not implemented. The support handoff belongs to one browser session, rather than a shared support database. Reload/reset clears business state; only the theme preference is remembered.
 
 After application changes, refresh the screenshots, evidence, feature claims and test counts together. Keep slide 5's illustrative clock values labeled. Do not present these static captures as proof of a newer release. No application source or deployment configuration changed to create this deck.

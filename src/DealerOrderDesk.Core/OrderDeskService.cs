@@ -17,7 +17,7 @@ public sealed class OrderDeskService(IOrderSource source, ISessionStore store, I
     }
     public Persona GetSession() => GetDemoStatus().Persona;
     private static Persona Active(SessionState s) => Personas.Single(p => p.Id == s.PersonaId);
-    private static DemoStatus Status(SessionState s) => new(Active(s), s.SourceAvailable, s.Revision, s.RunId, s.SeedBaseAt);
+    private static DemoStatus Status(SessionState s) => new(Active(s), s.SourceAvailable, s.Revision, s.RunId, s.SeedBaseAt, s.TrackingAvailable);
 
     public DemoStatus SelectPersona(string id)
     {
@@ -140,7 +140,7 @@ public sealed class OrderDeskService(IOrderSource source, ISessionStore store, I
             {
                 var verified = clock.GetUtcNow();
                 s.Snapshots[(directory.AccountId, orderId)] = new(accepted, verified);
-                return new("fresh", accepted, directory, verified, attempted, null, "Order information verified just now.", s.RunId, s.Revision);
+                return new("fresh", accepted, directory, verified, attempted, null, "Order information verified just now.", s.RunId, s.Revision, s.Seed.Shipments.ContainsKey(orderId));
             }
             var canFallback = failure is "source_unavailable" or "source_timeout";
             var useSnapshot = canFallback && previous is not null;
@@ -152,7 +152,7 @@ public sealed class OrderDeskService(IOrderSource source, ISessionStore store, I
                 useSnapshot ? previous!.LastVerifiedAt : null, attempted, reference,
                 useSnapshot ? "We couldn't refresh this order. Showing the last verified information."
                     : canFallback ? "Order status is temporarily unavailable. Try refreshing, or use the reference when investigating this demo." : summary,
-                s.RunId, s.Revision);
+                s.RunId, s.Revision, s.Seed.Shipments.ContainsKey(orderId));
         }
     }
     private static DetailResult Error(string outcome, string message, SessionState s) => new(outcome, null, null, null, null, null, message, s.RunId, s.Revision);
