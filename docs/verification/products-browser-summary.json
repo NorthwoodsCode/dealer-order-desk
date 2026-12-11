@@ -125,5 +125,84 @@
     ],
     "recordPreview": "Fictional preview attempts visible"
   },
-  "publication": "Pending hosted deployment and independent live check."
+  "publication": "Deployed and independently verified.",
+  "actions": {
+    "url": "https://github.com/NorthwoodsCode/dealer-order-desk/actions/runs/48859349821",
+    "commit": "a79c0478f8d898b4b0a42984c8113b1506d15671",
+    "core": {
+      "total": "54",
+      "executed": "54",
+      "passed": "54",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "browser": {
+      "startTime": "2026-12-11T19:34:19.314Z",
+      "duration": 96582.473,
+      "expected": 37,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "timeFormatting": {
+      "passed": 6,
+      "failed": 0,
+      "evidence": "Successful npm run verify step; six formatting tests."
+    },
+    "status": "completed",
+    "conclusion": "success",
+    "attempt": 1
+  },
+  "artifact": {
+    "directory": "artifacts/products-deployed-pages/",
+    "zip": "artifacts/dealer-order-desk-deployed.zip",
+    "sha256": "f0e7b792181aaada01b3495a0b5b79d1194ad84795c92e85f91e48df7ffb5e70",
+    "files": 26,
+    "previousBackup": "artifacts/insights-deployed-backup.zip",
+    "integrity": "Extracted files and ZIP match the downloaded Pages artifact byte for byte. Screenshots and WebM match the hosted capture."
+  },
+  "live": {
+    "actions": "products-actions-live-smoke.json",
+    "independent": "products-independent-live-smoke.json",
+    "bothPassed": true,
+    "note": "Both completed the order/tracking workflows, all four journeys, metrics walkthrough and actual WebGL product/configuration walkthrough with normal assertion budgets."
+  },
+  "media": {
+    "webm": "artifacts/dealer-order-desk-walkthrough.webm",
+    "mp4": "artifacts/dealer-order-desk-walkthrough.mp4",
+    "sha256": "8e3c0a407f82f8257aba04e5f9ad4803f0be80374e7f97f977fbdf4fd9fc6db7",
+    "playbackSlowdown": 4,
+    "probe": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1180,
+          "height": 820,
+          "pix_fmt": "yuv420p"
+        }
+      ],
+      "format": {
+        "duration": "103.160000",
+        "size": "6808429"
+      }
+    },
+    "refreshedOn": "2026-12-11",
+    "fullDecode": {
+      "status": "Passed",
+      "command": "ffmpeg -v error -i artifacts/dealer-order-desk-walkthrough.mp4 -f null -",
+      "errors": []
+    }
+  }
 }

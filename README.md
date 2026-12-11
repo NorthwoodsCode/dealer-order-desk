@@ -35,13 +35,15 @@ Open [Portal insights](https://northwoodscode.github.io/dealer-order-desk/#/insi
 
 **This demo session** measures actual interactions with simulated sources. **Fictional business example** calculates population/support/delivery metrics from inspectable example records: 60% adoption, 75% positive feedback, nine contacts per 100 orders and 80% arrival-estimate accuracy. These are fictional illustrations, not Wausau results or targets. Use the guided measurement walkthrough, feed/age filters and JSON evidence download to explain how a decision follows from the data. [Definitions, examples and walkthrough](docs/PORTAL_INSIGHTS.md).
 
-Published and verified: **47 C# tests, six time-formatting tests and 30 browser tests** passed locally and in GitHub Actions. Hosted and independent live checks also passed the metrics walkthrough. [Deployment evidence](docs/IMPLEMENTATION_STATUS.md#portal-insights).
+The earlier Insights release passed **47 C# tests, six time-formatting tests and 30 browser tests** passed locally and in GitHub Actions. Hosted and independent live checks also passed the metrics walkthrough. [Deployment evidence](docs/IMPLEMENTATION_STATUS.md#portal-insights-historical).
 
 ## 3D product explorer
 
 Open **DEMO-1042 → View products in 3D** to explore an illustrative Diamond Kote siding-and-trim assembly. Rotate or select components to connect them to the existing sample SKUs and order quantities. A separate configuration sandbox uses C# validation, retains the last accepted preview after rejection, and never changes the placed order. Product names come from linked manufacturer pages; the geometry, swatches, SKU assignments and trim constraint are explicitly illustrative.
 
 **Portal insights → 3D experience** measures rendering, time until interactive, configuration acceptance and optional helpfulness, with raw evidence and a separate fictional dataset. The interface loads 3D on demand and provides a static fallback. [Sources, walkthrough, architecture and metric definitions](docs/PRODUCT_EXPLORER.md).
+
+Published and verified: **54 C# tests, six time-formatting tests and all 37 browser tests** passed in GitHub Actions. Hosted and independent live checks also completed the actual 3D/configuration workflow. [Deployment evidence](docs/IMPLEMENTATION_STATUS.md#product-explorer).
 
 ## Delivery tracking example
 

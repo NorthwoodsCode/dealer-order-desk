@@ -1,33 +1,33 @@
 {
-  "buildId": "153a0677e93c910d3068e5d18da551d0ce8bed88",
-  "builtAt": "2026-12-11T17:49:50.543Z",
+  "buildId": "a79c0478f8d898b4b0a42984c8113b1506d15671",
+  "builtAt": "2026-12-11T19:34:18.781Z",
   "viewport": {
     "width": 1180,
     "height": 820
   },
-  "capturedAt": "2026-12-11T17:51:26.136Z",
-  "reference": "DOD-96FAE283F0FA41C29BD720440FA5F4DA",
-  "verified": "Dec 11, 11:51:16 AM CST",
-  "recoveredAt": "Dec 11, 11:51:17 AM CST",
-  "sourceUpdated": "Dec 11, 9:51:16 AM CST",
+  "capturedAt": "2026-12-11T19:36:21.293Z",
+  "reference": "DOD-52EC7A50B6A04235B5539BC38C4AE738",
+  "verified": "Dec 11, 1:36:07 PM CST",
+  "recoveredAt": "Dec 11, 1:36:08 PM CST",
+  "sourceUpdated": "Dec 11, 11:36:06 AM CST",
   "tracking": {
     "initial": "44.62,-89.83",
     "position": "44.66,-89.78",
-    "reported": "2026-12-11T17:51:19.092+00:00",
-    "verified": "2026-12-11T17:51:19.292+00:00",
-    "recovered": "2026-12-11T17:51:20.56+00:00",
-    "reference": "DOD-F1E57CA37CB64F928A33551366A17415",
-    "orderVerified": "Dec 11, 11:51:18 AM CST",
+    "reported": "2026-12-11T19:36:09.797+00:00",
+    "verified": "2026-12-11T19:36:09.997+00:00",
+    "recovered": "2026-12-11T19:36:11.274+00:00",
+    "reference": "DOD-87DC119EFE4C4A46A4B682D2CCE60F89",
+    "orderVerified": "Dec 11, 1:36:09 PM CST",
     "shipment": "SHIP-1042-A"
   },
   "darkTracking": {
     "initial": "44.62,-89.83",
     "position": "44.66,-89.78",
-    "reported": "2026-12-11T17:51:19.092+00:00",
-    "verified": "2026-12-11T17:51:19.292+00:00",
-    "recovered": "2026-12-11T17:51:20.56+00:00",
-    "reference": "DOD-F1E57CA37CB64F928A33551366A17415",
-    "orderVerified": "Dec 11, 11:51:18 AM CST",
+    "reported": "2026-12-11T19:36:09.797+00:00",
+    "verified": "2026-12-11T19:36:09.997+00:00",
+    "recovered": "2026-12-11T19:36:11.274+00:00",
+    "reference": "DOD-87DC119EFE4C4A46A4B682D2CCE60F89",
+    "orderVerified": "Dec 11, 1:36:09 PM CST",
     "shipment": "SHIP-1042-A"
   },
   "journeys": [
@@ -37,23 +37,23 @@
     },
     {
       "scenario": "saved",
-      "reference": "DOD-F5702AEE992944EEA81F94AB6C2FE95C",
+      "reference": "DOD-BC38E41A9F2B4BCCB650670035D424FB",
       "result": "matching diagnostic and recovery verified"
     },
     {
       "scenario": "unavailable",
-      "reference": "DOD-812A431FF20C4DF899A00E77C0256F18",
+      "reference": "DOD-3B77F5D2A8764D5782752BA226750460",
       "result": "matching diagnostic and recovery verified"
     },
     {
       "scenario": "delivery",
-      "reference": "DOD-A0CDEE2B781843C78FC949341D3CBDA1",
+      "reference": "DOD-6015A8AE4A5B4313875E837E4FB74FE1",
       "result": "matching diagnostic and recovery verified"
     }
   ],
   "darkJourney": {
     "scenario": "delivery",
-    "reference": "DOD-E6E9C54405374A5E893C1B2A43FA309C",
+    "reference": "DOD-929E867E067E4A918D67527181B3AB59",
     "result": "matching diagnostic and recovery verified"
   },
   "insights": {
@@ -83,5 +83,37 @@
       "arrival": "80%"
     },
     "result": "Live workflow, feedback, recovery and calculated fictional examples verified"
+  },
+  "products": {
+    "renderer": "WebGL frame rendered",
+    "session": {
+      "rendering": "100%",
+      "configurationAcceptance": "50%",
+      "helpfulness": "100%",
+      "timeUntilInteractive": "398.7 ms"
+    },
+    "example": {
+      "rendering": "90%",
+      "medianMs": 1400,
+      "configurationAcceptance": "80%",
+      "helpfulness": "75%"
+    },
+    "result": "Product mapping, rejected/accepted C# drafts, order preservation and metrics verified"
+  },
+  "darkProducts": {
+    "renderer": "WebGL frame rendered",
+    "session": {
+      "rendering": "100%",
+      "configurationAcceptance": "50%",
+      "helpfulness": "100%",
+      "timeUntilInteractive": "293.2 ms"
+    },
+    "example": {
+      "rendering": "90%",
+      "medianMs": 1400,
+      "configurationAcceptance": "80%",
+      "helpfulness": "75%"
+    },
+    "result": "Product mapping, rejected/accepted C# drafts, order preservation and metrics verified"
   }
 }

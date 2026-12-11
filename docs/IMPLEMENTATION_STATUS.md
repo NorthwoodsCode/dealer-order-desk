@@ -2,7 +2,7 @@
 
 The follow-up [specification re-review](REVIEW.md) records the corrected clipboard feedback, expanded push-trigger coverage, clean setup verification, and additional browser cases. The product-explorer extension is recorded first; the original gates, palette and dark-theme proofs below remain historical.
 
-Portal insights deployed and independently checked on December 11, 2026. Earlier deployment records remain below. This record distinguishes the compiled application, hosted deployment, browser emulation and physical device testing.
+The product explorer deployed and was independently checked on December 11, 2026. Earlier deployment records remain below. This record distinguishes the compiled application, hosted deployment, browser emulation and physical device testing.
 
 ## Product explorer
 
@@ -14,11 +14,15 @@ The C# and formatting suites passed **54 and six tests** respectively. Strict Ty
 
 Desktop, portrait-tablet and dark phone layouts were visually inspected at 1180×820, 768×1024 and 390×844, with no page-level overflow or browser errors. An initial screenshot capture timed out during runtime startup while multiple browser jobs ran concurrently; the subsequent capture completed with the normal assertion budget after those jobs finished. Full light/dark product and configuration workflows are included in the screenshots and recording.
 
-The local scene chunk is 941,527 bytes uncompressed / 245,663 bytes gzip; the main JavaScript chunk is 300,198 / 91,126 bytes. The complete static artifact is 9,398,790 bytes. The larger scene triggers Vite's default chunk-size advisory; it is already dynamically imported, and the browser tests verify that Orders does not fetch it. Browser rendering and timings are not physical-tablet sign-off.
+The local scene chunk is 941,527 bytes uncompressed / 245,663 bytes gzip; the main JavaScript chunk is 300,198 / 91,127 bytes. The complete static artifact is 9,398,790 bytes. The larger scene triggers Vite's default chunk-size advisory; it is already dynamically imported, and the browser tests verify that Orders does not fetch it. Browser rendering and timings are not physical-tablet sign-off.
 
-Publication verification is pending.
+[Product-explorer workflow 48859349821](https://github.com/NorthwoodsCode/dealer-order-desk/actions/runs/48859349821) built, tested, captured and deployed commit `a79c0478f8d898b4b0a42984c8113b1506d15671` on its first attempt. The full hosted verification passed **54 C# tests, six time-formatting tests and all 37 browser cases**, strict TypeScript and Release compilation. The hosted browser run took 96.6 seconds with no skipped or flaky cases.
 
-## Portal insights
+Both the [Actions live check](verification/products-actions-live-smoke.json) and the [independent public-browser check](verification/products-independent-live-smoke.json) passed the existing order/tracking workflows, all four guided journeys, metrics walkthrough and actual WebGL product/configuration workflow. They verified the deployed build ID, real .NET runtime, direct-order reload and asset MIME types, with zero console/request errors. Single-run startup-to-Orders observations were 997 ms hosted and 4,214 ms independently; product opening-to-interactive observations were 454.5 ms and 907 ms. These are environment-specific observations, not performance guarantees.
+
+The exact deployed artifact and ZIP contain 26 files, verified byte for byte. The previous Insights ZIP is retained at `artifacts/insights-deployed-backup.zip`, alongside its earlier extracted directory. Screenshots and the WebM recording match the hosted capture. The refreshed H.264 MP4 is 103.16 seconds at 1180×820, slowed 4× for presentation, and fully decoded without errors. The checksums, media details and verification results are in the [product verification summary](verification/products-browser-summary.json). The archived slide deck does not show this extension.
+
+## Portal insights (historical)
 
 The new **Portal insights** route demonstrates ten related measures across dealer adoption, answers found, lookup speed, search friction, verification, freshness, support demand, partial-shipment questions, arrival estimates and observed recovery. Each card explains its calculation, a worked example, its possible value to Wausau Supply Company and a next action. [Definitions and walkthrough](PORTAL_INSIGHTS.md).
 
@@ -70,16 +74,17 @@ Single-run startup-to-Orders observations were 1,209 ms on the GitHub runner and
 | WASM workload | `wasm-tools`, manifest 10.0.116/10.0.100; runtime pack 10.0.16 |
 | Node / npm | 24.24.0 / 11.21.3 |
 | React / Vite / TypeScript | 19.3.1 / 8.4.2 / 5.9.3 |
+| React Three Fiber / Three.js | 9.8.2 / 0.187.0 |
 | Playwright / Chromium | 1.66.0 / 160.0.8195.19 |
-| Local application build | `local-4a9af123dc23` — all 47 core, six formatting and 30 browser cases passed |
-| Deployed application commit | `153a0677e93c910d3068e5d18da551d0ce8bed88` |
-| Deployable static directory | `artifacts/insights-deployed-pages/` — exact tested/uploaded Pages artifact downloaded from Insights Actions; `artifacts/pages/` retains the local build |
+| Local application build | `local-59cd195efa86` — 54 core, six formatting and 37 browser cases passed as recorded above |
+| Deployed application commit | `a79c0478f8d898b4b0a42984c8113b1506d15671` |
+| Deployable static directory | `artifacts/products-deployed-pages/` — exact tested/uploaded Pages artifact downloaded from product-explorer Actions; `artifacts/pages/` retains the local build |
 | Deployable ZIP | `artifacts/dealer-order-desk-deployed.zip` with adjacent SHA-256 file |
-| Core results | Local: `artifacts/core-tests/core.trx`; hosted: `artifacts/insights-actions/verification-evidence/artifacts/core-tests/core.trx` |
-| Browser results | Local: `artifacts/browser-results.json`; hosted: `artifacts/insights-actions/verification-evidence/artifacts/browser-results.json` |
+| Core results | Local: `artifacts/core-tests/core.trx`; hosted: `artifacts/products-actions/verification-evidence/artifacts/core-tests/core.trx` |
+| Browser results | Local: `artifacts/products-browser-a.json`, `-b.json`, `-c.json`; hosted: `artifacts/products-actions/verification-evidence/artifacts/browser-results.json` |
 | Screenshots and capture provenance | `docs/screenshots/`, including `evidence.json` (light) and `dark-evidence.json` (dark) |
 | Automated recording | `artifacts/dealer-order-desk-walkthrough.webm`; local H.264 MP4 backup also prepared, slowed 4× for easier viewing |
-| Live results | `docs/verification/insights-actions-live-smoke.json`, `insights-independent-live-smoke.json`, and `insights-browser-summary.json`; earlier records retained separately |
+| Live results | `docs/verification/products-actions-live-smoke.json`, `products-independent-live-smoke.json`, and `products-browser-summary.json`; earlier records retained separately |
 
 Local build/test environment: Linux, isolated temporary .NET/Node/browser installations, static loopback server at `/dealer-order-desk/`. Restricted-environment MSBuild process communication required running the build outside the sandbox. No such workaround is required in the GitHub-hosted Ubuntu workflow.
 

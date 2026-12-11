@@ -1,0 +1,78 @@
+{
+  "status": "Passed",
+  "url": "https://northwoodscode.github.io/dealer-order-desk/",
+  "buildId": "a79c0478f8d898b4b0a42984c8113b1506d15671",
+  "builtAt": "2026-12-11T19:34:18.781Z",
+  "runtime": "Connected · .NET 10.0.16",
+  "readyMs": 997,
+  "checkedAt": "2026-12-11T19:37:39.643Z",
+  "workflow": {
+    "reference": "DOD-92097EA9C95B4006831AD9B55A8E0252",
+    "verified": "Dec 11, 1:37:28 PM CST",
+    "recoveredAt": "Dec 11, 1:37:29 PM CST",
+    "sourceUpdated": "Dec 11, 11:37:27 AM CST"
+  },
+  "tracking": {
+    "initial": "44.62,-89.83",
+    "position": "44.66,-89.78",
+    "reported": "2026-12-11T19:37:30.153+00:00",
+    "verified": "2026-12-11T19:37:30.353+00:00",
+    "recovered": "2026-12-11T19:37:31.367+00:00",
+    "reference": "DOD-3F139F6FE6314743A65D03E3B6C2A17C",
+    "orderVerified": "Dec 11, 1:37:29 PM CST",
+    "shipment": "SHIP-1042-A"
+  },
+  "journeys": [
+    {
+      "scenario": "partial",
+      "result": "verified order loaded"
+    },
+    {
+      "scenario": "saved",
+      "reference": "DOD-CC437945F5214541BCA89FFE54328455",
+      "result": "matching diagnostic and recovery verified"
+    },
+    {
+      "scenario": "unavailable",
+      "reference": "DOD-ECD0CF98425948569278B5ABD0437836",
+      "result": "matching diagnostic and recovery verified"
+    },
+    {
+      "scenario": "delivery",
+      "reference": "DOD-0104028850EC4593B0C58C2BB1EB8809",
+      "result": "matching diagnostic and recovery verified"
+    }
+  ],
+  "insights": {
+    "session": {
+      "verification": "66.7%",
+      "answers": "100%",
+      "recovery": "0.7 seconds"
+    },
+    "example": {
+      "adoption": "60%",
+      "answers": "75%",
+      "verification": "80%",
+      "arrival": "80%"
+    },
+    "result": "Live workflow, feedback, recovery and calculated fictional examples verified"
+  },
+  "products": {
+    "renderer": "WebGL frame rendered",
+    "session": {
+      "rendering": "100%",
+      "configurationAcceptance": "50%",
+      "helpfulness": "100%",
+      "timeUntilInteractive": "454.5 ms"
+    },
+    "example": {
+      "rendering": "90%",
+      "medianMs": 1400,
+      "configurationAcceptance": "80%",
+      "helpfulness": "75%"
+    },
+    "result": "Product mapping, rejected/accepted C# drafts, order preservation and metrics verified"
+  },
+  "wasmAssets": 28,
+  "errors": []
+}
