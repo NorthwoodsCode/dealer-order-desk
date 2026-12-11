@@ -20,7 +20,10 @@ public sealed record InsightsReport(string Source, string RunId, DateTimeOffset 
     ImmutableArray<InsightCheck> Checks, ImmutableArray<InsightSearch> Searches, ImmutableArray<InsightFeedback> Feedback,
     ImmutableArray<InsightInvestigation> Investigations, ImmutableArray<InsightJourney> Journeys,
     ImmutableArray<InsightDealer> Dealers, ImmutableArray<InsightOrder> Orders,
-    ImmutableArray<InsightTicket> Tickets, ImmutableArray<InsightDelivery> Deliveries);
+    ImmutableArray<InsightTicket> Tickets, ImmutableArray<InsightDelivery> Deliveries)
+{
+    public ProductInsights ProductExperience { get; init; } = ProductInsights.Empty;
+}
 
 public sealed class InsightState
 {
@@ -108,6 +111,10 @@ public sealed class InsightsService(ISessionStore store, TimeProvider clock)
                 s.Insights.Feedback.Where(c => p.Accounts.Contains(c.AccountId)).ToImmutableArray(),
                 s.Insights.Investigations.Where(c => p.Accounts.Contains(c.AccountId)).ToImmutableArray(),
                 s.Insights.Journeys.Where(c => p.Accounts.Contains(c.AccountId)).ToImmutableArray(), [], [], [], []);
+            data = data with { Capped=data.Capped || (source=="session" && s.Products.Capped), ProductExperience=source=="example" ? ProductInsights.Example(data.From) : new(
+                s.Products.Attempts.Where(a=>p.Accounts.Contains(a.AccountId)).ToImmutableArray(),
+                s.Products.Submissions.Where(a=>p.Accounts.Contains(a.AccountId)).ToImmutableArray(),
+                s.Products.Feedback.Where(a=>p.Accounts.Contains(a.AccountId)).ToImmutableArray(),[]) };
         }
         return Calculate(data with { Feed = feed, OrderAgeMinutes = orderAgeMinutes });
     }
@@ -173,7 +180,7 @@ public sealed class InsightsService(ISessionStore store, TimeProvider clock)
         }
         metrics.Add(new("recovery", Percentile(recoveries, .5), "seconds", null, recoveries.Count,
             $"{recoveries.Count} closed / {open} open episodes. First failed check to next successful verification for the same account/order/feed. A restored simulator setting alone does not close an episode. Not ticket-resolution time."));
-        return d with { Metrics = metrics.ToImmutableArray() };
+        return d with { Metrics = metrics.ToImmutableArray(), ProductExperience=d.ProductExperience.Calculate() };
     }
     private static string Number(double? value) => value.HasValue ? Math.Round(value.Value, 1).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) : "not measured";
 }

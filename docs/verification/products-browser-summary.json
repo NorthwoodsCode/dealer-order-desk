@@ -1,0 +1,129 @@
+{
+  "local": {
+    "build": {
+      "buildId": "local-59cd195efa86",
+      "builtAt": "2026-12-11T19:25:53.578Z"
+    },
+    "core": {
+      "total": "54",
+      "executed": "54",
+      "passed": "54",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "timeFormatting": {
+      "passed": 6,
+      "failed": 0
+    },
+    "typecheck": "Passed",
+    "releaseBuild": "Passed",
+    "browserGroups": [
+      {
+        "file": "artifacts/products-browser-a.json",
+        "startTime": "2026-12-11T19:27:57.644Z",
+        "duration": 56732.323,
+        "expected": 13,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      {
+        "file": "artifacts/products-browser-b.json",
+        "startTime": "2026-12-11T19:29:40.377Z",
+        "duration": 62277.935999999994,
+        "expected": 14,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      {
+        "file": "artifacts/products-browser-c.json",
+        "startTime": "2026-12-11T19:30:59.330Z",
+        "duration": 60677.608,
+        "expected": 10,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    ],
+    "browserTotals": {
+      "passed": 37,
+      "failed": 0,
+      "skipped": 0,
+      "flaky": 0
+    },
+    "note": "Longer combined/standalone commands ended with SIGTERM after 25 and 18 browser passes. Their orphaned preview servers were stopped. All 37 cases then passed in three groups on the final Release artifact. Core/formatting suites passed before the final neutral material-highlight-only adjustment."
+  },
+  "visual": {
+    "build": {
+      "buildId": "local-59cd195efa86",
+      "builtAt": "2026-12-11T19:25:53.578Z"
+    },
+    "captures": [
+      {
+        "name": "products-desktop",
+        "viewport": {
+          "width": 1180,
+          "height": 820
+        },
+        "overflow": false
+      },
+      {
+        "name": "products-configuration",
+        "viewport": {
+          "width": 1180,
+          "height": 820
+        },
+        "overflow": false
+      },
+      {
+        "name": "products-portrait",
+        "viewport": {
+          "width": 768,
+          "height": 1024
+        },
+        "overflow": false
+      },
+      {
+        "name": "products-phone-dark",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "overflow": false
+      }
+    ],
+    "errors": [],
+    "timings": [
+      {
+        "name": "product-scene-hW6Rj3wB.js",
+        "durationMs": 21.099999997764826
+      }
+    ],
+    "assets": [
+      {
+        "name": "index-VH9oHVxc.js",
+        "bytes": 300198,
+        "gzipBytes": 91127
+      },
+      {
+        "name": "product-scene-hW6Rj3wB.js",
+        "bytes": 941527,
+        "gzipBytes": 245663
+      }
+    ],
+    "recordPreview": "Fictional preview attempts visible"
+  },
+  "publication": "Pending hosted deployment and independent live check."
+}

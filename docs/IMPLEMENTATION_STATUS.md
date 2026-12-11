@@ -1,8 +1,22 @@
 # Implementation and verification status
 
-The follow-up [specification re-review](REVIEW.md) records the corrected clipboard feedback, expanded push-trigger coverage, clean setup verification, and additional browser cases. The portal-insights extension is recorded first; the original gates, palette and dark-theme proofs below remain historical.
+The follow-up [specification re-review](REVIEW.md) records the corrected clipboard feedback, expanded push-trigger coverage, clean setup verification, and additional browser cases. The product-explorer extension is recorded first; the original gates, palette and dark-theme proofs below remain historical.
 
 Portal insights deployed and independently checked on December 11, 2026. Earlier deployment records remain below. This record distinguishes the compiled application, hosted deployment, browser emulation and physical device testing.
+
+## Product explorer
+
+The **DEMO-1042 → View products in 3D** route adds an interactive Diamond Kote product illustration, selectable components linked to existing order quantities, and a separate C#-validated configuration draft. Product names and color names have linked manufacturer sources; geometry, swatches, sample SKUs and the trim constraint are explicitly illustrative. The placed order is preserved. [Product sources, walkthrough and design](PRODUCT_EXPLORER.md).
+
+React Three Fiber renders the locally constructed assembly on demand. The scene loads only when the explorer opens; keyboard/touch controls, component selection and a static fallback remain available. Pending/failed/ready/interrupted attempts, later context loss, deduplicated configuration submissions and optional feedback feed a separate Insights group and its evidence export. Account/run/revision checks, reset/reload and observation caps are covered in C# and real Release WebAssembly checks.
+
+The C# and formatting suites passed **54 and six tests** respectively. Strict TypeScript and Release compilation passed for final build `local-59cd195efa86`, including a final neutral-selection-highlight adjustment. Longer local commands ended with signal 143 after 25 and 18 browser passes, leaving preview servers that were stopped. All **37 browser cases passed** in three smaller groups (13 + 14 + 10), with no skipped or flaky cases, against the final artifact. [Recorded local results](verification/products-browser-summary.json). The earlier product-only test run found two exact form-label selectors that did not match; the corrected tests use the controls' accessible roles/names.
+
+Desktop, portrait-tablet and dark phone layouts were visually inspected at 1180×820, 768×1024 and 390×844, with no page-level overflow or browser errors. An initial screenshot capture timed out during runtime startup while multiple browser jobs ran concurrently; the subsequent capture completed with the normal assertion budget after those jobs finished. Full light/dark product and configuration workflows are included in the screenshots and recording.
+
+The local scene chunk is 941,527 bytes uncompressed / 245,663 bytes gzip; the main JavaScript chunk is 300,198 / 91,126 bytes. The complete static artifact is 9,398,790 bytes. The larger scene triggers Vite's default chunk-size advisory; it is already dynamically imported, and the browser tests verify that Orders does not fetch it. Browser rendering and timings are not physical-tablet sign-off.
+
+Publication verification is pending.
 
 ## Portal insights
 

@@ -45,16 +45,21 @@ public sealed class SimulatedOrderSource(ISessionStore store) : IOrderSource
         return details;
     }
 }
+public sealed record DemoSession(OrderDeskService Desk, TrackingService Tracking, InsightsService Insights, ProductExplorerService Products)
+{
+    public void Deconstruct(out OrderDeskService desk, out TrackingService tracking, out InsightsService insights)
+        => (desk,tracking,insights)=(Desk,Tracking,Insights);
+}
 public static class DemoComposition
 {
     public static OrderDeskService Create() => CreateSession().Desk;
-    public static (OrderDeskService Desk, TrackingService Tracking, InsightsService Insights) CreateSession()
+    public static DemoSession CreateSession()
     {
         var clock = TimeProvider.System;
         var seeds = new DemoSeedFactory();
         var store = new InMemorySessionStore(seeds, clock);
         var service = new OrderDeskService(new SimulatedOrderSource(store), store, seeds, clock);
         service.ResetDemo();
-        return (service, new TrackingService(new SimulatedTrackingSource(store, clock), store, clock), new InsightsService(store, clock));
+        return new(service, new TrackingService(new SimulatedTrackingSource(store, clock), store, clock), new InsightsService(store, clock), new ProductExplorerService(service, store, clock));
     }
 }

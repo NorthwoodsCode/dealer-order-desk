@@ -1,8 +1,9 @@
 import { createRoot } from 'react-dom/client';
 import { useEffect, useRef, useState } from 'react';
-import { client, type DemoStatus, type Detail, type Diagnostic, type RuntimeInfo, type Summary, type Support, type Tracking } from './client';
+import { client, type DemoStatus, type Detail, type Diagnostic, type RuntimeInfo, type Summary, type Support, type Tracking, type ProductExplorer } from './client';
 import { Badge, DetailView, SupportView, Icon, date, time } from './views';
 import {InsightsView,OrderFeedback} from './insights';
+import {ProductExplorerView} from './products';
 import type {CheckTrigger} from './client';
 import { ThemeToggle } from './theme';
 import { TrackingView } from './tracking';
@@ -10,7 +11,7 @@ import { PresenterTools } from './presenter';
 import { JourneyCards,JourneyGuide,observeJourney,journeys,type JourneyId,type JourneyState } from './journeys';
 import './styles.css';
 
-type View = {kind:'orders'; orders:Summary[]} | {kind:'detail'; detail:Detail} | {kind:'support'; support:Support} | {kind:'tracking'; tracking:Tracking} | {kind:'scenarios'} | {kind:'insights'} | {kind:'loading'} | {kind:'notice'; message:string};
+type View = {kind:'orders'; orders:Summary[]} | {kind:'detail'; detail:Detail} | {kind:'support'; support:Support} | {kind:'tracking'; tracking:Tracking} | {kind:'products'; products:ProductExplorer; openedAt:number} | {kind:'scenarios'} | {kind:'insights'} | {kind:'loading'} | {kind:'notice'; message:string};
 function App() {
   const [runtime,setRuntime] = useState<RuntimeInfo>();
   const [demo,setDemo] = useState<DemoStatus>();
@@ -35,6 +36,7 @@ function App() {
   const filters = useRef({search:'',status:'all'});
   const ready = useRef(false);
   const orderId = route.match(/^#\/orders\/([^/]+)$/)?.[1];
+  const productId = route.match(/^#\/orders\/([^/]+)\/products$/)?.[1];
   const trackingReady = view.kind==='tracking' && !!view.tracking.shipment;
   const trackingId = route.match(/^#\/orders\/([^/]+)\/tracking$/)?.[1];
   const supportReference = route.match(/^#\/support\/requests\/([^/]+)$/)?.[1];
@@ -49,8 +51,10 @@ function App() {
       let next: View;
       const order = target.match(/^#\/orders\/([^/]+)$/)?.[1];
       const tracking = target.match(/^#\/orders\/([^/]+)\/tracking$/)?.[1];
+      const product = target.match(/^#\/orders\/([^/]+)\/products$/)?.[1];
       const reference = target.match(/^#\/support\/requests\/([^/]+)$/)?.[1];
-      if (tracking) next = {kind:'tracking',tracking:await client.getTracking(decodeURIComponent(tracking),trigger)};
+      if (product) next = {kind:'products',products:await client.getProductExplorer(decodeURIComponent(product),trigger),openedAt:lookupStarted};
+      else if (tracking) next = {kind:'tracking',tracking:await client.getTracking(decodeURIComponent(tracking),trigger)};
       else if (order) next = {kind:'detail', detail:await client.getOrder(decodeURIComponent(order),trigger)};
       else if (reference) next = {kind:'support',support:await client.getSupportRequest(decodeURIComponent(reference))};
       else if (target === '#/insights') next = {kind:'insights'};
@@ -59,8 +63,8 @@ function App() {
       else next = {kind:'notice',message:'This page is not available. Return to Orders.'};
       if (ticket === generation.current && target === activeRoute.current) {
         setView(next);
-        if(next.kind==='detail'||next.kind==='tracking') {
-          const result=next.kind==='detail'?next.detail:next.tracking;
+        if(next.kind==='detail'||next.kind==='tracking'||next.kind==='products') {
+          const result=next.kind==='detail'?next.detail:next.kind==='products'?next.products.detail:next.tracking;
           if(result.observationId) void client.recordInsight(result.runId,'result',result.observationId,performance.now()-lookupStarted).catch(()=>setMetricsNotice('Some demo measurements could not be recorded. Reset the demo to begin a new measurement session.'));
         }
         if(next.kind==='detail'||next.kind==='tracking'||next.kind==='support') {
@@ -168,7 +172,7 @@ function App() {
       <div className="brand"><span className="brand-icon"><Icon name="box"/></span><div><strong>Dealer Order Desk</strong><span>Independent demo · fictional data</span></div></div>
       <div className="header-actions"><div className="identity"><span className="avatar">{demo?.persona.role==='SupportAgent'?'DS':demo?.persona.id==='dealer-b'?'LD':'ND'}</span><div><strong>{demo?.persona.name || 'Demo session'}</strong><span>{demo?.persona.role==='SupportAgent'?'Support workspace':demo?.persona.accounts[0] || 'Starting…'}</span></div></div><ThemeToggle/></div>
     </header>
-    <nav className="nav-bar" aria-label="Main navigation"><a className={isOrders || orderId || trackingId?'active':''} href="#/orders"><Icon name="box"/>Orders</a><a className={isScenarios?'active':''} href="#/scenarios">Explore scenarios</a><a className={isInsights?'active':''} href="#/insights">Portal insights</a>{supportReference && <span className="active"><Icon name="support"/>Support investigation</span>}<span className="nav-note">A clearer view of every order.</span></nav>
+    <nav className="nav-bar" aria-label="Main navigation"><a className={isOrders || orderId || trackingId || productId?'active':''} href="#/orders"><Icon name="box"/>Orders</a><a className={isScenarios?'active':''} href="#/scenarios">Explore scenarios</a><a className={isInsights?'active':''} href="#/insights">Portal insights</a>{supportReference && <span className="active"><Icon name="support"/>Support investigation</span>}<span className="nav-note">A clearer view of every order.</span></nav>
     <main id="main-content" tabIndex={-1}>
       {startupError ? <section className="startup panel"><Icon name="warning"/><h1>We couldn’t start the application</h1><p>The website’s C# runtime could not load. Check your internet connection, then reload to try again.</p><button className="primary" onClick={()=>location.reload()}>Reload application</button><details><summary>Startup details</summary><pre>{startupError}</pre></details></section>
       : !runtime || !demo ? <section className="startup panel" role="status"><span className="spinner"/><h1>Opening your order desk</h1><p>Starting the application runtime. This may take a moment on the first visit.</p></section>
@@ -181,8 +185,8 @@ function App() {
           trackingScenario={action=>void change(()=>client.setTrackingScenario(decodeURIComponent(trackingId!),action),activeRoute.current)}
           reset={()=>{setMetricsNotice('');setJourney(undefined);setAutoRefresh(true);void change(()=>client.resetDemo(),'#/orders',true);}}/>
         <div className="announcement" role="status">{notice}</div>
-        {!isOrders && !isInsights && <a className="back-link" href={trackingId?`#/orders/${trackingId}`:'#/orders'}>← {trackingId?'Back to order':'Back to orders'}</a>}
-        <div className="page-heading"><div><p className="eyebrow">{isOrders?'YOUR ORDER DESK':isScenarios?'CUSTOMER JOURNEYS':isInsights?'MEASURE & IMPROVE':trackingId?'SHIPMENT VISIBILITY':supportReference?'DEMO SUPPORT':'ORDER DETAILS'}</p><h1>{isOrders?'Orders':isScenarios?'Explore scenarios':isInsights?'Portal insights':trackingId?'Shipment tracking':supportReference?'Support investigation':orderId || 'Page not found'}</h1><p>{isOrders?`${demo.persona.name} · ${demo.persona.accounts.join(' / ')}`:isScenarios?'Choose a customer need and follow the working application.':isInsights?'Explore dealer experience, source reliability and the decisions they inform.':trackingId?`${trackingId} · Fictional delivery example`:detail?.directory?`${detail.directory.purchaseOrder} · ${detail.directory.dealerName} · ${detail.directory.accountId}`:supportReference?'Trace a failed refresh to its recorded source attempt.':'Order status and shipment information'}</p></div><div className="heading-actions">{detail?.hasTrackingExample && <a className="button" href={`#/orders/${orderId}/tracking`}>Track shipment<Icon name="arrow"/></a>}{(orderId || trackingId) && <button className="primary" disabled={readBusy || controlBusy} onClick={()=>void load(activeRoute.current,true,'manual')}><Icon name="refresh"/>{readBusy?'Refreshing…':trackingId?'Check location':'Refresh status'}</button>}</div></div>
+        {!isOrders && !isInsights && <a className="back-link" href={trackingId||productId?`#/orders/${trackingId||productId}`:'#/orders'}>← {trackingId||productId?'Back to order':'Back to orders'}</a>}
+        <div className="page-heading"><div><p className="eyebrow">{isOrders?'YOUR ORDER DESK':isScenarios?'CUSTOMER JOURNEYS':isInsights?'MEASURE & IMPROVE':productId?'PRODUCT VISUALIZATION':trackingId?'SHIPMENT VISIBILITY':supportReference?'DEMO SUPPORT':'ORDER DETAILS'}</p><h1>{isOrders?'Orders':isScenarios?'Explore scenarios':isInsights?'Portal insights':productId?'3D product explorer':trackingId?'Shipment tracking':supportReference?'Support investigation':orderId || 'Page not found'}</h1><p>{isOrders?`${demo.persona.name} · ${demo.persona.accounts.join(' / ')}`:isScenarios?'Choose a customer need and follow the working application.':isInsights?'Explore dealer experience, source reliability and the decisions they inform.':productId?`${productId} · Diamond Kote product context · simulated order`:trackingId?`${trackingId} · Fictional delivery example`:detail?.directory?`${detail.directory.purchaseOrder} · ${detail.directory.dealerName} · ${detail.directory.accountId}`:supportReference?'Trace a failed refresh to its recorded source attempt.':'Order status and shipment information'}</p></div><div className="heading-actions">{detail?.order?.orderId==='DEMO-1042' && <a className="button" href={`#/orders/${orderId}/products`}>View products in 3D</a>}{detail?.hasTrackingExample && <a className="button" href={`#/orders/${orderId}/tracking`}>Track shipment<Icon name="arrow"/></a>}{(orderId || trackingId || productId) && <button className="primary" disabled={readBusy || controlBusy} onClick={()=>void load(activeRoute.current,true,'manual')}><Icon name="refresh"/>{readBusy?'Refreshing…':trackingId?'Check location':'Refresh status'}</button>}</div></div>
         {journey && showGuide && <JourneyGuide journey={journey} dismiss={()=>setJourney(undefined)}/>}
         {isInsights && metricsNotice && <p role="status">{metricsNotice}</p>}
         {view.kind==='insights' && <InsightsView startExample={()=>void startJourney('saved')}/>}
@@ -194,11 +198,12 @@ function App() {
         </section>}
         {view.kind==='loading' && <div className="loading-line" role="status"><span className="spinner"/> {isOrders?'Loading order list…':supportReference?'Looking up this reference…':'Checking order information…'}</div>}
         {view.kind==='notice' && <section className="panel empty" role="status"><h2>Unable to show this page</h2><p>{view.message}</p><a className="button" href="#/orders">Return to orders</a></section>}
+        {view.kind==='products' && (view.products.components.length>0?<ProductExplorerView key={`${view.products.detail.runId}:${view.products.detail.observationId}`} data={view.products} openedAt={view.openedAt}/>:<><DetailView detail={view.products.detail} busy={controlBusy} investigate={investigate}/>{view.products.detail.order&&<p>No 3D product example is assigned to this sample order.</p>}</>)}
         {view.kind==='tracking' && <TrackingView tracking={view.tracking} busy={readBusy || controlBusy} autoRefresh={autoRefresh} setAutoRefresh={setAutoRefresh} investigate={investigate}/>}
         {detail && <><DetailView detail={detail} busy={controlBusy} investigate={investigate}/><OrderFeedback key={`${detail.runId}:${detail.directory?.orderId}`} detail={detail}/></>}
         {view.kind==='support' && <SupportView support={view.support} reference={supportReference!} busy={controlBusy} investigate={investigate} returnToOrder={returnToOrder}/>}
       </>}
-    </main><footer><span>Dealer Order Desk</span><span>Independent proof of concept · All data is fictional</span></footer>
+    </main><footer><span>Dealer Order Desk</span><span>Independent proof of concept · Simulated orders and activity</span></footer>
   </>;
 }
 createRoot(document.getElementById('root')!).render(<App/>);

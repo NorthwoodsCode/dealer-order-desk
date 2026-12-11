@@ -55,3 +55,9 @@ For a measurement-focused extension, open **Portal insights → Start fresh metr
 Open **Explore scenarios** for the who/what/when/why of each task, then **Start fresh scenario**. This resets the session and clears previous references; the guide remains visible through its dealer/support transitions. Follow its instructions using the existing customer actions and **Presenter tools**. The observed result advances only when the corresponding service response is received. Dismissing the guide keeps the current business state.
 
 The delivery guide starts with automatic checks off for a controlled walkthrough. The fictional route clock still advances. Use **Check location** or the tracking actions in **Presenter tools** for a new read. Reload resets the browser session and dismisses the active guide.
+
+## Product visualization walkthrough
+
+Open **DEMO-1042 → View products in 3D**. Select a component and connect it to the sample order quantities. In **Explore configuration**, validate Lap Siding with Standard demo width to show the fictional constraint, then choose Wide demo width and validate successfully. Return to **Explore order products** to show the preserved order context. Submit optional preview feedback and open **Portal insights → 3D experience**. [Detailed walkthrough and product-source boundaries](PRODUCT_EXPLORER.md).
+
+On the physical presentation device, check drag/pinch, camera buttons, component selection, draft validation and both appearances. The static fallback must remain useful if graphics support is unavailable. Rendering performance in browser automation is not a physical-device guarantee.

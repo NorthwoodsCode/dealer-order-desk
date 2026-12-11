@@ -24,6 +24,7 @@ public sealed class OrderDeskService(IOrderSource source, ISessionStore store, I
         if (!Personas.Any(p => p.Id == id)) throw new ArgumentException("Choose a listed demo persona.");
         lock (store.Gate)
         {
+            store.State.Products.InterruptPending();
             store.State.PersonaId = id;
             store.State.Revision++;
             return Status(store.State);
@@ -37,6 +38,7 @@ public sealed class OrderDeskService(IOrderSource source, ISessionStore store, I
             var s = store.State;
             if (action == "uncached" && !Active(s).Accounts.Contains("DEALER-A"))
                 throw new ArgumentException("This example belongs to Northwoods Demo.");
+            s.Products.InterruptPending();
             s.SourceAvailable = action == "normal";
             if (action == "uncached") s.Snapshots.Remove(("DEALER-A", "DEMO-1044"));
             s.Revision++;

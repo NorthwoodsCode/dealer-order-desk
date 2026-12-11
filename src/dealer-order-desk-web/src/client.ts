@@ -23,8 +23,15 @@ export interface OrderDeskClient {
 }
 export interface InsightCheck {id:string;accountId:string;orderId:string;kind:string;trigger:string;outcome:string;at:string;verifiedAt:string|null;reportedAt:string|null;durationMs:number;reference:string|null;partial:boolean;resultReadyMs:number|null}
 export interface InsightMetric {id:string;value:number|null;unit:string;numerator:number|null;denominator:number|null;detail:string}
-export interface InsightsReport {source:'session'|'example';runId:string;from:string;to:string;scope:string;feed:string;orderAgeMinutes:number;capped:boolean;metrics:InsightMetric[];checks:InsightCheck[];searches:{id:string;accountId:string;at:string;results:number}[];feedback:{checkId:string;accountId:string;orderId:string;answered:boolean}[];investigations:{reference:string;accountId:string;orderId:string;at:string}[];journeys:{id:string;accountId:string}[];dealers:{id:string;visits:string[]}[];orders:{id:string;partial:boolean}[];tickets:{id:string;orderId:string;openedAt:string;resolvedAt:string|null}[];deliveries:{id:string;estimateRecordedAt:string;windowStart:string;windowEnd:string;deliveredAt:string|null}[]}
-type Envelope = { insights?:InsightsReport; recorded?:boolean; runtime?: RuntimeInfo; session?: Persona; demo?: DemoStatus; orders?: Summary[]; detail?: Detail; support?: Support; tracking?: Tracking; error?: string };
+export interface ProductOption { id:string; label:string; color:string; sourceUrl:string }
+export interface ProductConfiguration { profile:string; finish:string; trim:string }
+export interface ProductComponent { id:string; productName:string; description:string; sourceUrl:string; line:Order['lines'][number] }
+export interface ProductExplorer { detail:Detail; components:ProductComponent[]; baseConfiguration:ProductConfiguration; draft:ProductConfiguration|null; profiles:ProductOption[]; finishes:ProductOption[]; trims:ProductOption[]; catalogVersion:string }
+export interface PreviewAttempt { id:string; accountId:string; orderId:string; productId:string; catalogVersion:string; revision:number; openedAt:string; outcome:string; readyMs:number|null; reason:string; contextLost:boolean }
+export interface ConfigurationResult { accepted:boolean; message:string; configuration:ProductConfiguration|null }
+export interface ProductInsights { attempts:PreviewAttempt[]; submissions:{id:string;attemptId:string;accountId:string;orderId:string;at:string;proposed:ProductConfiguration;accepted:boolean;reason:string}[]; feedback:{attemptId:string;accountId:string;helpful:boolean}[]; metrics:InsightMetric[] }
+export interface InsightsReport {productExperience:ProductInsights;source:'session'|'example';runId:string;from:string;to:string;scope:string;feed:string;orderAgeMinutes:number;capped:boolean;metrics:InsightMetric[];checks:InsightCheck[];searches:{id:string;accountId:string;at:string;results:number}[];feedback:{checkId:string;accountId:string;orderId:string;answered:boolean}[];investigations:{reference:string;accountId:string;orderId:string;at:string}[];journeys:{id:string;accountId:string}[];dealers:{id:string;visits:string[]}[];orders:{id:string;partial:boolean}[];tickets:{id:string;orderId:string;openedAt:string;resolvedAt:string|null}[];deliveries:{id:string;estimateRecordedAt:string;windowStart:string;windowEnd:string;deliveredAt:string|null}[]}
+type Envelope = { products?:ProductExplorer; attempt?:PreviewAttempt; configuration?:ConfigurationResult; insights?:InsightsReport; recorded?:boolean; runtime?: RuntimeInfo; session?: Persona; demo?: DemoStatus; orders?: Summary[]; detail?: Detail; support?: Support; tracking?: Tracking; error?: string };
 type Dispatcher = (operation: string, input: string) => Promise<string>;
 let initialized: Promise<Dispatcher> | undefined;
 function initialize(): Promise<Dispatcher> {
@@ -54,6 +61,14 @@ export class WasmOrderDeskClient implements OrderDeskClient {
     await this.observations;
     return this.call('getInsights','insights',{source,feed,orderAgeMinutes});
   }
+  getProductExplorer = (orderId:string,trigger:CheckTrigger='navigation') => this.call('getProductExplorer','products',{orderId,trigger});
+  beginPreview = (runId:string,revision:number,orderId:string,attemptId:string) => this.call('beginPreview','attempt',{runId,revision,orderId,attemptId});
+  recordPreview(runId:string,revision:number,attemptId:string,action:string,durationMs=0,reason='',answered=false) {
+    const result=this.observations.then(()=>this.call('recordPreview','recorded',{runId,revision,attemptId,action,durationMs,reason,answered}));
+    this.observations=result.catch(()=>undefined);return result;
+  }
+  validateConfiguration = (runId:string,revision:number,attemptId:string,submissionId:string,proposed:ProductConfiguration) =>
+    this.call('validateConfiguration','configuration',{runId,revision,attemptId,submissionId,...proposed});
   getRuntimeInfo = () => this.call('getRuntimeInfo', 'runtime');
   getSession = () => this.call('getSession', 'session');
   getDemoStatus = () => this.call('getDemoStatus', 'demo');

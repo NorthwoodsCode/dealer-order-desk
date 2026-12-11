@@ -11,7 +11,7 @@ namespace DealerOrderDesk.Wasm;
 
 public static partial class Program
 {
-    private static readonly (OrderDeskService Desk, TrackingService Tracking, InsightsService Insights) Services = DemoComposition.CreateSession();
+    private static readonly DemoSession Services = DemoComposition.CreateSession();
     private static OrderDeskService Desk => Services.Desk;
     public static void Main() { }
 
@@ -21,7 +21,7 @@ public static partial class Program
         try
         {
             var input = JsonSerializer.Deserialize(json, BridgeJson.Default.Input) ?? new();
-            if (new[] { input.PersonaId, input.Search, input.Status, input.OrderId, input.Reference, input.Action, input.Trigger, input.Source, input.Feed, input.RunId, input.ObservationId }
+            if (new[] { input.PersonaId, input.Search, input.Status, input.OrderId, input.Reference, input.Action, input.Trigger, input.Source, input.Feed, input.RunId, input.ObservationId, input.AttemptId, input.SubmissionId, input.Profile, input.Finish, input.Trim, input.Reason }
                 .Any(value => value is null || value.Length > 100))
                 throw new ArgumentException("Invalid input.");
             Response response = operation switch
@@ -34,6 +34,10 @@ public static partial class Program
                 "listOrders" => new() { Orders = Desk.ListOrders(input.Search, input.Status, input.RecordSearch) },
                 "getOrder" => new() { Detail = await Desk.GetOrderAsync(input.OrderId, trigger: input.Trigger) },
                 "getTracking" => new() { Tracking = await Services.Tracking.GetTrackingAsync(input.OrderId, trigger: input.Trigger) },
+                "getProductExplorer" => new() { Products = await Services.Products.GetAsync(input.OrderId,trigger:input.Trigger) },
+                "beginPreview" => BeginPreview(input),
+                "recordPreview" => new() { Recorded = Services.Products.Record(input.RunId,input.Revision,input.AttemptId,input.Action,input.DurationMs,input.Reason,input.Answered) },
+                "validateConfiguration" => new() { Configuration = Services.Products.Validate(input.RunId,input.Revision,input.AttemptId,input.SubmissionId,new(input.Profile,input.Finish,input.Trim)) },
                 "getInsights" => new() { Insights = Services.Insights.GetReport(input.Source, input.Feed, input.OrderAgeMinutes) },
                 "recordInsight" => new() { Recorded = Services.Insights.RecordUi(input.RunId, input.Action, input.ObservationId, input.DurationMs, input.Answered) },
                 "setTrackingScenario" => SetTrackingScenario(input.OrderId, input.Action),
@@ -48,6 +52,11 @@ public static partial class Program
         catch (Exception e) when (e is ArgumentException or JsonException)
         { return JsonSerializer.Serialize(new Response { Error = "Invalid application request." }, BridgeJson.Default.Response); }
     }
+    private static Response BeginPreview(Input input)
+    {
+        var attempt=Services.Products.Begin(input.RunId,input.Revision,input.OrderId,input.AttemptId);
+        return new() { Attempt=attempt,Recorded=attempt is not null };
+    }
     private static Response SetTrackingScenario(string orderId, string action)
     {
         Services.Tracking.SetScenario(orderId, action);
@@ -57,6 +66,13 @@ public static partial class Program
 public sealed record RuntimeInfo(string DotnetVersion, string ApplicationVersion, string BuildId, string RunId);
 public sealed class Input
 {
+    public long Revision { get; set; }
+    public string AttemptId { get; set; } = "";
+    public string SubmissionId { get; set; } = "";
+    public string Profile { get; set; } = "";
+    public string Finish { get; set; } = "";
+    public string Trim { get; set; } = "";
+    public string Reason { get; set; } = "";
     public string Trigger { get; set; } = "navigation";
     public string Source { get; set; } = "session";
     public string Feed { get; set; } = "all";
@@ -75,6 +91,9 @@ public sealed class Input
 }
 public sealed record Response
 {
+    public ProductExplorerResult? Products { get; init; }
+    public PreviewAttempt? Attempt { get; init; }
+    public ConfigurationResult? Configuration { get; init; }
     public InsightsReport? Insights { get; init; }
     public bool? Recorded { get; init; }
     public RuntimeInfo? Runtime { get; init; }

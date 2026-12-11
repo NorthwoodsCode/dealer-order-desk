@@ -42,6 +42,10 @@ The fictional dataset intentionally supplies simple arithmetic examples. It is n
 
 The earlier scenario cards remain optional and Orders is still the landing page. The existing slide deck is an archived earlier interface and does not show this feature.
 
+## 3D experience measures
+
+The product explorer adds rendering success, time until interactive, configuration acceptance and optional helpfulness. These appear as a separate group, use the same session/example source selection, and include raw preview/submission/feedback records in the evidence download. Feed and order-age filters do not affect them. [Definitions, examples and product walkthrough](PRODUCT_EXPLORER.md).
+
 ## Measurement boundaries and implementation
 
 - `Insights.cs` owns the observation contracts, calculated reports and deterministic example records. `OrderDeskService` and `TrackingService` record checks only after existing revision and sequencing guards accept the result. Denied, canceled, unknown and superseded reads do not count as upstream failures.

@@ -40,6 +40,7 @@ public interface ISessionStore
 public sealed class SessionState
 {
     public InsightState Insights { get; } = new();
+    public ProductState Products { get; } = new();
     public required SeedData Seed { get; init; }
     public required DateTimeOffset SeedBaseAt { get; init; }
     public string RunId { get; } = Guid.NewGuid().ToString("N");

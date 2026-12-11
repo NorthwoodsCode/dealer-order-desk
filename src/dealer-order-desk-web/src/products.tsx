@@ -1,0 +1,128 @@
+import {Component,useCallback,useEffect,useRef,useState,type ComponentType,type ReactNode} from 'react';
+import {client,type ProductConfiguration,type ProductExplorer} from './client';
+import type {SceneProps} from './product-scene';
+import {time} from './time';
+
+class SceneBoundary extends Component<{children:ReactNode;failed:()=>void},{failed:boolean}>{
+  state={failed:false};
+  static getDerivedStateFromError(){return {failed:true};}
+  componentDidCatch(){this.props.failed();}
+  render(){return this.state.failed?null:this.props.children;}
+}
+function StaticPreview({configuration,color,selected}:{configuration:ProductConfiguration;color:string;selected:string}){
+  return <svg viewBox="0 0 620 380" role="img" aria-label="Static illustration of siding, perimeter trim and a sample fastener pack">
+    <ellipse cx="310" cy="332" rx="250" ry="24" fill="#000" opacity=".07"/>
+    <path d="M125 85 L455 85 L506 60 L177 60 Z" fill="#d9d5ce"/>
+    <path d="M455 85 L506 60 L506 278 L455 305 Z" fill={color} stroke="#777" strokeWidth="2"/>
+    <rect x="125" y="85" width="330" height="220" fill={color} stroke={selected==='siding'?'#c42430':'#726c64'} strokeWidth={selected==='siding'?4:1}/>
+    {configuration.profile==='lap'?Array.from({length:8},(_,i)=><path key={i} d={`M125 ${110+i*25} H455`} stroke="#333" opacity=".28"/>):[205,375].map(x=><path key={x} d={`M${x} 85 V305`} stroke="#333" opacity=".28"/>)}
+    <rect x="120" y="80" width="340" height="230" fill="none" stroke={selected==='trim'?'#c42430':'#eeece6'} strokeWidth={configuration.trim==='wide'?16:10}/>
+    <rect x="235" y="130" width="110" height="105" fill="#344c57" stroke={selected==='trim'?'#c42430':'#eeece6'} strokeWidth={configuration.trim==='wide'?16:10}/>
+    <path d="M54 280 L106 280 L118 268 L67 268 Z M106 280 L118 268 L118 308 L106 320 Z" fill="#89745d"/>
+    <rect x="54" y="280" width="52" height="40" fill="#695946" stroke={selected==='fasteners'?'#c42430':'#695946'} strokeWidth="3"/>
+  </svg>;
+}
+export function ProductExplorerView({data,openedAt}:{data:ProductExplorer;openedAt:number}){
+  const [selected,setSelected]=useState('siding');
+  const [mode,setMode]=useState<'order'|'draft'>('order');
+  const [draft,setDraft]=useState<ProductConfiguration|null>(data.draft);
+  const [proposed,setProposed]=useState<ProductConfiguration>(data.draft??data.baseConfiguration);
+  const [validation,setValidation]=useState('');
+  const [accepted,setAccepted]=useState<boolean>();
+  const [busy,setBusy]=useState(false);
+  const [Scene,setScene]=useState<ComponentType<SceneProps>>();
+  const [renderState,setRenderState]=useState<'loading'|'ready'|'fallback'>('loading');
+  const [measurement,setMeasurement]=useState('');
+  const [answer,setAnswer]=useState<boolean>();
+  const [feedbackBusy,setFeedbackBusy]=useState(false);
+  const [feedbackMessage,setFeedbackMessage]=useState('');
+  const [command,setCommand]=useState({id:0,action:'reset'});
+  const attempt=useRef<string|undefined>(undefined);
+  const report=useRef<(outcome:'ready'|'failed'|'context_lost',reason?:string)=>void>(()=>{});
+  const mounted=useRef(true);
+  const {runId,revision}=data.detail;
+  useEffect(()=>{
+    let active=true,outcome='pending',timeout:number|undefined;
+    mounted.current=true;
+    const id=crypto.randomUUID();
+    const send=(action:string,reason='')=>client.recordPreview(runId,revision,id,action,performance.now()-openedAt,reason)
+      .catch(()=>{if(active)setMeasurement('Some preview measurements could not be recorded.');});
+    report.current=(next,reason='')=>{
+      if(!active)return;
+      if(next==='context_lost' && outcome==='ready'){void send('context_lost');setRenderState('fallback');return;}
+      if(outcome!=='pending')return;
+      if(next==='context_lost'){next='failed';reason='render_failed';}
+      outcome=next;window.clearTimeout(timeout);
+      void send(next,reason);setRenderState(next==='ready'?'ready':'fallback');
+    };
+    void client.beginPreview(runId,revision,data.detail.order!.orderId,id).then(()=>{
+      attempt.current=id;
+      if(!active){void send('interrupted','navigation');return;}
+      timeout=window.setTimeout(()=>report.current('failed','timeout'),15000);
+      let supported=false;
+      try{const canvas=document.createElement('canvas'),gl=canvas.getContext('webgl2');supported=!!gl;gl?.getExtension('WEBGL_lose_context')?.loseContext();}catch{/* Use the accessible static view. */}
+      if(!supported){report.current('failed','renderer_unavailable');return;}
+      void import('./product-scene').then(module=>{if(active && outcome==='pending')setScene(()=>module.default);}).catch(()=>report.current('failed','scene_load_failed'));
+    }).catch(()=>{if(active){setMeasurement('Preview measurements are unavailable for this session. Reopen the explorer or reset the demo.');setRenderState('fallback');}});
+    return ()=>{active=false;mounted.current=false;window.clearTimeout(timeout);if(attempt.current && outcome==='pending')void send('interrupted','navigation');};
+  },[data,runId,revision,openedAt]);
+  const onReady=useCallback(()=>report.current('ready'),[]);
+  const onFailure=useCallback(()=>report.current('context_lost','render_failed'),[]);
+  const onError=useCallback(()=>report.current('context_lost','render_failed'),[]);
+  const configuration=mode==='draft' && draft?draft:data.baseConfiguration;
+  const color=data.finishes.find(f=>f.id===configuration.finish)!.color;
+  const component=data.components.find(c=>c.id===selected)!;
+  const label=(kind:'profiles'|'finishes'|'trims',id:string)=>data[kind].find(o=>o.id===id)?.label??id;
+  const changed=JSON.stringify(proposed)!==JSON.stringify(draft??data.baseConfiguration);
+  async function validate(){
+    if(!attempt.current || busy)return;
+    setBusy(true);setValidation('');
+    try{
+      const result=await client.validateConfiguration(runId,revision,attempt.current,crypto.randomUUID(),proposed);
+      if(!mounted.current)return;
+      setAccepted(result.accepted);setValidation(result.message);
+      if(result.accepted && result.configuration)setDraft(result.configuration);
+    }catch{if(mounted.current){setAccepted(false);setValidation('The draft could not be validated. Try again or reopen the explorer.');}}
+    finally{if(mounted.current)setBusy(false);}
+  }
+  async function feedback(helpful:boolean){
+    if(!attempt.current)return;
+    setFeedbackBusy(true);
+    try{const saved=await client.recordPreview(runId,revision,attempt.current,'feedback',0,'',helpful);
+      if(mounted.current){if(saved)setAnswer(helpful);setFeedbackMessage(saved?'Response recorded for this preview.':'This session changed. Reopen the explorer to respond.');}}
+    catch{if(mounted.current)setFeedbackMessage('The response could not be recorded. Try again.');}
+    finally{if(mounted.current)setFeedbackBusy(false);}
+  }
+  const move=(action:string)=>setCommand(c=>({id:c.id+1,action}));
+  return <div className="product-explorer">
+
+    <div className={`product-order-status ${data.detail.outcome==='cached'?'is-cached':''}`} role="status"><strong>{data.detail.outcome==='cached'?'Showing saved order information':'Order quantities verified'}</strong><span>Last verified {time(data.detail.lastVerifiedAt)}</span>{data.detail.outcome==='cached'&&<p>The order source could not answer the latest check. The preview uses the saved quantities; changing its appearance does not verify the order. {data.detail.supportReference&&<a href={`#/support/requests/${data.detail.supportReference}`}>View source-check reference →</a>}</p>}</div>
+    <div className="product-mode" role="group" aria-label="Product explorer mode"><button aria-pressed={mode==='order'} className={mode==='order'?'primary':''} onClick={()=>setMode('order')}>Explore order products</button><button aria-pressed={mode==='draft'} className={mode==='draft'?'primary':''} onClick={()=>setMode('draft')}>Explore configuration</button><a href="#product-help" onClick={e=>{e.preventDefault();(document.getElementById('product-help') as HTMLDetailsElement).open=true;document.getElementById('product-help')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}}>How to use this view</a></div>
+    <div className="product-layout">
+      <section className="panel product-stage-panel" aria-label="Product preview">
+        <div className="product-stage-heading"><span className="eyebrow">{mode==='order'?'ORDER PRODUCT ILLUSTRATION':draft?'ACCEPTED DEMO DRAFT':'BASE ILLUSTRATION · NO ACCEPTED DRAFT'}</span><span className={`render-state ${renderState}`} data-testid="preview-render-state">{renderState==='ready'?'Interactive 3D':renderState==='fallback'?'Static preview':'Opening 3D…'}</span></div>
+        <div className="product-stage" data-testid="product-stage" data-profile={configuration.profile} data-finish={configuration.finish} data-trim={configuration.trim}>
+          {renderState!=='fallback'&&Scene?<SceneBoundary failed={onError}><Scene configuration={configuration} color={color} selected={selected} onSelect={setSelected} command={command} onReady={onReady} onFailure={onFailure}/></SceneBoundary>:<StaticPreview configuration={configuration} color={color} selected={selected}/>}
+          {renderState==='loading'&&<div className="preview-loading" role="status"><span className="spinner"/>Preparing your interactive preview</div>}
+        </div>
+        <div className="product-camera" role="group" aria-label="3D view controls">{[['left','Rotate left'],['right','Rotate right'],['up','Tilt up'],['down','Tilt down'],['in','Zoom in'],['out','Zoom out'],['reset','Reset view']].map(([action,name])=><button key={action} disabled={renderState!=='ready'} onClick={()=>move(action)}>{name}</button>)}</div>
+        <p className="product-caption">{renderState==='ready'?'Drag to rotate; scroll or pinch to zoom. Use the buttons for keyboard control.':renderState==='fallback'?'Interactive rendering is unavailable. Component selection, quantities and configuration remain available below.':'The static illustration stays visible while the scene opens.'}</p>
+        <div className="product-component-tabs" role="group" aria-label="Select a product component">{data.components.map(c=><button key={c.id} aria-pressed={selected===c.id} onClick={()=>setSelected(c.id)}><span className={`component-dot ${c.id}`}/>{c.id==='siding'?'Siding':c.id==='trim'?'Trim':'Fastener pack'}</button>)}</div>
+        <p className="product-scale-note">Independent demo · fictional order and sample SKUs. Geometry, layout and color swatches are illustrative. The assembly does not show quantities, installation instructions or a color-match guarantee.</p>
+      </section>
+      <section className="panel product-component-detail" aria-label="Selected product component" aria-live="polite">
+        <span className="eyebrow">LINKED ORDER COMPONENT</span><h2>{component.productName}</h2><p>{component.description}</p><span className="sample-sku">Sample SKU · {component.line.sku}</span>
+        <dl className="product-quantities"><div><dt>Ordered</dt><dd>{component.line.ordered}</dd></div><div><dt>Shipped</dt><dd>{component.line.shipped}</dd></div><div className={component.line.remaining?'quantity-remaining':''}><dt>Remaining</dt><dd>{component.line.remaining}</dd></div></dl>
+        <p>{component.line.remaining?`${component.line.remaining} remain unshipped. Exploring a configuration does not change these quantities.`:'All quantities on this sample line are shipped.'}</p>
+        {component.sourceUrl&&<a className="product-source" href={component.sourceUrl} target="_blank" rel="noreferrer">Manufacturer product information ↗</a>}
+        <div className="product-spec" data-testid="accepted-spec"><strong>{mode==='draft'?'Current preview specification':'Illustrative product appearance'}</strong><dl><dt>Profile</dt><dd>{label('profiles',configuration.profile)}</dd><dt>Color name</dt><dd>{label('finishes',configuration.finish)} · approximate swatch</dd><dt>Trim</dt><dd>{label('trims',configuration.trim)}</dd></dl></div>
+        <a href={`#/orders/${data.detail.order!.orderId}`}>Return to the full order →</a>
+      </section>
+    </div>
+    {mode==='draft'&&<section className="panel product-config" aria-label="Configuration sandbox"><div><span className="eyebrow">EXPLORE A SEPARATE DEMO DRAFT</span><h2>Try a different combination</h2><p>Product and color names follow the linked catalog. Widths and compatibility below belong to this illustrative scene. Your placed order stays separate.</p></div><form onSubmit={e=>{e.preventDefault();void validate();}}><div className="product-config-fields">{[['profile','profiles','Siding profile'],['finish','finishes','Color name'],['trim','trims','Illustrative trim width']].map(([field,options,name])=><label key={field}>{name}<select value={proposed[field as keyof ProductConfiguration]} disabled={busy} onChange={e=>{setProposed(p=>({...p,[field]:e.target.value}));setValidation('');setAccepted(undefined);}}>{data[options as 'profiles'|'finishes'|'trims'].map(o=><option key={o.id} value={o.id}>{o.label}</option>)}</select></label>)}</div><p className="product-demo-rule"><strong>Demo rule:</strong> the lap preview requires Wide demo width. This demonstrates validation; it is not a Diamond Kote compatibility or installation rule.</p><div className="product-config-submit"><button className="primary" disabled={busy||!attempt.current}>{busy?'Validating…':'Validate & preview'}</button><span>{changed?'Unapplied choices · preview shows the last accepted configuration.':draft?'Accepted draft retained for this browser session.':'Submit these choices to create a demo draft.'}</span></div><p className={accepted?'config-accepted':'config-message'} role="status">{validation}</p></form></section>}
+    <section className="panel product-feedback" aria-label="3D preview feedback"><div><h2>Did the 3D view help you understand the product?</h2><p>Optional feedback · one response per rendered preview · reset or reload clears it.</p></div><div><button disabled={renderState!=='ready'||feedbackBusy} aria-pressed={answer===true} onClick={()=>void feedback(true)}>Yes, it helped</button><button disabled={renderState!=='ready'||feedbackBusy} aria-pressed={answer===false} onClick={()=>void feedback(false)}>Not yet</button></div><p role="status">{feedbackMessage}</p><a href="#/insights">View 3D experience metrics →</a></section>
+    {measurement&&<p role="status">{measurement}</p>}
+    <details className="panel product-help" id="product-help"><summary>How to use this view, who it helps, and why</summary><p>For dealer sales staff explaining a product and receiving staff checking what is outstanding. Select siding, trim or the fastener pack to connect the illustration to the sample order. Rotate the assembly to see its shape; the component list provides the same selection without using the canvas.</p><ol><li>Select Siding and explain the 12 shipped and eight remaining units.</li><li>Open Explore configuration. Choose Lap Siding with Standard demo width and validate to see the demo constraint.</li><li>Choose Wide demo width, validate, and compare the accepted specification with the preview.</li><li>Return to Explore order products to see the base illustration. Answer the optional feedback and open Portal insights.</li></ol><p>This demonstrates product mapping, rule validation and measured feedback for the Customer Solutions Developer role. It does not establish measured Wausau savings or customer outcomes.</p></details>
+    <details className="panel product-help"><summary>Product sources and illustration boundaries</summary><p>Independent proof of concept, not an official Diamond Kote configurator. Names reviewed December 11, 2026: <a href="https://diamondkotesiding.com/siding/panel/" target="_blank" rel="noreferrer">Panel Siding</a>, <a href="https://diamondkotesiding.com/siding/lap-siding/" target="_blank" rel="noreferrer">Lap Siding</a>, and <a href="https://diamondkotesiding.com/" target="_blank" rel="noreferrer">Traditional Trim</a>. Sand, Graphite and White appear on the siding pages. No manufacturer CAD, measured dimensions or official color values are used.</p><p>Sample SKUs and order assignments are fictional. The fastener pack is generic. Drafts have no quote, price, availability or ordering effect. Geometry is created locally; no external model or analytics service is contacted.</p></details>
+  </div>;
+}

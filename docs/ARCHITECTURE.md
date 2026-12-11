@@ -63,3 +63,9 @@ The route, vehicle, coordinates and arrival window are fictional. The browser's 
 Guide state is React memory tied to the C# run ID, expected order and relevant response type. A preserved snapshot, matching support diagnostic and later successful verification advance the guide. The original reference stays visible after recovery. Explicit persona selection, reset or reload clears guidance; the intentional support handoff retains it. Dismissing guidance does not mutate C# state. No guide preferences or business state are persisted.
 
 `PresenterTools` consolidates simulation controls and runtime evidence. Source booleans describe simulation settings, not the health of a real service or freshness of displayed data. `TrackingResult.LocationFreshUntil` exposes the C# one-minute location policy without duplicating its threshold in React. `time.ts` formats Central Time and age; it never changes a source estimate or verification. Important status transitions use live messages, while the ticking ages remain ordinary text.
+
+## Product visualization extension
+
+`ProductExplorerService` reuses `OrderDeskService` for accepted order results, then provides explicit catalog mappings and an independent session draft. C# validates proposed configurations and records scoped rendering/submission/feedback observations. `ProductInsights` calculates separate metrics included in the existing report and JSON export. Drafts and product records use the shared run/revision/account boundaries and clear on reset.
+
+The lightweight React product interface uses a dynamically imported React Three Fiber scene. Procedural geometry, on-demand rendering and a static SVG fallback support the presentation workflow without an external model service. The model and accepted specification consume the same C# configuration. [Full design and sources](PRODUCT_EXPLORER.md).
