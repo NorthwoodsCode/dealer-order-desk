@@ -1,0 +1,35 @@
+# Presenter notes
+
+Use slides 1–4 for a roughly three-minute introduction. Slide 5 is an optional technical appendix. These notes are also embedded in the PowerPoint. The PDF contains the slides only.
+
+## 1. The dealer problem · about 35 seconds
+
+This independent proof of concept explores a dealer's practical question: what has shipped, and how current is that information? The screen comes from the running React and C# WebAssembly application. The sample siding line has 20 ordered, 12 shipped and 8 remaining. The scenario is fictional; I am not describing a known Wausau Supply incident. The design makes an upstream failure visible while retaining information that was successfully verified. The dark theme is real and selectable in the application header. This project is AI-assisted; I should be able to explain the design, tests and code myself.
+
+Evidence: [source 1](https://github.com/NorthwoodsCode/dealer-order-desk/blob/24db4545f94eb678249fff9e6b5cd71773966d4b/src/dealer-order-desk-web/src/views.tsx), [source 2](https://github.com/NorthwoodsCode/dealer-order-desk/blob/24db4545f94eb678249fff9e6b5cd71773966d4b/src/DealerOrderDesk.Core/Models.cs).
+
+## 2. The workflow · about 60 seconds
+
+Open DEMO-1042, then use Demo controls to simulate a source outage. Refresh status. The saved payload and its last-verification time remain unchanged, and the app creates a diagnostic for the actual failed read. Select “Investigate as demo support” to resolve that reference. Both screenshots were captured in the same browser session, and show DOD-3A28F9583FBF48CF8B3513656BF08218. Restore the source and return to the dealer order. During this capture, verification advanced from Dec 10, 8:27:05 PM CST to Dec 10, 8:27:07 PM CST; source time stayed Dec 10, 6:27:04 PM CST, and the line items were unchanged. The source outage and support identity are simulated. The handoff occurs within this browser's C# session; another browser cannot resolve the reference. Reset/reload clears it. These are unmodified screenshot crops, not UI mockups.
+
+Evidence: [source 1](https://github.com/NorthwoodsCode/dealer-order-desk/blob/24db4545f94eb678249fff9e6b5cd71773966d4b/tests/e2e/workflow.mjs), [source 2](https://github.com/NorthwoodsCode/dealer-order-desk/blob/24db4545f94eb678249fff9e6b5cd71773966d4b/src/DealerOrderDesk.Core/OrderDeskService.cs).
+
+## 3. The implementation · about 45 seconds
+
+GitHub Pages hosts static files. React calls the compiled C# application service through JavaScript/.NET interop, using JSON DTOs. This is real .NET WebAssembly execution, but it is not an HTTP REST API or an ASP.NET Core server. The C# service owns validation, account/role rules for simulated personas, verified snapshots, source timeouts, diagnostics and request guards. The source adapter is fictional. Business records live in C# memory for the current browser session. Reload/reset clears business state; the separately namespaced theme preference is remembered where browser storage is available. This diagram describes the shipped Pages mode. The optional ASP.NET Core/EF Core/SQLite host has not been implemented. Browser persona checks are demo rules, not secure production authorization. A real deployment would need trusted server-side identity and account scoping.
+
+Evidence: [source 1](https://github.com/NorthwoodsCode/dealer-order-desk/blob/24db4545f94eb678249fff9e6b5cd71773966d4b/src/DealerOrderDesk.Core/OrderDeskService.cs), [source 2](https://github.com/NorthwoodsCode/dealer-order-desk/blob/24db4545f94eb678249fff9e6b5cd71773966d4b/src/DealerOrderDesk.Core/Models.cs), [source 3](https://github.com/NorthwoodsCode/dealer-order-desk/blob/24db4545f94eb678249fff9e6b5cd71773966d4b/docs/ARCHITECTURE.md), [source 4](https://github.com/NorthwoodsCode/dealer-order-desk/blob/24db4545f94eb678249fff9e6b5cd71773966d4b/src/dealer-order-desk-web/src/client.ts).
+
+## 4. Evidence and role fit · about 50 seconds
+
+I would use this as supporting evidence for customer-facing development and integration support. It demonstrates C#/React skills, a dealer-oriented view of uncertainty, a traceable failed attempt, tests and a reproducible release. The recorded verification for application commit 24db454 reports 20 xUnit cases and 16 Playwright cases; the Actions run built, tested and deployed the Release artifact and completed its live smoke test. The screenshot workflow was rerun specifically for these slides without mocked business responses. Physical tablet validation remains separate from browser touch emulation. This presentation does not claim production ownership, Optimizely experience, EDI/CPQ work, Azure deployment, actual REST/SQL persistence or ERP integration. The optional REST/SQLite mode is a sensible next technical extension. Use the README's detailed mapping to discuss other duties, collaboration and experience gaps honestly. The implementation and presentation are AI-assisted. This project supplements the candidate's résumé; it does not establish the posting's experience requirement or guarantee a hiring outcome.
+
+Evidence: [source 1](https://github.com/NorthwoodsCode/dealer-order-desk/blob/388521b/README.md#alignment-with-the-customer-solutions-developer-role), [source 2](https://github.com/NorthwoodsCode/dealer-order-desk/blob/388521b/docs/IMPLEMENTATION_STATUS.md), [source 3](https://github.com/NorthwoodsCode/dealer-order-desk/actions/runs/48689472738), [source 4](https://northwoodscode.github.io/dealer-order-desk/).
+
+## 5. Optional technical appendix · about 40 seconds
+
+These times are illustrative, not copied from the screenshots. “Source updated” describes when the business record changed. “Last verified” is the most recent successful validated read. “Latest attempt” is the most recent refresh, which can fail. During an outage, a previously verified payload and timestamp remain unchanged. Recovery verifies the same source record again without inventing shipment changes. The sample siding quantity is 20 minus 12, leaving 8; trim and fastener lines are already complete. When no verified snapshot exists, the app returns an explicit unavailable result. Invalid source data is classified separately from an availability failure and is not silently treated as a successful refresh. The service also guards against canceled, stale and overlapping reads overwriting newer state. If asked about production, discuss trusted identity, a real adapter and durable storage as future work.
+
+Evidence: [source 1](https://github.com/NorthwoodsCode/dealer-order-desk/blob/24db4545f94eb678249fff9e6b5cd71773966d4b/src/DealerOrderDesk.Core/OrderDeskService.cs), [source 2](https://github.com/NorthwoodsCode/dealer-order-desk/blob/24db4545f94eb678249fff9e6b5cd71773966d4b/tests/DealerOrderDesk.Core.Tests/WorkflowTests.cs), [source 3](https://github.com/NorthwoodsCode/dealer-order-desk/blob/24db4545f94eb678249fff9e6b5cd71773966d4b/tests/e2e/workflow.mjs).
+
+The actual screenshot crops and workflow timestamps are preserved in [capture-evidence.json](capture-evidence.json) and the [captures directory](captures/).

@@ -1,0 +1,22 @@
+{
+  "createdDateCentral": "2026-12-10",
+  "powerPointSha256": "c105b3d8cbcc5ff21512c637df8a99df010ff6f7da87e7b512978107ed1a37ad",
+  "pdfSha256": "599e3c9ac80ba3b599520217cdf606ec21a377eb3b1ff22de0893b8a6bac2038",
+  "slideCount": 5,
+  "speakerNotesCount": 5,
+  "nativeTableSlides": [
+    5
+  ],
+  "checks": {
+    "packageIntegrity": "pass",
+    "layoutGeometry": "pass",
+    "artifactToolReimport": "pass",
+    "localLinks": "pass",
+    "libreOfficePdfRender": "pass",
+    "individualSlideVisualReview": "pass"
+  },
+  "microsoftPowerPointInspection": "not performed",
+  "physicalTabletInspection": "not performed",
+  "pdfRenderer": "LibreOffice 24.2",
+  "applicationVerification": "Focused real WebAssembly workflow rerun for captures. Full 20 C# / 16 browser test counts refer to recorded application verification, not a new complete suite run."
+}

@@ -15,6 +15,8 @@ The interface uses red, near-black and white, informed by [Wausau Supply’s pub
 
 ![Orders screen from the running application](docs/screenshots/orders.png)
 
+**Interview slides:** [PowerPoint with speaker notes](docs/presentation/dealer-order-desk.pptx) · [PDF backup](docs/presentation/dealer-order-desk.pdf) · [Presenter notes and evidence](docs/presentation/README.md). Four core slides explain the dealer problem, outage/support workflow, browser architecture and role fit; a fifth technical appendix explains the timestamps. The deck uses actual application captures and distinguishes implemented features from future work.
+
 [Dark orders](docs/screenshots/dark-orders.png) · [Dark support investigation](docs/screenshots/dark-support-investigation.png)
 
 [Fresh order](docs/screenshots/fresh-order.png) · [Cached order](docs/screenshots/cached-order.png) · [Matching support investigation](docs/screenshots/support-investigation.png) · [Uncached outage](docs/screenshots/unavailable-order.png)

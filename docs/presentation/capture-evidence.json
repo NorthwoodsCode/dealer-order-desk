@@ -1,0 +1,33 @@
+{
+  "capturedAt": "2026-12-11T02:27:08.636Z",
+  "build": {
+    "buildId": "24db4545f94eb678249fff9e6b5cd71773966d4b",
+    "builtAt": "2026-12-11T01:23:23.714Z"
+  },
+  "viewport": {
+    "width": 1180,
+    "height": 820
+  },
+  "deviceScaleFactor": 2,
+  "reference": "DOD-3A28F9583FBF48CF8B3513656BF08218",
+  "verified": "Dec 10, 8:27:05 PM CST",
+  "recoveredAt": "Dec 10, 8:27:07 PM CST",
+  "sourceUpdated": "Dec 10, 6:27:04 PM CST",
+  "transport": "real C# WebAssembly; no response mocks",
+  "pageErrors": [],
+  "source": "Local preview of the exact static Release artifact identified by buildId; actual C# WebAssembly execution, no mocked business responses.",
+  "screenshots": [
+    {
+      "path": "captures/shipment-panel-dark.png",
+      "sha256": "6193040691e0b521215dccbc422ed867582e89ce834fd196d4a501ba4a68e232"
+    },
+    {
+      "path": "captures/outage-panel.png",
+      "sha256": "b0f4ca1a28e0608ae709206551c1004f1510d849e32ab2f1dbda348678219cf7"
+    },
+    {
+      "path": "captures/support-panel.png",
+      "sha256": "2721ae1e9a2386fead2782ce8f459e9b7e7de4d13ae6346052704d2e90a8385b"
+    }
+  ]
+}
