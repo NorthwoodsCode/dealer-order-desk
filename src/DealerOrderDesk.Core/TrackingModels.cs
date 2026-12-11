@@ -12,7 +12,7 @@ public sealed record VehicleLocation(string ShipmentId, string AccountId, long S
 public sealed record TrackingSnapshot(VehicleLocation Location, DateTimeOffset LastVerifiedAt);
 public sealed record TrackingResult(string Outcome, Shipment? Shipment, VehicleLocation? Location,
     DateTimeOffset? LastVerifiedAt, DateTimeOffset? LastAttemptedAt, string? SupportReference, string Message,
-    string RunId, long Revision);
+    string RunId, long Revision, DateTimeOffset? LocationFreshUntil = null);
 public interface ITrackingSource
 {
     Task<VehicleLocation> GetLocationAsync(Shipment shipment, CancellationToken cancellationToken);

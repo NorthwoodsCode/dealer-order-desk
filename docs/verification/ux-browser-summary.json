@@ -1,0 +1,225 @@
+{
+  "local": {
+    "build": {
+      "buildId": "local-1cc37ef47b65",
+      "builtAt": "2026-12-11T04:48:37.099Z"
+    },
+    "core": {
+      "total": "40",
+      "executed": "40",
+      "passed": "40",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "timeFormatting": {
+      "passed": 6,
+      "failed": 0,
+      "command": "npm run test:ui"
+    },
+    "browserRun": {
+      "startTime": "2026-12-11T04:55:17.914Z",
+      "duration": 139916.268,
+      "expected": 26,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0
+    },
+    "correctedNavigationCheck": {
+      "passed": 1,
+      "failed": 0,
+      "command": "npx playwright test tests/e2e/journeys.spec.ts -g dismissal --reporter=list",
+      "reason": "Exact accessible-name locator was missing the visible arrow; corrected test only."
+    },
+    "note": "A previous combined process ended with signal 143 after 26 passing cases; its leftover preview server was stopped. The completed standalone browser run passed 26 cases and failed the navigation locator, then its corrected targeted rerun passed."
+  },
+  "visual": {
+    "checks": [
+      {
+        "text": "Demo session",
+        "ratio": 15.761075593227458
+      },
+      {
+        "text": "Order source",
+        "ratio": 15.761075593227458
+      },
+      {
+        "text": "Location feed",
+        "ratio": 15.761075593227458
+      },
+      {
+        "text": "Explore scenarios",
+        "ratio": 17.162279399277597
+      },
+      {
+        "text": "Four fictional customer situations. Each guide uses the working application and ",
+        "ratio": 9.801007323707958
+      },
+      {
+        "text": "Starting a fresh scenario resets this browser\u2019s demo session and clears its supp",
+        "ratio": 9.801007323707958
+      },
+      {
+        "text": "Understand a partial shipment",
+        "ratio": 15.761075593227458
+      },
+      {
+        "text": "who",
+        "ratio": 9.000810074519546
+      },
+      {
+        "text": "Dealer employee",
+        "ratio": 15.761075593227458
+      },
+      {
+        "text": "what",
+        "ratio": 9.000810074519546
+      },
+      {
+        "text": "Explain shipped and remaining quantities.",
+        "ratio": 15.761075593227458
+      },
+      {
+        "text": "when",
+        "ratio": 9.000810074519546
+      },
+      {
+        "text": "A customer asks what is still outstanding.",
+        "ratio": 15.761075593227458
+      },
+      {
+        "text": "why",
+        "ratio": 9.000810074519546
+      },
+      {
+        "text": "Give a clear answer without promising an unshipped item.",
+        "ratio": 15.761075593227458
+      },
+      {
+        "text": "Continue during an order-source outage",
+        "ratio": 15.761075593227458
+      },
+      {
+        "text": "who",
+        "ratio": 9.000810074519546
+      },
+      {
+        "text": "Dealer employee",
+        "ratio": 15.761075593227458
+      },
+      {
+        "text": "what",
+        "ratio": 9.000810074519546
+      },
+      {
+        "text": "Use saved verified information and investigate a failed refresh.",
+        "ratio": 15.761075593227458
+      },
+      {
+        "text": "when",
+        "ratio": 9.000810074519546
+      },
+      {
+        "text": "The order source cannot answer a new check.",
+        "ratio": 15.761075593227458
+      },
+      {
+        "text": "why",
+        "ratio": 9.000810074519546
+      },
+      {
+        "text": "Keep the customer informed while making uncertainty explicit.",
+        "ratio": 15.761075593227458
+      },
+      {
+        "text": "Handle an order with no saved information",
+        "ratio": 15.761075593227458
+      },
+      {
+        "text": "who",
+        "ratio": 9.000810074519546
+      },
+      {
+        "text": "Dealer employee",
+        "ratio": 15.761075593227458
+      },
+      {
+        "text": "what",
+        "ratio": 9.000810074519546
+      },
+      {
+        "text": "Recognize an unknown status and find its support record.",
+        "ratio": 15.761075593227458
+      },
+      {
+        "text": "when",
+        "ratio": 9.000810074519546
+      },
+      {
+        "text": "The source is unavailable before the first successful verification.",
+        "ratio": 15.761075593227458
+      },
+      {
+        "text": "why",
+        "ratio": 9.000810074519546
+      },
+      {
+        "text": "Avoid guessing about shipments and provide a useful reference.",
+        "ratio": 15.761075593227458
+      },
+      {
+        "text": "Prepare for an incoming delivery",
+        "ratio": 15.761075593227458
+      },
+      {
+        "text": "who",
+        "ratio": 9.000810074519546
+      },
+      {
+        "text": "Dealer receiving clerk",
+        "ratio": 15.761075593227458
+      },
+      {
+        "text": "what",
+        "ratio": 9.000810074519546
+      },
+      {
+        "text": "Identify shipment contents and the last verified vehicle position.",
+        "ratio": 15.761075593227458
+      },
+      {
+        "text": "when",
+        "ratio": 9.000810074519546
+      },
+      {
+        "text": "Preparing to receive materials, including during missing location updates.",
+        "ratio": 15.761075593227458
+      },
+      {
+        "text": "why",
+        "ratio": 9.000810074519546
+      },
+      {
+        "text": "Plan for the assigned materials and recognize what remains unshipped.",
+        "ratio": 15.761075593227458
+      }
+    ],
+    "overflow": false,
+    "viewports": [
+      "768x1024",
+      "390x844"
+    ],
+    "note": "Selected text contrast, not a full accessibility audit."
+  },
+  "publication": "Pending GitHub Actions verification and deployment."
+}

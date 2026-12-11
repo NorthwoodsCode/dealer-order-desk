@@ -11,7 +11,7 @@ export interface GeoPoint { latitude:number; longitude:number }
 export interface ShipmentLine { sku:string; description:string; quantity:number }
 export interface Shipment { shipmentId:string; orderId:string; accountId:string; vehicleLabel:string; originLabel:string; destinationLabel:string; route:GeoPoint[]; lines:ShipmentLine[]; unassignedLines:ShipmentLine[] }
 export interface VehicleLocation { shipmentId:string; accountId:string; sequence:number; routeIndex:number; position:GeoPoint; reportedAt:string; arrivalWindowStart:string; arrivalWindowEnd:string }
-export interface Tracking { outcome:'fresh'|'cached'|'unavailable'|'not_found'|'not_tracked'|'invalid_source_data'|'demo_state_changed'|'unexpected_error'; shipment:Shipment|null; location:VehicleLocation|null; lastVerifiedAt:string|null; lastAttemptedAt:string|null; supportReference:string|null; message:string; runId:string; revision:number }
+export interface Tracking { locationFreshUntil:string|null; outcome:'fresh'|'cached'|'unavailable'|'not_found'|'not_tracked'|'invalid_source_data'|'demo_state_changed'|'unexpected_error'; shipment:Shipment|null; location:VehicleLocation|null; lastVerifiedAt:string|null; lastAttemptedAt:string|null; supportReference:string|null; message:string; runId:string; revision:number }
 export type TrackingAction = 'normal'|'outage'|'advance'|'uncached';
 export interface OrderDeskClient {
   getRuntimeInfo(): Promise<RuntimeInfo>; getSession(): Promise<Persona>; getDemoStatus(): Promise<DemoStatus>;

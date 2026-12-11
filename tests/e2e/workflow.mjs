@@ -52,3 +52,9 @@ export async function mainWorkflow(page, capture = async () => {}) {
   expect(await page.locator('.lines-table').innerText()).toBe(lines);
   return {reference,verified,recoveredAt:await page.getByTestId('verified-at').innerText(),sourceUpdated};
 }
+
+export async function trackingControl(page,name) {
+  await controls(page);
+  await page.getByRole('button',{name,exact:true}).click();
+  await controls(page,false);
+}

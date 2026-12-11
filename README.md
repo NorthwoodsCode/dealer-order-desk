@@ -21,6 +21,14 @@ The interface uses red, near-black and white, informed by [Wausau Supply’s pub
 
 [Fresh order](docs/screenshots/fresh-order.png) · [Cached order](docs/screenshots/cached-order.png) · [Matching support investigation](docs/screenshots/support-investigation.png) · [Uncached outage](docs/screenshots/unavailable-order.png)
 
+## Guided customer journeys
+
+Use **Explore scenarios** in the navigation to choose one of four customer situations: a partial shipment, an order-source outage with saved information, an unavailable order without saved information, or an incoming delivery. Each card explains **who, what, when and why**. **Start fresh scenario** resets this browser's fictional session and its references; **Dismiss guide** only hides the instructions. Guide progress follows actual C# results and the matching support record. Orders remains the default landing page.
+
+**Presenter tools** consolidates persona selection, independent order/location simulation settings, reset and actual runtime evidence. It is collapsed by default. Customer information reports the result of actual reads; a normal simulator setting is not a claim that current data was retrieved. The shipment summary precedes the map, verification ages update without changing their timestamps, and arrival windows use readable Central Time ranges with precise details available on demand.
+
+See [the journey and UI guide](docs/CUSTOMER_JOURNEYS.md). The presentation deck remains a dated capture of the earlier interface.
+
 ## Delivery tracking example
 
 Open **DEMO-1042 → Track shipment**. Follow a fictional vehicle on an illustrative map, advance its location, simulate a tracking outage, investigate its reference, then restore the tracking feed. The 12 shipped siding panels are assigned to SHIP-1042-A; the eight unshipped panels have no vehicle position or arrival estimate. C# produces the playback, timestamps and estimated arrival window. React displays the results, with automatic checks every 15 seconds while the tracking page is visible.
@@ -107,11 +115,11 @@ Open `http://127.0.0.1:4173/dealer-order-desk/`. `setup` runs from Node built-in
 | `npm run build` | Release-publish .NET, typecheck/build React, assemble `artifacts/pages/` with a matching build ID |
 | `npm run preview` | Serve only that artifact at the exact Pages prefix; missing assets return 404 |
 | `npm run dev` | Build, then preview; stop/rebuild after C# or UI changes (no hot reload) |
-| `npm run verify` | C# tests, strict TypeScript, one Release build, then Chromium tests against that same artifact |
+| `npm run verify` | C# tests, time-formatting tests, strict TypeScript, one Release build, then Chromium tests against that same artifact |
 | `npm run screenshots` | Actual 1180×820 screenshots and local WebM recording from the assembled artifact |
 | `npm run smoke:live -- https://northwoodscode.github.io/dealer-order-desk/` | Isolated live-browser runtime/build check, complete workflow and direct-hash reload |
 
-Lockfiles are committed. SDK patch changes that alter runtime dependencies require a deliberate lockfile update; do not bypass locked restore. The local build ID is a source-content hash; Actions uses the full commit SHA. See `build.json` in the artifact/live site and **Demo controls → Runtime & build information**.
+Lockfiles are committed. SDK patch changes that alter runtime dependencies require a deliberate lockfile update; do not bypass locked restore. The local build ID is a source-content hash; Actions uses the full commit SHA. See `build.json` in the artifact/live site and **Presenter tools → Runtime & build information**.
 
 The uncompressed static artifact is approximately 8 MB. Actual runtime readiness is measured in the presenter panel; there is no guaranteed connection/device timing. The runtime and UI load from the same deployment origin without third-party fonts, APIs or CDNs.
 

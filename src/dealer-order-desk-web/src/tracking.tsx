@@ -1,13 +1,14 @@
-import type {GeoPoint, Tracking, TrackingAction} from './client';
+import type {GeoPoint, Tracking} from './client';
 import {CopyReference,Icon,time} from './views';
+import {age,arrivalWindow} from './time';
 
-export function TrackingView({tracking:t,busy,available,autoRefresh,setAutoRefresh,scenario,investigate}:{
-  tracking:Tracking;busy:boolean;available:boolean;autoRefresh:boolean;setAutoRefresh:(value:boolean)=>void;
-  scenario:(action:TrackingAction)=>void;investigate:(reference:string)=>void;
+export function TrackingView({tracking:t,busy,autoRefresh,setAutoRefresh,investigate}:{
+  tracking:Tracking;busy:boolean;autoRefresh:boolean;setAutoRefresh:(value:boolean)=>void;
+  investigate:(reference:string)=>void;
 }) {
   const s=t.shipment,p=t.location;
   if(!s) return <section className="panel empty"><Icon name="box"/><h2>Tracking unavailable</h2><p>{t.message}</p><a className="button" href="#/orders">Return to orders</a></section>;
-  const late=!!p && Date.now()-Date.parse(p.reportedAt)>60000;
+  const late=!!t.locationFreshUntil && Date.now()>Date.parse(t.locationFreshUntil);
   const saved=t.outcome==='cached' || late;
   const complete=!!p && p.routeIndex===s.route.length-1;
   const latitudes=s.route.map(x=>x.latitude),longitudes=s.route.map(x=>x.longitude);
@@ -15,14 +16,30 @@ export function TrackingView({tracking:t,busy,available,autoRefresh,setAutoRefre
   const project=(g:GeoPoint)=>({x:90+(g.longitude-west)/(east-west||1)*620,y:330-(g.latitude-south)/(north-south||1)*240});
   const points=s.route.map(project),point=p?project(p.position):null;
   const path=(values:{x:number;y:number}[])=>values.map(v=>`${v.x},${v.y}`).join(' ');
-  const label=t.outcome!=='fresh' ? p?'Location updates unavailable':'No verified location available' : late?'Location update is more than a minute old':complete?'At demo destination':'Simulated vehicle in transit';
+  const label=t.outcome!=='fresh' ? p?'Location updates unavailable':'No verified location available' : late?'Location needs a new verification':complete?'At demo destination':'Simulated vehicle in transit';
   return <div className="tracking-view">
-    <div className="tracking-intro"><span className="simulation-label">SIMULATED DELIVERY TRACKING</span><p>Prepare for an incoming shipment with its last reported position. Fictional vehicle, route and arrival estimate; no real GPS connection.</p></div>
+    <div className="tracking-intro"><span className="simulation-label">SIMULATED DELIVERY TRACKING</span><p>Fictional vehicle, route and arrival estimate; no real GPS connection.</p></div>
     <section className={`tracking-status ${saved || t.outcome!=='fresh'?'tracking-warning':''}`} role="status">
       <Icon name={t.outcome==='fresh'&&!late?'check':'warning'}/><div><h2>{label}</h2><p>{t.outcome!=='fresh'?t.message:late?'This is a saved position. Check location for a new verification.':complete?'The simulated route has reached its endpoint. Delivery has not been confirmed.':'Accelerated playback advances along a fictional route. This is not a delivery promise.'}</p>{p && (saved || t.outcome!=='fresh') && <p>The marker and arrival estimate are from the last verified update.</p>}</div>
     </section>
     {t.supportReference && <section className="panel tracking-reference"><CopyReference reference={t.supportReference} key={t.supportReference}/><button disabled={busy} onClick={()=>investigate(t.supportReference!)}><Icon name="support"/>Investigate as demo support</button></section>}
-    <div className="tracking-layout">
+    <div className="shipment-overview">
+      <section className="panel shipment-summary"><div className="section-heading"><div><h2>On this shipment</h2><p>{s.shipmentId} · {s.vehicleLabel}</p></div></div>
+        <ul>{s.lines.map(l=><li key={l.sku}><strong>{l.quantity}</strong><span>{l.description}</span></li>)}</ul>
+        {s.unassignedLines.length>0 && <div className="unassigned-lines"><strong>Still unshipped · Not on this vehicle</strong>{s.unassignedLines.map(l=><p key={l.sku}>{l.quantity} {l.description.toLowerCase()}{l.quantity===1?'':'s'} remain unshipped. No vehicle location or arrival estimate is assigned to them.</p>)}</div>}
+        <details className="product-codes"><summary>Product codes</summary><ul>{s.lines.map(l=><li key={l.sku}><span>{l.description}</span><span>{l.sku}</span></li>)}</ul></details>
+      </section>
+      <section className="panel tracking-facts"><div className="section-heading"><h2>Location & arrival</h2></div><dl>
+        <div><dt>{saved?'Saved simulated arrival window':'Simulated arrival window'}</dt><dd data-testid="arrival-window" data-start={p?.arrivalWindowStart} data-end={p?.arrivalWindowEnd}>{p?arrivalWindow(p.arrivalWindowStart,p.arrivalWindowEnd):'Unavailable'}</dd><span>Illustrative estimate, not a delivery commitment.</span>{p && Date.now()>Date.parse(p.arrivalWindowEnd) && <span className="expired-window">This window has passed. Check location for an update.</span>}</div>
+        <div><dt>Location last verified</dt><dd data-testid="location-verified" data-timestamp={t.lastVerifiedAt || undefined}>{time(t.lastVerifiedAt)}</dd>{t.lastVerifiedAt && <span>{age(t.lastVerifiedAt)}</span>}</div>
+      </dl><details className="timing-details"><summary>Location timing & coordinates</summary><dl>
+        <div><dt>Location reported</dt><dd data-testid="location-reported" data-timestamp={p?.reportedAt}>{time(p?.reportedAt || null)}</dd><span>When the simulated vehicle reported its position.</span></div>
+        <div><dt>Latest location check</dt><dd data-testid="location-attempted">{time(t.lastAttemptedAt)}</dd><span>A failed check does not advance verification.</span></div>
+        <div><dt>Exact arrival window</dt><dd>{p?`${time(p.arrivalWindowStart)} – ${time(p.arrivalWindowEnd)}`:'Unavailable'}</dd></div>
+        <div><dt>Fictional coordinates</dt><dd>{p?`${p.position.latitude.toFixed(4)}, ${p.position.longitude.toFixed(4)}`:'Unavailable'}</dd></div>
+      </dl></details></section>
+    </div>
+    <div className="tracking-refresh"><label><input type="checkbox" checked={autoRefresh} onChange={e=>setAutoRefresh(e.target.checked)}/>Auto-refresh every 15 seconds</label><span>Checks pause while this page is hidden.</span></div>
       <section className="panel tracking-map-panel"><div className="section-heading"><div><h2>Delivery map</h2><p>{s.vehicleLabel} · {s.shipmentId}</p></div><span className={`badge ${saved?'partial':'unchecked'}`}>{p?saved?'Last known position':'Simulated position':'No position'}</span></div>
         <figure className="tracking-map"><svg viewBox="0 0 800 420" role="img" aria-label={p?`Fictional delivery route. ${s.vehicleLabel} at route point ${p.routeIndex+1} of ${s.route.length}. ${saved?'Last known position.':'Simulated position.'}`:'Fictional delivery route. No verified vehicle position available.'}>
           <defs><pattern id="map-grid" width="80" height="60" patternUnits="userSpaceOnUse"><path d="M 80 0 L 0 0 0 60" fill="none" className="map-grid"/></pattern></defs>
@@ -37,27 +54,7 @@ export function TrackingView({tracking:t,busy,available,autoRefresh,setAutoRefre
         </svg><figcaption>Illustrative map · Fictional route · Not for navigation</figcaption></figure>
         <div className="map-caption"><strong>{s.originLabel} → {s.destinationLabel}</strong><p>{p?`Route point ${p.routeIndex+1} of ${s.route.length}. ${complete?'Delivery not confirmed.':'Vehicle location does not prove delivery.'}`:'No vehicle marker is shown without a verified location.'}</p></div>
       </section>
-      <section className="panel tracking-facts"><div className="section-heading"><h2>Location & arrival</h2></div><dl>
-        <div><dt>{saved?'Saved simulated arrival window':'Simulated arrival window'}</dt><dd data-testid="arrival-window">{p?`${time(p.arrivalWindowStart)} – ${time(p.arrivalWindowEnd)}`:'Unavailable'}</dd><span>Illustrative estimate, not a delivery commitment.</span></div>
-        <div><dt>Location reported</dt><dd data-testid="location-reported" data-timestamp={p?.reportedAt}>{time(p?.reportedAt || null)}</dd></div>
-        <div><dt>Location last verified</dt><dd data-testid="location-verified" data-timestamp={t.lastVerifiedAt || undefined}>{time(t.lastVerifiedAt)}</dd></div>
-        <div><dt>Latest location check</dt><dd data-testid="location-attempted">{time(t.lastAttemptedAt)}</dd></div>
-        <div><dt>Fictional coordinates</dt><dd>{p?`${p.position.latitude.toFixed(4)}, ${p.position.longitude.toFixed(4)}`:'Unavailable'}</dd></div>
-      </dl></section>
-    </div>
-    <section className="tracking-controls panel" aria-label="Tracking demo controls">
-      <div><strong>Try the delivery scenario</strong><p>Controls apply the scenario and check the location. The order source has separate controls.</p></div>
-      <div className="tracking-buttons">
-        <button disabled={busy || !available || complete} onClick={()=>scenario('advance')}>Advance simulated location</button>
-        <button disabled={busy || !available} onClick={()=>scenario('outage')}>Simulate tracking outage</button>
-        <button disabled={busy || available} onClick={()=>scenario('normal')}>Restore tracking feed</button>
-      </div>
-      <div className="tracking-options"><label><input type="checkbox" checked={autoRefresh} onChange={e=>setAutoRefresh(e.target.checked)}/>Auto-refresh every 15 seconds</label><button disabled={busy} onClick={()=>scenario('uncached')}>Uncached tracking outage</button></div>
-    </section>
-    <section className="panel shipment-contents"><div className="section-heading"><div><h2>On this shipment</h2><p>{s.shipmentId} · Contents assigned to {s.vehicleLabel.toLowerCase()} in this fictional example.</p></div></div>
-      <ul>{s.lines.map(l=><li key={l.sku}><span><strong>{l.description}</strong><span className="subline">{l.sku}</span></span><strong>{l.quantity} <span className="small-label">shipped</span></strong></li>)}</ul>
-      {s.unassignedLines.length>0 && <div className="unassigned-lines"><strong>Not on this vehicle</strong>{s.unassignedLines.map(l=><p key={l.sku}>{l.quantity} {l.description.toLowerCase()}{l.quantity===1?'':'s'} remain unshipped. No vehicle location or arrival estimate is assigned to them.</p>)}</div>}
-    </section>
-    <p className="session-note">Tracking is a separate simulated feed. A location update does not change order quantities or confirm delivery. Reset demo or reload starts a new route.</p>
+
+    <p className="session-note">Tracking is a separate simulated feed. A location update does not change order quantities or confirm delivery.</p>
   </div>;
 }

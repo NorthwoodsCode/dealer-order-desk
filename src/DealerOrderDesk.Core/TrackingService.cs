@@ -5,6 +5,7 @@ namespace DealerOrderDesk.Core;
 public sealed class TrackingService(ITrackingSource source, ISessionStore store, TimeProvider clock,
     TimeSpan? sourceTimeout = null)
 {
+    public static readonly TimeSpan LocationFreshness = TimeSpan.FromMinutes(1);
     private static bool Allowed(SessionState s, string account) =>
         OrderDeskService.Personas.Single(p => p.Id == s.PersonaId).Accounts.Contains(account);
 
@@ -79,13 +80,13 @@ public sealed class TrackingService(ITrackingSource source, ISessionStore store,
             {
                 if (previous is not null && (accepted.Sequence < previous.Location.Sequence || accepted.ReportedAt < previous.Location.ReportedAt))
                 { failure = "out_of_order_location"; summary = "An older location update was ignored. The newer saved location was retained."; }
-                else if (clock.GetUtcNow() - accepted.ReportedAt > TimeSpan.FromMinutes(1))
+                else if (clock.GetUtcNow() - accepted.ReportedAt > LocationFreshness)
                 { failure = "stale_location"; summary = "The tracking feed returned a location more than one minute old. It was not accepted as a current update."; }
                 else
                 {
                     var verified = clock.GetUtcNow();
                     s.TrackingSnapshots[key] = new(accepted, verified);
-                    return new("fresh", shipment, accepted, verified, attempted, null, "Simulated location verified.", s.RunId, s.Revision);
+                    return new("fresh", shipment, accepted, verified, attempted, null, "Simulated location verified.", s.RunId, s.Revision, accepted.ReportedAt + LocationFreshness);
                 }
             }
             var canFallback = failure is "tracking_unavailable" or "tracking_timeout" or "out_of_order_location" or "stale_location";
@@ -96,7 +97,7 @@ public sealed class TrackingService(ITrackingSource source, ISessionStore store,
                 s.RunId, s.Revision, summary, "tracking", shipment.ShipmentId));
             return new(useSnapshot ? "cached" : canFallback ? "unavailable" : failure == "invalid_tracking_data" ? "invalid_source_data" : "unexpected_error", shipment,
                 useSnapshot ? previous!.Location : null, useSnapshot ? previous!.LastVerifiedAt : null, attempted, reference,
-                summary, s.RunId, s.Revision);
+                summary, s.RunId, s.Revision, useSnapshot ? previous!.Location.ReportedAt + LocationFreshness : null);
         }
     }
     private static TrackingResult Empty(string outcome, string message, SessionState s) =>

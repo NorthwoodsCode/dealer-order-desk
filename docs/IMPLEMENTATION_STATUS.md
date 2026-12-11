@@ -1,10 +1,20 @@
 # Implementation and verification status
 
-The follow-up [specification re-review](REVIEW.md) records the corrected clipboard feedback, expanded push-trigger coverage, clean setup verification, and additional browser cases. The current tracking extension is recorded first; the original gates, palette and dark-theme proofs below remain historical.
+The follow-up [specification re-review](REVIEW.md) records the corrected clipboard feedback, expanded push-trigger coverage, clean setup verification, and additional browser cases. The current customer-interface update is recorded first; the original gates, palette and dark-theme proofs below remain historical.
 
 Observed on December 10, 2026. This record distinguishes the compiled application, hosted deployment, browser emulation and physical device testing.
 
-## Delivery tracking extension
+## Customer-interface update
+
+The five requested enhancements are implemented: shipment contents before the map; observed freshness distinct from simulator settings; four optional who/what/when/why journeys; consolidated, collapsed **Presenter tools**; and compact Central Time arrival windows with exact details available. [Behavior and walkthrough](CUSTOMER_JOURNEYS.md).
+
+The C# tracking result now carries the freshness cutoff from its existing policy. React formats ages and ranges without advancing verification or moving an estimate. Guide progress observes actual C# results, the expected order/run and matching support reference. It follows a newer successful verification when the dealer reopens an order before an outage. The default Orders route, existing workflow, account scoping, reset behavior, red/black/white palette and dark theme are retained.
+
+Final local build `local-1cc37ef47b65` passed **40 C# tests**, **six time-formatting tests**, strict TypeScript and Release compilation. A combined process ended with signal 143 after reporting 26 passing browser cases, leaving its preview server on the test port. After that process was stopped, a complete standalone run passed 26 browser cases and found one exact-name test locator missing the Back link’s arrow. The corrected navigation test passed separately against the same artifact; no application change was needed. The preceding complete build had passed all 27 browser cases. [Local results and targeted rerun](verification/ux-browser-summary.json). Publication is pending; the artifact table still identifies the previously deployed tracking build.
+
+Desktop, portrait-tablet and narrow-phone captures were visually inspected in light/dark themes. Selected dark scenario text passed 4.5:1 contrast checks with no horizontal page overflow. These are browser/visual checks, not a complete accessibility audit or physical-device sign-off. New screenshots include [scenario cards](screenshots/scenarios.png), [guided recovery](screenshots/journey-saved-complete.png), and [presenter tools](screenshots/presenter-tools.png). The slide deck remains an archived earlier capture.
+
+## Delivery tracking extension (historical)
 
 The user authorized a fictional delivery-tracking extension after the original v3 gates. It adds shipment assignment, a schematic vehicle map, C# playback and illustrative arrival windows, independent tracking-feed failures, saved-location fallback, matching support diagnostics, and recovery. It does not add live GPS, a real fleet integration, delivery confirmation, REST, SQL or production authentication. See [tracking behavior and walkthrough](TRACKING.md).
 

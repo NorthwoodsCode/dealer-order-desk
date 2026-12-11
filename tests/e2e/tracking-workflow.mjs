@@ -1,5 +1,5 @@
 import {expect} from '@playwright/test';
-import {controls} from './workflow.mjs';
+import {controls,trackingControl} from './workflow.mjs';
 
 export async function trackingWorkflow(page,capture=async()=>{}) {
   await controls(page);
@@ -15,20 +15,22 @@ export async function trackingWorkflow(page,capture=async()=>{}) {
   await page.getByLabel('Auto-refresh every 15 seconds').uncheck();
   await expect(page.locator('.unassigned-lines')).toContainText('8 sample siding panels remain unshipped');
   const initial=await page.getByTestId('vehicle-marker').getAttribute('data-position');
-  await page.getByRole('button',{name:'Advance simulated location',exact:true}).click();
+  await trackingControl(page,'Advance simulated location');
   await expect(page.getByTestId('vehicle-marker')).not.toHaveAttribute('data-position',initial);
   const position=await page.getByTestId('vehicle-marker').getAttribute('data-position');
   const reported=await page.getByTestId('location-reported').getAttribute('data-timestamp');
   const verified=await page.getByTestId('location-verified').getAttribute('data-timestamp');
   const estimate=await page.getByTestId('arrival-window').innerText();
   await capture('tracking');
-  await page.getByRole('button',{name:'Simulate tracking outage',exact:true}).click();
+  await trackingControl(page,'Simulate tracking outage');
   await expect(page.getByRole('heading',{name:'Location updates unavailable',exact:true})).toBeVisible();
   await expect(page.getByTestId('vehicle-marker')).toHaveAttribute('data-position',position);
   await expect(page.getByTestId('location-reported')).toHaveAttribute('data-timestamp',reported);
   await expect(page.getByTestId('location-verified')).toHaveAttribute('data-timestamp',verified);
   await expect(page.getByTestId('arrival-window')).toHaveText(estimate);
+  await controls(page);
   await expect(page.getByRole('button',{name:'Advance simulated location',exact:true})).toBeDisabled();
+  await controls(page,false);
   const reference=await page.getByLabel('Support reference',{exact:true}).inputValue();
   await capture('tracking-outage');
   await page.getByRole('button',{name:'Investigate as demo support',exact:true}).click();
@@ -39,7 +41,7 @@ export async function trackingWorkflow(page,capture=async()=>{}) {
   await capture('tracking-support');
   await page.getByRole('button',{name:'Return to shipment tracking',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Location updates unavailable',exact:true})).toBeVisible();
-  await page.getByRole('button',{name:'Restore tracking feed',exact:true}).click();
+  await trackingControl(page,'Restore tracking feed');
   await expect(page.getByRole('heading',{name:'Simulated vehicle in transit',exact:true})).toBeVisible();
   await expect(page.getByLabel('Support reference',{exact:true})).toHaveCount(0);
   const recovered=await page.getByTestId('location-verified').getAttribute('data-timestamp');

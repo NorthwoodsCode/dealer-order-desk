@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import {boot,controls} from './workflow.mjs';
+import {boot,controls,trackingControl} from './workflow.mjs';
 import {trackingWorkflow} from './tracking-workflow.mjs';
 
 test('tracking: real C# playback, preserved outage data, matching support and recovery',async({page})=>{
@@ -14,7 +14,7 @@ test('tracking: uncached outage, separate order feed, reset, direct reload and a
   await page.getByRole('link',{name:'DEMO-1042',exact:true}).click();
   await page.getByRole('link',{name:'Track shipment',exact:true}).click();
   await page.getByLabel('Auto-refresh every 15 seconds').uncheck();
-  await page.getByRole('button',{name:'Uncached tracking outage',exact:true}).click();
+  await trackingControl(page,'Uncached tracking outage');
   await expect(page.getByRole('heading',{name:'No verified location available',exact:true})).toBeVisible();
   await expect(page.getByTestId('vehicle-marker')).toHaveCount(0);
   await expect(page.getByTestId('arrival-window')).toHaveText('Unavailable');
@@ -25,19 +25,19 @@ test('tracking: uncached outage, separate order feed, reset, direct reload and a
   await page.getByRole('button',{name:'Simulate source outage',exact:true}).click();
   await controls(page,false);
   await page.getByRole('link',{name:'Track shipment',exact:true}).click();
-  await page.getByRole('button',{name:'Restore tracking feed',exact:true}).click();
+  await trackingControl(page,'Restore tracking feed');
   await expect(page.getByRole('heading',{name:'Simulated vehicle in transit'})).toBeVisible();
-  await page.getByRole('button',{name:'Advance simulated location',exact:true}).click();
+  await trackingControl(page,'Advance simulated location');
   await page.reload();
   await expect(page.getByTestId('vehicle-marker')).toHaveAttribute('data-position','44.62,-89.83');
-  await expect(page.getByRole('button',{name:'Simulate tracking outage',exact:true})).toBeEnabled();
   await controls(page);
+  await expect(page.getByRole('button',{name:'Simulate tracking outage',exact:true})).toBeEnabled();
   await page.getByLabel('Demo persona').selectOption('dealer-b');
   await expect(page.getByRole('heading',{name:'Orders',exact:true})).toBeVisible();
   await page.evaluate(()=>{location.hash='#/orders/DEMO-1042/tracking';});
   await expect(page.getByText("This order isn't available for this account.",{exact:true})).toBeVisible();
   await expect(page.getByTestId('vehicle-marker')).toHaveCount(0);
-  await expect(page.locator('.shipment-contents')).toHaveCount(0);
+  await expect(page.locator('.shipment-summary')).toHaveCount(0);
   await page.evaluate(()=>{location.hash='#/orders/DEMO-2042/tracking';});
   await expect(page.getByText('This fictional order has no tracking example. Open DEMO-1042 to explore shipment tracking.')).toBeVisible();
 });

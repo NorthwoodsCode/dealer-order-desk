@@ -13,7 +13,8 @@
     "typecheck": "tsc --noEmit -p src/dealer-order-desk-web/tsconfig.json",
     "test:core": "dotnet test tests/DealerOrderDesk.Core.Tests -c Release --no-restore --logger \"trx;LogFileName=core.trx\" --results-directory artifacts/core-tests",
     "test:e2e": "playwright test",
-    "verify": "npm run test:core && npm run typecheck && npm run build && npm run test:e2e",
+    "test:ui": "node --test tests/ui/*.test.mjs",
+    "verify": "npm run test:core && npm run test:ui && npm run typecheck && npm run build && npm run test:e2e",
     "screenshots": "node scripts/capture.mjs",
     "smoke:live": "node scripts/smoke-live.mjs"
   },

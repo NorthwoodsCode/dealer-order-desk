@@ -31,3 +31,9 @@ The code is AI-assisted project work. It supplies demonstrable application behav
 Start at `TrackingService.GetTrackingAsync` and `TrackingTests.T2_OutagePreservesLocationTimestampAndEstimateAndSupportResolvesActualAttempt`. The user-visible promise is that a failed tracking check cannot silently move a vehicle, refresh its verification time, or update its arrival estimate. `T6` proves older packets cannot move the marker backward; `T8`/`T9` cover state changes and overlapping reads. The TypeScript workflow in `tests/e2e/tracking-workflow.mjs` exercises those customer-visible behaviors through the real WebAssembly service and is reused for captures and live deployment verification.
 
 `SimulatedTrackingSource` owns accelerated playback; `tracking.tsx` only projects and renders its coordinates. The code does not implement real GPS, a carrier API, road routing or delivery confirmation. See [tracking documentation](TRACKING.md).
+
+## Guided customer experience
+
+Start with `src/dealer-order-desk-web/src/journeys.tsx` to explain the four who/what/when/why scenarios. The observation reducer tracks actual C# results and the matching reference; it does not create business data. `main.tsx` starts scenarios through the existing typed client, using reset and the existing uncached shortcut, with generation guards for navigation. `presenter.tsx` groups simulation settings separately from customer information.
+
+For the data-confidence story, follow `TrackingService.LocationFreshness` into `TrackingResult.LocationFreshUntil`, then the tracking view's aging warning. The service still validates source observations and preserves saved values. `time.ts` handles presentation only. Its six tests cover calendar boundaries, both DST transitions, and aging copy; browser cases prove that aging does not invent a new verification or change a saved estimate. The original C# and browser suites remain required.

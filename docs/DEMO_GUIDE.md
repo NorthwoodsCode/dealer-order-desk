@@ -1,19 +1,19 @@
 # Two-minute demonstration
 
-Open [Dealer Order Desk](https://northwoodscode.github.io/dealer-order-desk/) in a normal browser with internet access. No local server, SDK, login or installation is required on the presentation device. Wait for Orders, then open **Demo controls → Reset demo**. Close the controls for a clear dealer view.
+Open [Dealer Order Desk](https://northwoodscode.github.io/dealer-order-desk/) in a normal browser with internet access. No local server, SDK, login or installation is required on the presentation device. Wait for Orders, then open **Presenter tools → Reset demo**. Close the controls for a clear dealer view.
 
 1. **Open DEMO-1042.** Show the partial shipment: 20 siding panels ordered, 12 shipped, 8 remaining. Explain the separate source-update and verification times.
 2. **Simulate source outage**, then **Refresh status**. The last verified data stays unchanged. Show the warning and its new support reference.
 3. **Investigate as demo support.** The same reference retrieves the actual failed attempt, including snapshot use, timing and duration.
 4. **Restore source**, then **Return to dealer order**. A new read clears the warning; the diagnostic remains in this session's history.
 
-Use **Demo controls → Reset demo** to repeat. Source toggles alone never claim a fresh read. Reload starts a new default Dealer A session and clears references. The `Uncached outage` shortcut demonstrates DEMO-1044 without invented shipment details; it is disabled for Dealer B.
+Use **Presenter tools → Reset demo** to repeat. Source toggles alone never claim a fresh read. Reload starts a new default Dealer A session and clears references. The `Uncached outage` shortcut demonstrates DEMO-1044 without invented shipment details; it is disabled for Dealer B.
 
 Accurate description: “A React/TypeScript order-status proof of concept with real C# application services running through WebAssembly. The data, identities and upstream source are simulated. Static GitHub Pages hosting does not require an application server.”
 
 ## Actual-device checklist — Not run; candidate device required
 
-- [ ] Record device, OS/browser version, date, connection and runtime build ID (Demo controls → Runtime & build information).
+- [ ] Record device, OS/browser version, date, connection and runtime build ID (Presenter tools → Runtime & build information).
 - [ ] Load the live URL on that physical tablet and complete the four actions **twice** after reset.
 - [ ] Rotate landscape/portrait, use touch, Browser Back, search/filter and refresh; confirm readable warnings and no horizontal page overflow.
 - [ ] Reload a direct order hash route and confirm the documented new-session behavior.
@@ -45,3 +45,9 @@ After the order walkthrough, open **DEMO-1042 → Track shipment**. This extra s
 4. Follow **Investigate as demo support**, show the actual tracking failure reference, return to tracking, and select **Restore tracking feed**.
 
 Use **Uncached tracking outage** to show the separate case with no known vehicle position. Reaching the route endpoint does not confirm delivery. The [tracking guide](TRACKING.md) includes the customer story, precise behavior, tests and future real-provider requirements.
+
+## Optional guided customer journeys
+
+Open **Explore scenarios** for the who/what/when/why of each task, then **Start fresh scenario**. This resets the session and clears previous references; the guide remains visible through its dealer/support transitions. Follow its instructions using the existing customer actions and **Presenter tools**. The observed result advances only when the corresponding service response is received. Dismissing the guide keeps the current business state.
+
+The delivery guide starts with automatic checks off for a controlled walkthrough. The fictional route clock still advances. Use **Check location** or the tracking actions in **Presenter tools** for a new read. Reload resets the browser session and dismisses the active guide.

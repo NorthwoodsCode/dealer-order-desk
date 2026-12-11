@@ -18,6 +18,7 @@ public class TrackingTests
         Assert.Equal(new[] {12, 10, 4}, first.Shipment!.Lines.Select(l => l.Quantity));
         Assert.Equal(8, Assert.Single(first.Shipment.UnassignedLines).Quantity);
         Assert.Equal(0, first.Location!.RouteIndex);
+        Assert.Equal(first.Location.ReportedAt.AddMinutes(1), first.LocationFreshUntil);
         h.Clock.Now += TimeSpan.FromSeconds(30);
         var moved = await tracking.GetTrackingAsync("DEMO-1042");
         Assert.Equal(2, moved.Location!.RouteIndex);
@@ -40,6 +41,7 @@ public class TrackingTests
         Assert.Equal("cached", cached.Outcome);
         Assert.Equal(fresh.Location, cached.Location);
         Assert.Equal(fresh.LastVerifiedAt, cached.LastVerifiedAt);
+        Assert.Equal(fresh.LocationFreshUntil, cached.LocationFreshUntil);
         Assert.Equal(h.Clock.Now, cached.LastAttemptedAt);
         Assert.True(h.Desk.GetDemoStatus().SourceAvailable);
         Assert.Equal("forbidden", h.Desk.GetSupportRequest(cached.SupportReference!).Outcome);
@@ -70,6 +72,7 @@ public class TrackingTests
         Assert.NotNull(result.Shipment);
         Assert.Null(result.Location);
         Assert.Null(result.LastVerifiedAt);
+        Assert.Null(result.LocationFreshUntil);
         Assert.False(h.Store.State.Diagnostics[result.SupportReference!].SnapshotUsed);
         Assert.Equal("not_tracked", (await h.Tracking.GetTrackingAsync("DEMO-1043")).Outcome);
     }

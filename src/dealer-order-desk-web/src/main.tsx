@@ -4,9 +4,11 @@ import { client, type DemoStatus, type Detail, type Diagnostic, type RuntimeInfo
 import { Badge, DetailView, SupportView, Icon, date, time } from './views';
 import { ThemeToggle } from './theme';
 import { TrackingView } from './tracking';
+import { PresenterTools } from './presenter';
+import { JourneyCards,JourneyGuide,observeJourney,journeys,type JourneyId,type JourneyState } from './journeys';
 import './styles.css';
 
-type View = {kind:'orders'; orders:Summary[]} | {kind:'detail'; detail:Detail} | {kind:'support'; support:Support} | {kind:'tracking'; tracking:Tracking} | {kind:'loading'} | {kind:'notice'; message:string};
+type View = {kind:'orders'; orders:Summary[]} | {kind:'detail'; detail:Detail} | {kind:'support'; support:Support} | {kind:'tracking'; tracking:Tracking} | {kind:'scenarios'} | {kind:'loading'} | {kind:'notice'; message:string};
 function App() {
   const [runtime,setRuntime] = useState<RuntimeInfo>();
   const [demo,setDemo] = useState<DemoStatus>();
@@ -19,6 +21,7 @@ function App() {
   const [status,setStatus] = useState('all');
   const [notice,setNotice] = useState('');
   const [autoRefresh,setAutoRefresh] = useState(true);
+  const [journey,setJourney] = useState<JourneyState>();
   const readPending = useRef(false);
   const controlPending = useRef(false);
   const [readyMs,setReadyMs] = useState(0);
@@ -45,9 +48,16 @@ function App() {
       if (tracking) next = {kind:'tracking',tracking:await client.getTracking(decodeURIComponent(tracking))};
       else if (order) next = {kind:'detail', detail:await client.getOrder(decodeURIComponent(order))};
       else if (reference) next = {kind:'support',support:await client.getSupportRequest(decodeURIComponent(reference))};
+      else if (target === '#/scenarios') next = {kind:'scenarios'};
       else if (target === '#/orders') next = {kind:'orders',orders:await client.listOrders(filters.current.search,filters.current.status)};
       else next = {kind:'notice',message:'This page is not available. Return to Orders.'};
-      if (ticket === generation.current && target === activeRoute.current) setView(next);
+      if (ticket === generation.current && target === activeRoute.current) {
+        setView(next);
+        if(next.kind==='detail'||next.kind==='tracking'||next.kind==='support') {
+          const observation=next;
+          setJourney(j=>j?observeJourney(j,observation):j);
+        }
+      }
     } catch { if (ticket === generation.current) setView({kind:'notice',message:'The application request could not finish. Reload the page to start a new demo session.'}); }
     finally { if (ticket === generation.current) {setReadBusy(false);readPending.current=false;} }
   }
@@ -103,29 +113,55 @@ function App() {
   function returnToOrder(d: Diagnostic) { void change(()=>client.selectPersona(d.accountId==='DEALER-A' ? 'dealer-a' : 'dealer-b'),`#/orders/${d.orderId}${d.kind==='tracking'?'/tracking':''}`,true); }
   const detail = view.kind==='detail' ? view.detail : null;
   const isOrders = route === '#/orders';
+  const isScenarios = route === '#/scenarios';
+  const guidedOrder=journey?journeys.find(j=>j.id===journey.id)!.order:undefined;
+  const showGuide=journey && (route===`#/orders/${guidedOrder}${journey.id==='delivery'?'/tracking':''}`
+    || (!!journey.reference && route===`#/support/requests/${journey.reference}`));
+  async function startJourney(id:JourneyId) {
+    if(controlPending.current) return;
+    const ticket=++generation.current;
+    controlPending.current=true;setControlBusy(true);setReadBusy(false);readPending.current=false;
+    setJourney(undefined);setView({kind:'loading'});setNotice('');
+    try {
+      let state=await client.resetDemo();
+      setDemo(state);
+      if(ticket!==generation.current) return;
+      if(id==='unavailable') {
+        state=await client.setScenario('uncached');
+        setDemo(state);
+        if(ticket!==generation.current) return;
+      }
+      setDemo(state);setAutoRefresh(false);
+      filters.current={search:'',status:'all'};setSearch('');setStatus('all');
+      setJourney({id,runId:state.runId,stage:0});
+      const config=journeys.find(j=>j.id===id)!;
+      navigate(`#/orders/${config.order}${id==='delivery'?'/tracking':''}`);
+    } catch {if(ticket===generation.current) setView({kind:'notice',message:'The scenario could not start. Open Explore scenarios and try again.'});}
+    finally {setControlBusy(false);controlPending.current=false;}
+  }
   return <>
     <a href="#main-content" className="skip-link" onClick={e=>{e.preventDefault();document.getElementById('main-content')?.focus();}}>Skip to content</a>
     <header className="masthead">
       <div className="brand"><span className="brand-icon"><Icon name="box"/></span><div><strong>Dealer Order Desk</strong><span>Independent demo · fictional data</span></div></div>
       <div className="header-actions"><div className="identity"><span className="avatar">{demo?.persona.role==='SupportAgent'?'DS':demo?.persona.id==='dealer-b'?'LD':'ND'}</span><div><strong>{demo?.persona.name || 'Demo session'}</strong><span>{demo?.persona.role==='SupportAgent'?'Support workspace':demo?.persona.accounts[0] || 'Starting…'}</span></div></div><ThemeToggle/></div>
     </header>
-    <nav className="nav-bar" aria-label="Main navigation"><a className={isOrders || orderId || trackingId?'active':''} href="#/orders"><Icon name="box"/>Orders</a>{supportReference && <span className="active"><Icon name="support"/>Support investigation</span>}<span className="nav-note">A clearer view of every order.</span></nav>
+    <nav className="nav-bar" aria-label="Main navigation"><a className={isOrders || orderId || trackingId?'active':''} href="#/orders"><Icon name="box"/>Orders</a><a className={isScenarios?'active':''} href="#/scenarios">Explore scenarios</a>{supportReference && <span className="active"><Icon name="support"/>Support investigation</span>}<span className="nav-note">A clearer view of every order.</span></nav>
     <main id="main-content" tabIndex={-1}>
       {startupError ? <section className="startup panel"><Icon name="warning"/><h1>We couldn’t start the application</h1><p>The website’s C# runtime could not load. Check your internet connection, then reload to try again.</p><button className="primary" onClick={()=>location.reload()}>Reload application</button><details><summary>Startup details</summary><pre>{startupError}</pre></details></section>
       : !runtime || !demo ? <section className="startup panel" role="status"><span className="spinner"/><h1>Opening your order desk</h1><p>Starting the application runtime. This may take a moment on the first visit.</p></section>
       : <>
-        <details className="demo-controls"><summary>Demo controls <span className={`source-indicator ${demo.sourceAvailable?'':'offline'}`}><span className="dot"/>{demo.sourceAvailable?'Source available':'Source outage'}</span></summary>
-          <div className="control-body"><div className="control-grid">
-            <label>Demo persona<select value={demo.persona.id} disabled={controlBusy} onChange={e=>{const id=e.target.value;void change(()=>client.selectPersona(id),'#/orders',true);}}><option value="dealer-a">Northwoods Demo · Dealer A</option><option value="dealer-b">Lakeside Demo · Dealer B</option><option value="support-agent">Demo Support · Both accounts</option></select></label>
-            <div className="scenario-buttons"><button disabled={controlBusy || !demo.sourceAvailable} onClick={()=>void change(()=>client.setScenario('outage'))}>Simulate source outage</button><button disabled={controlBusy || demo.sourceAvailable} onClick={()=>void change(()=>client.setScenario('normal'))}>Restore source</button><button disabled={controlBusy || demo.persona.id==='dealer-b'} onClick={()=>void change(()=>client.setScenario('uncached'),'#/orders/DEMO-1044')}>Uncached outage</button><button disabled={controlBusy} onClick={()=>void change(()=>client.resetDemo(),'#/orders',true)}>Reset demo</button></div>
-          </div><p className="control-note">Each browser has its own fictional session. Reset or reload clears its references and starts again. Source controls do not refresh an open order.</p>
-          <details className="runtime-info"><summary>Runtime & build information</summary><dl>
-            <div><dt>C# handshake</dt><dd data-testid="runtime-ready">Connected · .NET {runtime.dotnetVersion}</dd></div><div><dt>Build</dt><dd data-testid="build-id">{runtime.buildId}</dd></div><div><dt>Run</dt><dd data-testid="run-id">{demo.runId}</dd></div><div><dt>Revision</dt><dd>{demo.revision}</dd></div><div><dt>Startup observed here</dt><dd>{readyMs} ms</dd></div>
-          </dl><p>React + C# WebAssembly · in-memory state · simulated source. Persona checks demonstrate behavior; they are not production authentication. Internet is required to load this site.</p></details></div>
-        </details>
+        <PresenterTools demo={demo} runtime={runtime} readyMs={readyMs} busy={controlBusy}
+          trackingOrder={view.kind==='tracking'&&view.tracking.shipment?trackingId:undefined}
+          atDestination={view.kind==='tracking'&&!!view.tracking.location&&view.tracking.location.routeIndex===view.tracking.shipment!.route.length-1}
+          persona={id=>{setJourney(undefined);void change(()=>client.selectPersona(id),'#/orders',true);}}
+          orderScenario={action=>void change(()=>client.setScenario(action),action==='uncached'?'#/orders/DEMO-1044':undefined)}
+          trackingScenario={action=>void change(()=>client.setTrackingScenario(decodeURIComponent(trackingId!),action),activeRoute.current)}
+          reset={()=>{setJourney(undefined);setAutoRefresh(true);void change(()=>client.resetDemo(),'#/orders',true);}}/>
         <div className="announcement" role="status">{notice}</div>
         {!isOrders && <a className="back-link" href={trackingId?`#/orders/${trackingId}`:'#/orders'}>← {trackingId?'Back to order':'Back to orders'}</a>}
-        <div className="page-heading"><div><p className="eyebrow">{isOrders?'YOUR ORDER DESK':trackingId?'SHIPMENT VISIBILITY':supportReference?'DEMO SUPPORT':'ORDER DETAILS'}</p><h1>{isOrders?'Orders':trackingId?'Shipment tracking':supportReference?'Support investigation':orderId || 'Page not found'}</h1><p>{isOrders?`${demo.persona.name} · ${demo.persona.accounts.join(' / ')}`:trackingId?`${trackingId} · Fictional delivery example`:detail?.directory?`${detail.directory.purchaseOrder} · ${detail.directory.dealerName} · ${detail.directory.accountId}`:supportReference?'Trace a failed refresh to its recorded source attempt.':'Order status and shipment information'}</p></div><div className="heading-actions">{detail?.hasTrackingExample && <a className="button" href={`#/orders/${orderId}/tracking`}>Track shipment<Icon name="arrow"/></a>}{(orderId || trackingId) && <button className="primary" disabled={readBusy || controlBusy} onClick={()=>void load(activeRoute.current,true)}><Icon name="refresh"/>{readBusy?'Refreshing…':trackingId?'Check location':'Refresh status'}</button>}</div></div>
+        <div className="page-heading"><div><p className="eyebrow">{isOrders?'YOUR ORDER DESK':isScenarios?'CUSTOMER JOURNEYS':trackingId?'SHIPMENT VISIBILITY':supportReference?'DEMO SUPPORT':'ORDER DETAILS'}</p><h1>{isOrders?'Orders':isScenarios?'Explore scenarios':trackingId?'Shipment tracking':supportReference?'Support investigation':orderId || 'Page not found'}</h1><p>{isOrders?`${demo.persona.name} · ${demo.persona.accounts.join(' / ')}`:isScenarios?'Choose a customer need and follow the working application.':trackingId?`${trackingId} · Fictional delivery example`:detail?.directory?`${detail.directory.purchaseOrder} · ${detail.directory.dealerName} · ${detail.directory.accountId}`:supportReference?'Trace a failed refresh to its recorded source attempt.':'Order status and shipment information'}</p></div><div className="heading-actions">{detail?.hasTrackingExample && <a className="button" href={`#/orders/${orderId}/tracking`}>Track shipment<Icon name="arrow"/></a>}{(orderId || trackingId) && <button className="primary" disabled={readBusy || controlBusy} onClick={()=>void load(activeRoute.current,true)}><Icon name="refresh"/>{readBusy?'Refreshing…':trackingId?'Check location':'Refresh status'}</button>}</div></div>
+        {journey && showGuide && <JourneyGuide journey={journey} dismiss={()=>setJourney(undefined)}/>}
+        {view.kind==='scenarios' && <JourneyCards busy={controlBusy} start={id=>void startJourney(id)}/>}
         {isOrders && <section className="panel orders-panel">
           <form className="filters" onSubmit={e=>e.preventDefault()}><label className="search-label">Search orders<div className="search-field"><Icon name="search"/><input type="search" placeholder="Order number or purchase order" maxLength={100} value={search} onChange={e=>filter(e.target.value,status)}/></div></label><label>Last verified status<select value={status} onChange={e=>filter(search,e.target.value)}><option value="all">All statuses</option><option>Not checked</option><option>Processing</option><option>Partially shipped</option><option>Shipped</option></select></label><button type="button" onClick={()=>filter('','all')}>Clear filters</button></form>
           <div className="table-intro"><strong>{view.kind==='orders'?`${view.orders.length} ${view.orders.length===1?'order':'orders'}`:'Loading orders…'}</strong><span>Statuses reflect saved verifications. Open an order to check its source.</span></div>
@@ -133,7 +169,7 @@ function App() {
         </section>}
         {view.kind==='loading' && <div className="loading-line" role="status"><span className="spinner"/> {isOrders?'Loading order list…':supportReference?'Looking up this reference…':'Checking order information…'}</div>}
         {view.kind==='notice' && <section className="panel empty" role="status"><h2>Unable to show this page</h2><p>{view.message}</p><a className="button" href="#/orders">Return to orders</a></section>}
-        {view.kind==='tracking' && <TrackingView tracking={view.tracking} busy={readBusy || controlBusy} available={demo.trackingAvailable} autoRefresh={autoRefresh} setAutoRefresh={setAutoRefresh} scenario={action=>void change(()=>client.setTrackingScenario(decodeURIComponent(trackingId!),action),activeRoute.current)} investigate={investigate}/>}
+        {view.kind==='tracking' && <TrackingView tracking={view.tracking} busy={readBusy || controlBusy} autoRefresh={autoRefresh} setAutoRefresh={setAutoRefresh} investigate={investigate}/>}
         {detail && <DetailView detail={detail} busy={controlBusy} investigate={investigate}/>}
         {view.kind==='support' && <SupportView support={view.support} reference={supportReference!} busy={controlBusy} investigate={investigate} returnToOrder={returnToOrder}/>}
       </>}

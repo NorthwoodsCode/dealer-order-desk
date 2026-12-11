@@ -11,7 +11,7 @@ A fictional dealer employee is preparing to receive materials and needs to expla
 | Step | What to do | What to explain |
 |---|---|---|
 | View the shipment | Open DEMO-1042, then **Track shipment**. | SHIP-1042-A carries 12 siding panels, 10 trim boards and 4 fastener packs. Eight siding panels remain unshipped and have no vehicle location or arrival estimate. |
-| Follow its position | Use **Advance simulated location**, or leave **Auto-refresh every 15 seconds** enabled. | C# produces the location and estimated arrival window. Playback is accelerated and estimates are illustrative, not delivery commitments. |
+| Follow its position | Use **Advance simulated location**, or leave **Auto-refresh every 15 seconds** enabled. | C# produces the location and estimated arrival window. Location controls are in **Presenter tools**. Playback is accelerated and estimates are illustrative, not delivery commitments. |
 | Handle missing updates | Select **Simulate tracking outage**. | The marker, reported time, verification time and arrival estimate are preserved from the last verified response. The warning makes that uncertainty explicit. |
 | Investigate and recover | Follow **Investigate as demo support**, inspect the matching tracking record, select **Return to shipment tracking**, then **Restore tracking feed**. | The reference identifies the actual failed tracking read. Recovery performs a new read. The order quantities and shipment status do not change. |
 
@@ -19,7 +19,7 @@ For a repeatable presentation, turn auto-refresh off before demonstrating the ou
 
 **Uncached tracking outage** removes the saved location and makes the feed unavailable. The planned fictional route and shipment contents remain visible, but there is no vehicle marker, verified timestamp or arrival estimate. It does not remove saved order information.
 
-The existing **Demo controls → Simulate source outage** affects the order source. The separate tracking controls affect the tracking feed. One can work while the other is unavailable. **Reset demo** or a page reload resets both feeds, clears snapshots and diagnostics, and starts a new route. Another browser has its own session and cannot look up this browser's references.
+The existing **Presenter tools → Simulate source outage** affects the order source. The location controls in the same panel affect the tracking feed. One can work while the other is unavailable. **Reset demo** or a page reload resets both feeds, clears snapshots and diagnostics, and starts a new route. Another browser has its own session and cannot look up this browser's references.
 
 ## Implementation and behavior
 
@@ -61,3 +61,9 @@ Screenshots include tracking, outage, support and recovery in both appearances. 
 ## Future genuine tracking
 
 An authorized fleet/carrier feed would need a verified order → shipment → vehicle mapping, trusted server-side account authorization, private provider credentials, a location validation policy, and policies for location freshness and customer-visible precision. A GPS position alone does not establish a delivery commitment. A server adapter could supply real source observations; it would need separate integration and security tests. The standalone Pages mode should continue using fictional data without depending on that service.
+
+## Summary, freshness and arrival display
+
+Assigned and unassigned contents appear above the map. The location feed's simulator setting is labeled separately from the order source in **Presenter tools**. Customer status reflects the latest returned result, with absolute verification time and an updating age. `TrackingResult.locationFreshUntil` is computed from the same C# policy used to reject stale source locations; React uses that cutoff to label an aging displayed position without performing a read.
+
+Arrival windows use `America/Chicago`, compact minute ranges, explicit dates for non-today/overnight ranges, and both zone abbreviations across daylight-saving transitions. **Location timing & coordinates** retains the exact observation, attempt and arrival timestamps. An expired window is labeled as past; formatting never changes its stored values. Fresh/cached/unavailable distinctions and C# validation remain unchanged.
