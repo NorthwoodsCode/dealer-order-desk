@@ -1,7 +1,6 @@
 name: Build, verify and publish Dealer Order Desk
 on:
   push:
-    branches: [main]
   pull_request:
   workflow_dispatch:
 permissions:

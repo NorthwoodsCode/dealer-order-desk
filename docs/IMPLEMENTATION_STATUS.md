@@ -1,5 +1,7 @@
 # Implementation and verification status
 
+The follow-up [specification re-review](REVIEW.md) records the corrected clipboard feedback, expanded push-trigger coverage, clean setup verification, and additional browser cases. The original delivery evidence below remains historical; the review deployment result is appended after publication.
+
 Observed on December 10, 2026. This record distinguishes the compiled application, hosted deployment, browser emulation and physical device testing.
 
 ## Toolchain and artifacts
