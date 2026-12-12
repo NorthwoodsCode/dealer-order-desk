@@ -1,0 +1,41 @@
+{
+  "buildId": "1951fe81dae070cdb0fe1efd6341a6235900bdd5",
+  "workflow": "https://github.com/NorthwoodsCode/dealer-order-desk/actions/runs/48919897364",
+  "coreTests": {
+    "passed": 60,
+    "failed": 0
+  },
+  "formattingTests": 6,
+  "browser": {
+    "startTime": "2026-12-12T02:35:17.361Z",
+    "duration": 115962.80900000001,
+    "expected": 45,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "staticArtifact": {
+    "files": 27,
+    "archive": "artifacts/dealer-order-desk-deployed.zip",
+    "sha256": "315b33c6f57cbe84f23a30b9b0f79e36778db37f283fca633f9872c9f49310e8",
+    "byteForByteVerified": true,
+    "previousBackup": "artifacts/presentation-deployed-backup.zip"
+  },
+  "liveChecks": {
+    "actions": "page-guide-actions-live-smoke.json",
+    "independent": "page-guide-independent-live-smoke.json",
+    "visual": "page-guide-live-visual-check.json",
+    "status": "Passed"
+  },
+  "media": {
+    "source": "Actions verification-evidence",
+    "webm": "artifacts/dealer-order-desk-walkthrough.webm",
+    "mp4": "artifacts/dealer-order-desk-walkthrough.mp4",
+    "codec": "h264",
+    "width": 1180,
+    "height": 820,
+    "durationSeconds": 150.12,
+    "playbackSlowed": 4,
+    "fullDecodePassed": true
+  }
+}

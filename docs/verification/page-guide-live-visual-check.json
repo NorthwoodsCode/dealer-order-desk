@@ -1,0 +1,59 @@
+{
+  "url": "https://northwoodscode.github.io/dealer-order-desk/",
+  "buildId": "1951fe81dae070cdb0fe1efd6341a6235900bdd5",
+  "builtAt": "2026-12-12T02:35:16.870Z",
+  "checkedAt": "2026-12-12T02:45:05.072Z",
+  "pageGuide": {
+    "routes": [
+      "#/quotes",
+      "#/orders/DEMO-1042/products/quote",
+      "#/orders/DEMO-1042/products",
+      "#/orders/DEMO-1042",
+      "#/orders/DEMO-1042/tracking",
+      "#/scenarios",
+      "#/insights",
+      "#/orders"
+    ],
+    "keyboard": true,
+    "closeRestoresFocus": true,
+    "layouts": [
+      {
+        "theme": "light",
+        "width": 1180,
+        "height": 820,
+        "overflow": false
+      },
+      {
+        "theme": "light",
+        "width": 768,
+        "height": 1024,
+        "overflow": false
+      },
+      {
+        "theme": "light",
+        "width": 390,
+        "height": 844,
+        "overflow": false
+      },
+      {
+        "theme": "dark",
+        "width": 1180,
+        "height": 820,
+        "overflow": false
+      },
+      {
+        "theme": "dark",
+        "width": 768,
+        "height": 1024,
+        "overflow": false
+      },
+      {
+        "theme": "dark",
+        "width": 390,
+        "height": 844,
+        "overflow": false
+      }
+    ]
+  },
+  "errors": []
+}

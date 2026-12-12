@@ -10,7 +10,11 @@ This record distinguishes the compiled application, hosted deployment, browser e
 
 The guide starts closed and closes on navigation/reset. Its button exposes expanded state, keyboard activation works, Close restores focus, and open guidance does not alter quote inputs or prices. Saved quote printing excludes both the guide and its launcher. The content distinguishes potential company benefits from measured results, simulated business information from actual session interactions, and illustrative products from manufacturer models.
 
-Local Release build `local-80374d5dad05` passed strict TypeScript and compilation. All **six affected browser cases** passed, covering the two new guide cases and four existing commerce workflows; the time-formatting suite also passed. [Local browser record](verification/page-guide-local-browser.json). [Local visual checks](verification/page-guide-local-visual.json) passed light/dark desktop, tablet and phone layouts without page errors or horizontal overflow. Hosted verification and publication are recorded below after deployment.
+Local Release build `local-80374d5dad05` passed strict TypeScript and compilation. All **six affected browser cases** passed, covering the two new guide cases and four existing commerce workflows; the time-formatting suite also passed. [Local browser record](verification/page-guide-local-browser.json). [Local visual checks](verification/page-guide-local-visual.json) passed light/dark desktop, tablet and phone layouts without page errors or horizontal overflow. [Workflow 48919897364](https://github.com/NorthwoodsCode/dealer-order-desk/actions/runs/48919897364) built and deployed `1951fe81dae070cdb0fe1efd6341a6235900bdd5` on its first attempt. Hosted verification passed **60 C# tests, six formatting tests and all 45 browser tests**, plus strict TypeScript and Release compilation. The browser suite took 116.0 seconds, with no failed, skipped or flaky cases.
+
+Both [Actions live verification](verification/page-guide-actions-live-smoke.json) and the [independent public check](verification/page-guide-independent-live-smoke.json) passed existing workflows and contextual guidance. The [public visual check](verification/page-guide-live-visual-check.json) confirmed keyboard navigation, focus restoration, both themes and desktop/tablet/phone layouts without horizontal overflow or page errors. [Guide in the live interface](screenshots/page-guide-in-context.png).
+
+The 27-file published artifact was downloaded and its ZIP verified byte for byte; the preceding version is retained in `artifacts/presentation-deployed-backup.zip`. Standard screenshots and the WebM recording were refreshed from Actions; focused `page-guide-*.png` images show the public site. The refreshed H.264 MP4 is 150.12 seconds at 4× slower playback and decoded completely without errors. Earlier focused commerce, camera/print and map captures and the archived slide deck retain their recorded provenance. [Complete verification record](verification/page-guide-browser-summary.json).
 
 ## Presentation refinements
 
@@ -129,15 +133,15 @@ Single-run startup-to-Orders observations were 1,209 ms on the GitHub runner and
 | React Three Fiber / Three.js | 9.8.2 / 0.187.0 |
 | Leaflet / TypeScript definitions | 1.9.4 / 1.9.21 |
 | Playwright / Chromium | 1.66.0 / 160.0.8195.19 |
-| Local application build | `local-e14471792e1d` — final print correction verified; 60 core, six formatting and 43 unique browser cases as recorded above |
-| Deployed application commit | `08bd8037e76374d1eb88d168df8aab4f064b1f3f` |
-| Deployable static directory | `artifacts/presentation-deployed-pages/` — exact tested/uploaded Pages artifact downloaded from presentation Actions; `artifacts/pages/` retains the local build |
+| Local application build | `local-80374d5dad05` — strict TypeScript, compilation and all six affected browser cases passed |
+| Deployed application commit | `1951fe81dae070cdb0fe1efd6341a6235900bdd5` |
+| Deployable static directory | `artifacts/page-guide-deployed-pages/` — exact tested/uploaded Pages artifact; `artifacts/pages/` retains the local build |
 | Deployable ZIP | `artifacts/dealer-order-desk-deployed.zip` with adjacent SHA-256 file |
-| Core results | Local: `artifacts/core-tests/core.trx`; hosted: `artifacts/presentation-actions/verification-evidence/artifacts/core-tests/core.trx` |
-| Browser results | Local initial run: `artifacts/presentation-browser-initial.json`; corrected and final focused results summarized above; hosted full run: `artifacts/presentation-actions/verification-evidence/artifacts/browser-results.json` |
+| Core results | Hosted: `artifacts/page-guide-actions/verification-evidence/artifacts/core-tests/core.trx` |
+| Browser results | Local focused run: `artifacts/browser-results.json`; hosted full run: `artifacts/page-guide-actions/verification-evidence/artifacts/browser-results.json` |
 | Screenshots and capture provenance | `docs/screenshots/`, including `evidence.json` (light) and `dark-evidence.json` (dark) |
 | Automated recording | `artifacts/dealer-order-desk-walkthrough.webm`; local H.264 MP4 backup also prepared, slowed 4× for easier viewing |
-| Live results | `docs/verification/presentation-actions-live-smoke.json`, `presentation-independent-live-smoke.json`, `presentation-live-visual-check.json`, `presentation-public-print.json` and `presentation-browser-summary.json`; earlier records retained separately |
+| Live results | `docs/verification/page-guide-actions-live-smoke.json`, `page-guide-independent-live-smoke.json`, `page-guide-live-visual-check.json` and `page-guide-browser-summary.json`; earlier records retained separately |
 
 Local build/test environment: Linux, isolated temporary .NET/Node/browser installations, static loopback server at `/dealer-order-desk/`. Restricted-environment MSBuild process communication required running the build outside the sandbox. No such workaround is required in the GitHub-hosted Ubuntu workflow.
 
