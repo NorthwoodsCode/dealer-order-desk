@@ -49,9 +49,9 @@ The new **Needs attention** inbox links active source failures, stale tracking, 
 
 Saved quotes can request approval from a separate demo approver; order creation is blocked until that quote is approved. Shipment receiving reports compare expected and received quantities per product: 12 shipped and 10 received means two reported missing, independently of eight still unshipped. Scoped support can review and record simulated resolutions. Version checks, duplicate-request handling and retained history protect each workflow.
 
-Open **Needs attention → Try an inbox example** for repeatable approval, shortage and verification scenarios. These reset the current session. [Behavior and walkthrough](docs/EXCEPTION_INBOX.md) · [Implementation and publication status](docs/IMPLEMENTATION_STATUS.md#exception-inbox). The extension is implemented locally; the earlier public release and its evidence remain separately identified in the status record.
+Open **Needs attention → Try an inbox example** for repeatable approval, shortage and verification scenarios. These reset the current session. [Behavior and walkthrough](docs/EXCEPTION_INBOX.md) · [Implementation and publication status](docs/IMPLEMENTATION_STATUS.md#exception-inbox). The extension is published on the demo site, with earlier releases retained separately in the status record.
 
-Local verification passed **68 C# tests, six formatting tests and all 55 browser checks**, strict TypeScript and the Release build. [Results and screenshots](docs/verification/attention-browser-summary.json).
+Published verification passed **68 C# tests, six formatting tests and all 55 browser checks**, strict TypeScript and the Release build. Hosted and independent public-site checks also passed the approval and receiving workflows. [Release results and screenshots](docs/verification/attention-release-summary.json).
 
 ## Contextual page guides
 
@@ -87,7 +87,7 @@ Open [Design & quote](https://northwoodscode.github.io/dealer-order-desk/#/quote
 
 Prices are fictional USD examples, not Wausau or manufacturer prices. Tax, live inventory, payment and external submission are absent. Reset/reload clears quotes and newly created orders. [Worked example, role fit and verification](docs/DESIGN_QUOTE_ORDER.md).
 
-Published and verified: **60 C# tests, six formatting tests and all 48 browser tests** passed in GitHub Actions. Hosted and independent public checks completed the design-to-order workflow, presentation shortcuts, contextual page guides, inline talking points and existing portal scenarios. [Latest deployment evidence](docs/IMPLEMENTATION_STATUS.md#inline-talking-points).
+Published and verified: **68 C# tests, six formatting tests and all 55 browser tests** passed in GitHub Actions. Hosted and independent public checks completed design-to-order, quote approval, receiving, presentation shortcuts and existing portal scenarios. [Latest deployment evidence](docs/IMPLEMENTATION_STATUS.md#exception-inbox).
 
 ## Delivery tracking example
 

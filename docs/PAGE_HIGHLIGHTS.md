@@ -183,4 +183,4 @@ Closing line: “This demonstrates how I would connect dealer needs, product and
 
 **Speaking line:** “This is a work list built from the portal's records. It helps the team decide what needs attention and keeps the evidence attached to the action.”
 
-[Detailed walkthrough](EXCEPTION_INBOX.md) · [Verification and publication status](IMPLEMENTATION_STATUS.md#exception-inbox). These additions are implemented locally; publication is tracked separately.
+[Detailed walkthrough](EXCEPTION_INBOX.md) · [Verification and publication status](IMPLEMENTATION_STATUS.md#exception-inbox). These additions are published on the demo site; the linked record identifies the verified release.

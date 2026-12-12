@@ -75,7 +75,7 @@ On the physical presentation device, check drag/pinch, camera buttons, component
 
 ## Exception inbox walkthrough
 
-The new extension is available in the local implementation; check [publication status](IMPLEMENTATION_STATUS.md#exception-inbox) before expecting it on the public site. Open **Needs attention → Try an inbox example**. Each launcher clears the existing session, so use it after the main saved-quote demonstration.
+The extension is published on the [demo site](https://northwoodscode.github.io/dealer-order-desk/#/attention). [Release verification](IMPLEMENTATION_STATUS.md#exception-inbox). Open **Needs attention → Try an inbox example**. Each launcher clears the existing session, so use it after the main saved-quote demonstration.
 
 1. **Approval:** Start fresh approval example. Switch to Northwoods approver in Presenter tools, open the pending quote, review and approve it. Switch back to Northwoods Demo and create the order.
 2. **Receiving:** Start fresh shortage example. Enter 10, 10 and 4 received units, review and submit. Show two missing siding units separately from eight unshipped. Use the support persona to review the report and record a demo resolution.

@@ -1,6 +1,6 @@
 # Exception inbox proposal
 
-Status: accepted design, implemented in the local working tree. See [the implementation guide](EXCEPTION_INBOX.md) and [verification status](IMPLEMENTATION_STATUS.md#exception-inbox) for final behavior and executed checks. Scope includes order/tracking exceptions, quote approvals and shortage reporting, as requested. This first version uses the existing C# WebAssembly runtime and in-memory session state. Production identity, persistent shared records and external notifications remain separate work.
+Status: accepted design, implemented and published. See [the implementation guide](EXCEPTION_INBOX.md) and [verification status](IMPLEMENTATION_STATUS.md#exception-inbox) for final behavior and executed checks. Scope includes order/tracking exceptions, quote approvals and shortage reporting, as requested. This first version uses the existing C# WebAssembly runtime and in-memory session state. Production identity, persistent shared records and external notifications remain separate work.
 
 ## Customer experience
 

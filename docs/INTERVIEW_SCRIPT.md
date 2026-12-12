@@ -132,7 +132,7 @@ Use the same initial reset and Design & quote starting point. Skip delivery and 
 
 **Optional exception inbox demonstration**
 
-This segment uses the new local implementation; check [publication status](IMPLEMENTATION_STATUS.md#exception-inbox) before presenting it on the public site. It is separate from the six-minute sequence. Each fresh example resets quotes, reports and earlier activity.
+This segment is available on the [public demo](https://northwoodscode.github.io/dealer-order-desk/#/attention). It is separate from the six-minute sequence. Each fresh example resets quotes, reports and earlier activity. [Release verification](IMPLEMENTATION_STATUS.md#exception-inbox).
 
 **Say:**
 
@@ -251,9 +251,9 @@ Use the answer that matches the question, then pause. These optional answers are
 
 **“How did you verify it?”**
 
-> “The published build passed 60 C# tests, six formatting tests and 48 browser tests, followed by public-site workflow checks. Those cover the demonstrated behavior. The actual interview device needs its own rehearsal.”
+> “The published build passed 68 C# tests, six formatting tests and 55 browser checks, followed by hosted and independent public-site workflow checks. Those include approval permissions, reported shortages, source recovery and both themes at desktop, tablet and phone widths. The actual interview device still needs its own rehearsal.”
 
-**When showing the local exception inbox extension instead:** “This local build passed 68 C# tests, six formatting tests and 55 browser checks. Those include approval permissions, reported shortages, source recovery and both themes at desktop, tablet and phone widths. The extension has not yet been deployed or rehearsed on the physical interview device.” [Verification record](IMPLEMENTATION_STATUS.md#exception-inbox).
+[Verification record](IMPLEMENTATION_STATUS.md#exception-inbox).
 
 **“Did you use AI?”**
 
