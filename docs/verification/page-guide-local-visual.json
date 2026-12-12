@@ -1,0 +1,59 @@
+{
+  "url": "http://127.0.0.1:39075/dealer-order-desk/",
+  "buildId": "local-80374d5dad05",
+  "builtAt": "2026-12-12T02:30:23.174Z",
+  "checkedAt": "2026-12-12T02:32:07.131Z",
+  "pageGuide": {
+    "routes": [
+      "#/quotes",
+      "#/orders/DEMO-1042/products/quote",
+      "#/orders/DEMO-1042/products",
+      "#/orders/DEMO-1042",
+      "#/orders/DEMO-1042/tracking",
+      "#/scenarios",
+      "#/insights",
+      "#/orders"
+    ],
+    "keyboard": true,
+    "closeRestoresFocus": true,
+    "layouts": [
+      {
+        "theme": "light",
+        "width": 1180,
+        "height": 820,
+        "overflow": false
+      },
+      {
+        "theme": "light",
+        "width": 768,
+        "height": 1024,
+        "overflow": false
+      },
+      {
+        "theme": "light",
+        "width": 390,
+        "height": 844,
+        "overflow": false
+      },
+      {
+        "theme": "dark",
+        "width": 1180,
+        "height": 820,
+        "overflow": false
+      },
+      {
+        "theme": "dark",
+        "width": 768,
+        "height": 1024,
+        "overflow": false
+      },
+      {
+        "theme": "dark",
+        "width": 390,
+        "height": 844,
+        "overflow": false
+      }
+    ]
+  },
+  "errors": []
+}

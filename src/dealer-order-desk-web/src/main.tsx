@@ -10,6 +10,7 @@ import type {CheckTrigger} from './client';
 import { ThemeToggle } from './theme';
 import { TrackingView } from './tracking';
 import { PresenterTools } from './presenter';
+import { PageGuide, guideForPage } from './page-guide';
 import { JourneyCards,JourneyGuide,observeJourney,journeys,type JourneyId,type JourneyState } from './journeys';
 import './styles.css';
 
@@ -20,6 +21,9 @@ function App() {
   const [startupError,setStartupError] = useState('');
   const [view,setView] = useState<View>({kind:'loading'});
   const [route,setRoute] = useState(location.hash || '#/orders');
+  const [guideOpen,setGuideOpen] = useState(false);
+  const guideTrigger = useRef<HTMLButtonElement>(null);
+  useEffect(()=>setGuideOpen(false),[route,demo?.runId]);
   const [readBusy,setReadBusy] = useState(false);
   const [controlBusy,setControlBusy] = useState(false);
   const [search,setSearch] = useState('');
@@ -143,6 +147,8 @@ function App() {
   function investigate(reference:string) { void change(()=>client.selectPersona('support-agent'),`#/support/requests/${reference}`,true); }
   function returnToOrder(d: Diagnostic) { void change(()=>client.selectPersona(d.accountId==='DEALER-A' ? 'dealer-a' : 'dealer-b'),`#/orders/${d.orderId}${d.kind==='tracking'?'/tracking':''}`,true); }
   const detail = view.kind==='detail' ? view.detail : null;
+  const pageGuide=guideForPage(route,detail?.directory?.purchaseOrder.startsWith('QUOTE-'));
+  function closeGuide() {setGuideOpen(false);guideTrigger.current?.focus();}
   const isOrders = route === '#/orders';
   const isScenarios = route === '#/scenarios';
   const isInsights = route === '#/insights';
@@ -192,7 +198,8 @@ function App() {
           reset={()=>{setMetricsNotice('');setJourney(undefined);setAutoRefresh(true);void change(()=>client.resetDemo(),'#/orders',true);}}/>
         <div className="announcement" role="status">{notice}</div>
         {!isOrders && !isInsights && <a className="back-link" href={quoteMode||isCommerce?'#/quotes':trackingId||productId?`#/orders/${trackingId||productId}`:'#/orders'}>← {quoteMode||isCommerce?'Back to Design & quote':trackingId||productId?'Back to order':'Back to orders'}</a>}
-        <div className="page-heading"><div><p className="eyebrow">{isCommerce||quoteMode?'DESIGN · QUOTE · ORDER':isOrders?'YOUR ORDER DESK':isScenarios?'CUSTOMER JOURNEYS':isInsights?'MEASURE & IMPROVE':productId?'PRODUCT VISUALIZATION':trackingId?'SHIPMENT VISIBILITY':supportReference?'DEMO SUPPORT':'ORDER DETAILS'}</p><h1>{isCommerce?'Design & quote':quoteMode?'Configure & price':isOrders?'Orders':isScenarios?'Explore scenarios':isInsights?'Portal insights':productId?'3D product explorer':trackingId?'Shipment tracking':supportReference?'Support investigation':orderId || 'Page not found'}</h1><p>{isCommerce||quoteMode?'Product choices, sample pricing and order creation in one demo workflow.':isOrders?`${demo.persona.name} · ${demo.persona.accounts.join(' / ')}`:isScenarios?'Choose a customer need and follow the working application.':isInsights?'Explore dealer experience, source reliability and the decisions they inform.':productId?`${productId} · Diamond Kote product context · simulated order`:trackingId?`${trackingId} · Fictional delivery example`:detail?.directory?`${detail.directory.purchaseOrder} · ${detail.directory.dealerName} · ${detail.directory.accountId}`:supportReference?'Trace a failed refresh to its recorded source attempt.':'Order status and shipment information'}</p></div><div className="heading-actions">{detail?.order?.orderId==='DEMO-1042' && <a className="button" href={`#/orders/${orderId}/products`}>View products in 3D</a>}{detail?.hasTrackingExample && <a className="button" href={`#/orders/${orderId}/tracking`}>Track shipment<Icon name="arrow"/></a>}{(orderId || trackingId || productId) && <button className="primary" disabled={readBusy || controlBusy} onClick={()=>void load(activeRoute.current,true,'manual')}><Icon name="refresh"/>{readBusy?'Refreshing…':trackingId?'Check location':'Refresh status'}</button>}</div></div>
+        <div className="page-heading"><div><p className="eyebrow">{isCommerce||quoteMode?'DESIGN · QUOTE · ORDER':isOrders?'YOUR ORDER DESK':isScenarios?'CUSTOMER JOURNEYS':isInsights?'MEASURE & IMPROVE':productId?'PRODUCT VISUALIZATION':trackingId?'SHIPMENT VISIBILITY':supportReference?'DEMO SUPPORT':'ORDER DETAILS'}</p><div className="page-title"><h1>{isCommerce?'Design & quote':quoteMode?'Configure & price':isOrders?'Orders':isScenarios?'Explore scenarios':isInsights?'Portal insights':productId?'3D product explorer':trackingId?'Shipment tracking':supportReference?'Support investigation':orderId || 'Page not found'}</h1>{pageGuide&&<button type="button" ref={guideTrigger} className="page-guide-trigger" aria-expanded={guideOpen} aria-controls="page-guide" title="How to use this page and why it matters" onClick={()=>setGuideOpen(open=>!open)}><span className="page-guide-icon" aria-hidden="true">?</span>Page guide</button>}</div><p>{isCommerce||quoteMode?'Product choices, sample pricing and order creation in one demo workflow.':isOrders?`${demo.persona.name} · ${demo.persona.accounts.join(' / ')}`:isScenarios?'Choose a customer need and follow the working application.':isInsights?'Explore dealer experience, source reliability and the decisions they inform.':productId?`${productId} · Diamond Kote product context · simulated order`:trackingId?`${trackingId} · Fictional delivery example`:detail?.directory?`${detail.directory.purchaseOrder} · ${detail.directory.dealerName} · ${detail.directory.accountId}`:supportReference?'Trace a failed refresh to its recorded source attempt.':'Order status and shipment information'}</p></div><div className="heading-actions">{detail?.order?.orderId==='DEMO-1042' && <a className="button" href={`#/orders/${orderId}/products`}>View products in 3D</a>}{detail?.hasTrackingExample && <a className="button" href={`#/orders/${orderId}/tracking`}>Track shipment<Icon name="arrow"/></a>}{(orderId || trackingId || productId) && <button className="primary" disabled={readBusy || controlBusy} onClick={()=>void load(activeRoute.current,true,'manual')}><Icon name="refresh"/>{readBusy?'Refreshing…':trackingId?'Check location':'Refresh status'}</button>}</div></div>
+        {pageGuide&&<PageGuide key={`${route}:${demo.runId}`} guide={pageGuide} open={guideOpen} close={closeGuide}/>}
         {journey && showGuide && <JourneyGuide journey={journey} dismiss={()=>setJourney(undefined)}/>}
         {isInsights && metricsNotice && <p role="status">{metricsNotice}</p>}
         {view.kind==='insights' && <InsightsView startExample={()=>void startJourney('saved')}/>}

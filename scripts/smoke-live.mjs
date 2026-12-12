@@ -1,3 +1,4 @@
+import {pageGuideWorkflow} from '../tests/e2e/page-guide-workflow.mjs';
 import {chromium,expect} from '@playwright/test';
 import {mkdirSync,writeFileSync} from 'node:fs';
 import path from 'node:path';
@@ -40,11 +41,12 @@ try {
   const products=await productWorkflow(page);
   const commerce=await commerceWorkflow(page);
   const showroom=await showroomExample(page);
+  const pageGuide=await pageGuideWorkflow(page);
   const wasm=assets.filter(a=>a.url.endsWith('.wasm'));
   expect(wasm.length).toBeGreaterThan(0);
   for(const asset of assets){expect(asset.url.startsWith(url)).toBe(true);expect(asset.status).toBe(200);if(asset.url.endsWith('.wasm'))expect(asset.type).toContain('application/wasm');if(asset.url.endsWith('.js'))expect(asset.type).toMatch(/javascript/);}
   expect(errors).toEqual([]);
-  const result={status:'Passed',url,...build,runtime,readyMs,checkedAt:new Date().toISOString(),workflow,tracking,journeys,insights,products,commerce,showroom,wasmAssets:wasm.length,mapRequests,errors};
+  const result={status:'Passed',url,...build,runtime,readyMs,checkedAt:new Date().toISOString(),workflow,tracking,journeys,insights,products,commerce,showroom,pageGuide,wasmAssets:wasm.length,mapRequests,errors};
   mkdirSync(path.join(root,'artifacts'),{recursive:true});
   writeFileSync(path.join(root,'artifacts/live-smoke.json'),JSON.stringify(result,null,2));
   console.log(JSON.stringify(result,null,2));

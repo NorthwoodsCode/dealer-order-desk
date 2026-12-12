@@ -22,6 +22,10 @@ The interface uses red, near-black and white, informed by [Wausau Supply’s pub
 
 [Fresh order](docs/screenshots/fresh-order.png) · [Cached order](docs/screenshots/cached-order.png) · [Matching support investigation](docs/screenshots/support-investigation.png) · [Uncached outage](docs/screenshots/unavailable-order.png)
 
+## Contextual page guides
+
+Choose **? Page guide** beside a page title for its audience, usage steps, potential Wausau value and a worked example. An optional interview talking point keeps the explanation close to the live feature. Guidance follows the current page, including saved quotes and newly created orders, and stays out of printed quotes. [Full presenter reference](docs/PAGE_HIGHLIGHTS.md).
+
 ## Guided customer journeys
 
 Use **Explore scenarios** in the navigation to choose one of four customer situations: a partial shipment, an order-source outage with saved information, an unavailable order without saved information, or an incoming delivery. Each card explains **who, what, when and why**. **Start fresh scenario** resets this browser's fictional session and its references; **Dismiss guide** only hides the instructions. Guide progress follows actual C# results and the matching support record. Orders remains the default landing page.

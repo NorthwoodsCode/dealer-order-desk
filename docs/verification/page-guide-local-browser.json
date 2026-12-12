@@ -1,0 +1,15 @@
+{
+  "build": {
+    "buildId": "local-80374d5dad05",
+    "builtAt": "2026-12-12T02:30:23.174Z"
+  },
+  "command": "npm run test:e2e -- tests/e2e/page-guide.spec.ts tests/e2e/commerce.spec.ts",
+  "stats": {
+    "startTime": "2026-12-12T02:30:48.657Z",
+    "duration": 45461.223999999995,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

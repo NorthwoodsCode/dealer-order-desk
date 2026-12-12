@@ -1,5 +1,9 @@
 # Two-minute demonstration
 
+Open **? Page guide** beside any page title for its audience, usage steps, Wausau value and an example. Expand **Interview talking point & demo controls** for a short speaking line. The guide closes on navigation and stays out of printed quotes.
+
+For page-by-page highlights, business value and short interview speaking lines, use the [presenter highlights guide](PAGE_HIGHLIGHTS.md).
+
 For the visual interview workflow, start with **Design & quote → Start a quote in 3D**. For a quick setup, select **Load showroom example**, then show Front/Angled/Detail views, the color swatches and the calculated price-change message. The preset prepares inputs; save and order remain explicit actions. Apply Lap Siding / Graphite / Wide demo width, set siding quantity to 40, switch to pickup and show the **$1,100.10 fictional total before tax**. Save the quote, review its price breakdown, create a simulated order and open it in Orders. Show the quote conversion counter, then use the existing delivery/support examples. [Complete pricing walkthrough and recovery variant](DESIGN_QUOTE_ORDER.md).
 
 Open [Dealer Order Desk](https://northwoodscode.github.io/dealer-order-desk/) in a normal browser with internet access. No local server, SDK, login or installation is required on the presentation device. Wait for Orders, then open **Presenter tools → Reset demo**. Close the controls for a clear dealer view.

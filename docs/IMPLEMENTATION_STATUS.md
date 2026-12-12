@@ -1,8 +1,16 @@
 # Implementation and verification status
 
-The follow-up [specification re-review](REVIEW.md) records the corrected clipboard feedback, expanded push-trigger coverage, clean setup verification, and additional browser cases. The presentation refinements are recorded first; previous extension records and original gates remain below.
+The follow-up [specification re-review](REVIEW.md) records the corrected clipboard feedback, expanded push-trigger coverage, clean setup verification, and additional browser cases. The contextual page guides are recorded first; previous extension records and original gates remain below.
 
 This record distinguishes the compiled application, hosted deployment, browser emulation and physical device testing.
+
+## Contextual page guides
+
+**? Page guide** beside each page title explains who the page helps, how to use it, potential value for Wausau and a concrete example. Eleven contexts cover orders, design/quote workspace, configuration/pricing, saved quotes, existing and newly created order details, products, tracking, support, scenarios and Insights. Optional interview talking points and shared demo-control guidance remain inside the disclosure. [Complete presenter reference](PAGE_HIGHLIGHTS.md).
+
+The guide starts closed and closes on navigation/reset. Its button exposes expanded state, keyboard activation works, Close restores focus, and open guidance does not alter quote inputs or prices. Saved quote printing excludes both the guide and its launcher. The content distinguishes potential company benefits from measured results, simulated business information from actual session interactions, and illustrative products from manufacturer models.
+
+Local Release build `local-80374d5dad05` passed strict TypeScript and compilation. All **six affected browser cases** passed, covering the two new guide cases and four existing commerce workflows; the time-formatting suite also passed. [Local browser record](verification/page-guide-local-browser.json). [Local visual checks](verification/page-guide-local-visual.json) passed light/dark desktop, tablet and phone layouts without page errors or horizontal overflow. Hosted verification and publication are recorded below after deployment.
 
 ## Presentation refinements
 

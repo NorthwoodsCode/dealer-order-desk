@@ -1,0 +1,23 @@
+.page-title{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.page-guide-trigger{flex-shrink:0;min-height:44px;padding:7px 10px;font-size:12px;color:var(--accent);background:transparent;border-color:transparent}
+.page-guide-trigger[aria-expanded=true]{background:var(--hover);border-color:var(--accent)}
+.page-guide-icon{display:inline-grid;place-items:center;width:21px;height:21px;border:1.5px solid currentColor;border-radius:50%;font-size:13px;font-weight:750}
+.page-guide{margin:-6px 0 24px;border-top:3px solid var(--accent);overflow:hidden}
+.page-guide[hidden]{display:none}
+.page-guide-header{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:22px 24px 0}
+.page-guide-header h2{font-size:21px;line-height:1.35}
+.page-guide-header button{font-size:12px;background:transparent}
+.page-guide-grid{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:28px;padding:20px 24px 24px}
+.page-guide h3{font-size:13px;margin:0 0 8px}
+.page-guide h3:not(:first-child){margin-top:18px}
+.page-guide p,.page-guide li{font-size:13px;line-height:1.65}
+.page-guide ol{padding-left:20px;margin:0;color:var(--muted)}
+.page-guide li+li{margin-top:9px}
+.page-guide-example{border-left:2px solid var(--border);padding-left:22px}
+.page-guide-presenter{border-top:1px solid var(--border);background:var(--subtle);padding:0 24px}
+.page-guide-presenter summary{cursor:pointer;min-height:48px;align-content:center;font-size:12px;font-weight:650;color:var(--accent);padding:12px 0}
+.page-guide-presenter blockquote{margin:0 0 14px;padding-left:14px;border-left:3px solid var(--accent);font-size:15px;line-height:1.6}
+.page-guide-presenter p{padding-bottom:20px}
+@media(max-width:900px){.page-guide-grid{grid-template-columns:1fr 1fr;gap:22px}.page-guide-example{grid-column:1/-1;border-left:0;border-top:1px solid var(--border);padding:18px 0 0}}
+@media(max-width:600px){.page-title{gap:5px 12px}.page-guide-header{padding:18px 18px 0;gap:10px}.page-guide-header h2{font-size:19px}.page-guide-grid{grid-template-columns:1fr;padding:18px;gap:20px}.page-guide-presenter{padding-inline:18px}.page-guide-header button{padding-inline:10px}.page-guide-header .eyebrow{font-size:9px}}
+@media print{.page-guide,.page-guide-trigger{display:none!important}}
