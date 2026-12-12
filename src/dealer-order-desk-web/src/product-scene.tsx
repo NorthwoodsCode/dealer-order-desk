@@ -34,7 +34,9 @@ function Navigation({command,onReady,onFailure}:Pick<SceneProps,'command'|'onRea
     if(command.action==='down')s.phi=Math.min(1.8,s.phi+.2);
     if(command.action==='in')s.radius=Math.max(4,s.radius*.85);
     if(command.action==='out')s.radius=Math.min(11,s.radius/ .85);
-    if(command.action==='reset'){camera.position.set(5,3.4,6.4);orbit.target.set(0,.25,0);}
+    if(command.action==='reset'||command.action==='angled'){camera.position.set(5,3.4,6.4);orbit.target.set(0,.25,0);}
+    else if(command.action==='front'){camera.position.set(0,.25,7.2);orbit.target.set(0,.25,0);}
+    else if(command.action==='detail'){camera.position.set(.85,1.5,4.15);orbit.target.set(-.65,.45,0);}
     else camera.position.copy(new Vector3().setFromSpherical(s).add(orbit.target));
     orbit.update();invalidate();
   },[command,camera,invalidate]);

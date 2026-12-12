@@ -46,7 +46,7 @@ Open **DEMO-1042 → View products in 3D** to explore an illustrative Diamond Ko
 
 ## Design, quote and order
 
-Open [Design & quote](https://northwoodscode.github.io/dealer-order-desk/#/quotes) → **Start a quote in 3D**. Apply a design, adjust quantities, compare sample delivery/pickup pricing and save a quote. Review its line items, then create a separate simulated Processing order. Quote counts, sample quoted value and conversion update from session records. The original sample order remains unchanged.
+Open [Design & quote](https://northwoodscode.github.io/dealer-order-desk/#/quotes) → **Start a quote in 3D**. Apply a design, adjust quantities, compare sample delivery/pickup pricing and save a quote. Review its line items, then create a separate simulated Processing order. Quote counts, sample quoted value and conversion update from session records. The original sample order remains unchanged. Color swatches, three camera presets and a showroom preset make the live demonstration easier to present. Price-change callouts explain the previous-total comparison, and saved/printed quotes include an illustration of their accepted design.
 
 Prices are fictional USD examples, not Wausau or manufacturer prices. Tax, live inventory, payment and external submission are absent. Reset/reload clears quotes and newly created orders. [Worked example, role fit and verification](docs/DESIGN_QUOTE_ORDER.md).
 

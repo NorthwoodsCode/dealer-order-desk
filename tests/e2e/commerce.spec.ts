@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 import {boot,controls} from './workflow.mjs';
-import {commerceWorkflow} from './commerce-workflow.mjs';
+import {commerceWorkflow,showroomExample} from './commerce-workflow.mjs';
 
 test('commerce: real 3D, sample pricing, saved quote, outage recovery and new order',async({page})=>{
   test.setTimeout(45000);const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
@@ -50,5 +50,33 @@ test('commerce: static preview, keyboard entry, responsive themes and printable 
   await page.getByRole('link',{name:'Review quote & create order',exact:false}).click();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);
   await page.emulateMedia({media:'print'});await expect(page.locator('.quote-review')).toBeVisible();
+  await expect(page.getByRole('img',{name:'Saved design: panel siding, sand, standard demo trim',exact:true})).toBeVisible();
   await expect(page.locator('.commerce-hero')).toBeHidden();await expect(page.getByTestId('quote-total')).toHaveText('$1,203.00');
+});
+
+
+test('commerce: showroom preset, keyboard swatches and immutable printed design',async({page})=>{
+  test.setTimeout(45000);
+  await boot(page);await showroomExample(page);
+  await page.getByRole('button',{name:'Save demo quote',exact:true}).click();
+  await expect(page.locator('.quote-saved')).toContainText('QUOTE-001');
+  await page.getByRole('button',{name:'Choose White color',exact:true}).focus();await page.keyboard.press('Space');
+  await expect(page.getByRole('combobox',{name:'Color name',exact:true})).toHaveValue('white');
+  await expect(page.getByTestId('product-stage')).toHaveAttribute('data-finish','graphite');
+  await expect(page.getByTestId('quote-price-change')).toHaveCount(0);
+  await page.getByRole('button',{name:'Apply design & update price',exact:true}).click();
+  await expect(page.getByTestId('quote-total')).toHaveText('$1,024.10');
+  await expect(page.getByTestId('quote-price-change')).toContainText('decreased by $76.00');
+  await page.goto('#/quotes/QUOTE-001');
+  await expect(page.getByTestId('quote-total')).toHaveText('$1,100.10');
+  await expect(page.getByTestId('quote-design')).toHaveAttribute('data-finish','graphite');
+  const image=page.getByRole('img',{name:'Saved design: lap siding, graphite, wide demo trim',exact:true});
+  await expect(image).toBeVisible();
+  await page.emulateMedia({media:'print'});await expect(image).toBeVisible();
+  await expect(page.getByRole('link',{name:'Skip to content',exact:true})).toBeHidden();
+  await expect(page.locator('.quote-confirm-copy')).toBeHidden();
+  await expect(page.getByRole('button',{name:'Create simulated order',exact:true})).toBeHidden();
+  await page.emulateMedia({media:'screen'});
+  await page.getByRole('button',{name:'Create simulated order',exact:true}).click();
+  await expect(page.locator('.quote-order-confirmation')).toContainText('DEMO-3001');
 });

@@ -17,14 +17,22 @@ export async function commerceWorkflow(page,capture=async()=>{}){
   await expect(page.getByTestId('quote-total')).toHaveText('$1,203.00');
   await expect(page.getByRole('button',{name:'Save demo quote',exact:true})).toBeDisabled();
   await page.getByRole('combobox',{name:'Illustrative trim width',exact:true}).selectOption('wide');
-  await page.getByRole('combobox',{name:'Color name',exact:true}).selectOption('graphite');
+  await page.getByRole('button',{name:'Choose Graphite color',exact:true}).click();
+  await expect(page.getByRole('combobox',{name:'Color name',exact:true})).toHaveValue('graphite');
+  await expect(page.getByRole('button',{name:'Choose Graphite color',exact:true})).toHaveAttribute('aria-pressed','true');
   await page.getByRole('button',{name:'Apply design & update price',exact:true}).click();
   await expect(page.getByTestId('product-stage')).toHaveAttribute('data-profile','lap');
   await expect(page.getByTestId('quote-total')).toHaveText('$803.00');
+  await expect(page.getByTestId('quote-price-change')).toContainText('Sample total decreased by $400.00');
   await page.getByRole('spinbutton',{name:'Siding quantity',exact:true}).fill('40');
   await expect(page.getByTestId('quote-total')).toHaveText('$1,185.10');
+  await expect(page.getByTestId('quote-price-change')).toContainText('Sample total increased by $382.10');
   await page.getByRole('combobox',{name:'Fulfillment',exact:true}).selectOption('pickup');
   await expect(page.getByTestId('quote-total')).toHaveText('$1,100.10');
+  await expect(page.getByTestId('quote-price-change')).toContainText('Sample total decreased by $85.00');
+  await page.getByRole('button',{name:'Front view',exact:true}).click();
+  await page.getByRole('button',{name:'Detail view',exact:true}).click();
+  await page.getByRole('button',{name:'Angled view',exact:true}).click();
   await page.getByRole('textbox',{name:'Project name',exact:true}).fill('Showroom refresh');
   await capture('commerce-configure-price');
   await page.getByRole('button',{name:'Save demo quote',exact:true}).click();
@@ -33,6 +41,8 @@ export async function commerceWorkflow(page,capture=async()=>{}){
   await expect(page.getByTestId('commerce-quote-count')).toHaveText('1');
   await expect(page.getByTestId('commerce-conversion')).toHaveText('0%');
   await expect(page.getByTestId('quote-total')).toHaveText('$1,100.10');
+  await expect(page.getByTestId('quote-design')).toHaveAttribute('data-finish','graphite');
+  await expect(page.getByRole('img',{name:'Saved design: lap siding, graphite, wide demo trim',exact:true})).toBeVisible();
   await capture('commerce-quote-review');
   await controls(page);await page.getByRole('button',{name:'Simulate source outage',exact:true}).click();await controls(page,false);
   await page.getByRole('button',{name:'Create simulated order',exact:true}).click();
@@ -57,5 +67,29 @@ export async function commerceWorkflow(page,capture=async()=>{}){
   await page.getByRole('link',{name:'DEMO-1042',exact:true}).click();
   await expect(page.locator('.lines-table')).toContainText('Sample siding panel');
   await expect(page.locator('.lines-table').getByRole('cell',{name:'12',exact:true})).toBeVisible();
-  return {quote:'QUOTE-001',order:'DEMO-3001',profile:'lap',finish:'graphite',trim:'wide',sidingQuantity:40,subtotal:1158,discount:57.9,freight:0,totalBeforeTax:1100.1,conversion:'100%',outage:'Saved quote retained; retry created one order',originalOrder:'Preserved',pricing:'Fictional USD price book'};
+  return {quote:'QUOTE-001',order:'DEMO-3001',profile:'lap',finish:'graphite',trim:'wide',sidingQuantity:40,subtotal:1158,discount:57.9,freight:0,totalBeforeTax:1100.1,conversion:'100%',outage:'Saved quote retained; retry created one order',originalOrder:'Preserved',pricing:'Fictional USD price book',presentation:'Color swatches, three camera presets, price changes and saved-design illustration verified'};
+}
+
+
+export async function showroomExample(page,capture=async()=>{}){
+  await controls(page);await page.getByRole('button',{name:'Reset demo',exact:true}).click();await controls(page,false);
+  await page.getByRole('link',{name:'Design & quote',exact:true}).click();
+  await page.getByRole('link',{name:'Start a quote in 3D',exact:false}).click();
+  await expect(page.getByTestId('preview-render-state')).toHaveText('Interactive 3D',{timeout:15000});
+  await expect(page.getByTestId('quote-total')).toHaveText('$1,203.00');
+  await expect(page.getByTestId('quote-price-change')).toHaveCount(0);
+  await page.getByRole('button',{name:'Load showroom example',exact:true}).click();
+  await expect(page.getByTestId('quote-total')).toHaveText('$1,100.10');
+  await expect(page.getByTestId('quote-price-change')).toContainText('decreased by $102.90');
+  await expect(page.getByRole('textbox',{name:'Project name',exact:true})).toHaveValue('Showroom refresh');
+  await expect(page.getByRole('spinbutton',{name:'Siding quantity',exact:true})).toHaveValue('40');
+  await expect(page.getByRole('spinbutton',{name:'Trim quantity',exact:true})).toHaveValue('10');
+  await expect(page.getByRole('spinbutton',{name:'Fastener pack quantity',exact:true})).toHaveValue('4');
+  await expect(page.getByRole('combobox',{name:'Fulfillment',exact:true})).toHaveValue('pickup');
+  await expect(page.getByTestId('product-stage')).toHaveAttribute('data-profile','lap');
+  await expect(page.getByTestId('product-stage')).toHaveAttribute('data-finish','graphite');
+  await expect(page.getByTestId('product-stage')).toHaveAttribute('data-trim','wide');
+  await expect(page.locator('.quote-saved')).toHaveCount(0);
+  await capture('commerce-showroom-example');
+  return {profile:'lap',finish:'graphite',trim:'wide',siding:40,trimBoards:10,fastenerPacks:4,fulfillment:'pickup',totalBeforeTax:1100.1,changeFromPrevious:-102.9,automaticSave:false};
 }

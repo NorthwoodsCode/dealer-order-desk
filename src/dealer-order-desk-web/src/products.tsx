@@ -2,6 +2,7 @@ import {Component,useCallback,useEffect,useRef,useState,type ComponentType,type 
 import {client,type ProductConfiguration,type ProductExplorer} from './client';
 import type {SceneProps} from './product-scene';
 import {time} from './time';
+import {ProductIllustration} from './product-illustration';
 import {QuoteBuilder,CommerceSteps} from './commerce';
 
 class SceneBoundary extends Component<{children:ReactNode;failed:()=>void},{failed:boolean}>{
@@ -9,19 +10,6 @@ class SceneBoundary extends Component<{children:ReactNode;failed:()=>void},{fail
   static getDerivedStateFromError(){return {failed:true};}
   componentDidCatch(){this.props.failed();}
   render(){return this.state.failed?null:this.props.children;}
-}
-function StaticPreview({configuration,color,selected}:{configuration:ProductConfiguration;color:string;selected:string}){
-  return <svg viewBox="0 0 620 380" role="img" aria-label="Static illustration of siding, perimeter trim and a sample fastener pack">
-    <ellipse cx="310" cy="332" rx="250" ry="24" fill="#000" opacity=".07"/>
-    <path d="M125 85 L455 85 L506 60 L177 60 Z" fill="#d9d5ce"/>
-    <path d="M455 85 L506 60 L506 278 L455 305 Z" fill={color} stroke="#777" strokeWidth="2"/>
-    <rect x="125" y="85" width="330" height="220" fill={color} stroke={selected==='siding'?'#c42430':'#726c64'} strokeWidth={selected==='siding'?4:1}/>
-    {configuration.profile==='lap'?Array.from({length:8},(_,i)=><path key={i} d={`M125 ${110+i*25} H455`} stroke="#333" opacity=".28"/>):[205,375].map(x=><path key={x} d={`M${x} 85 V305`} stroke="#333" opacity=".28"/>)}
-    <rect x="120" y="80" width="340" height="230" fill="none" stroke={selected==='trim'?'#c42430':'#eeece6'} strokeWidth={configuration.trim==='wide'?16:10}/>
-    <rect x="235" y="130" width="110" height="105" fill="#344c57" stroke={selected==='trim'?'#c42430':'#eeece6'} strokeWidth={configuration.trim==='wide'?16:10}/>
-    <path d="M54 280 L106 280 L118 268 L67 268 Z M106 280 L118 268 L118 308 L106 320 Z" fill="#89745d"/>
-    <rect x="54" y="280" width="52" height="40" fill="#695946" stroke={selected==='fasteners'?'#c42430':'#695946'} strokeWidth="3"/>
-  </svg>;
 }
 export function ProductExplorerView({data,openedAt,quoteMode=false}:{data:ProductExplorer;openedAt:number;quoteMode?:boolean}){
   const [selected,setSelected]=useState('siding');
@@ -75,17 +63,25 @@ export function ProductExplorerView({data,openedAt,quoteMode=false}:{data:Produc
   const component=data.components.find(c=>c.id===selected)!;
   const label=(kind:'profiles'|'finishes'|'trims',id:string)=>data[kind].find(o=>o.id===id)?.label??id;
   const changed=JSON.stringify(proposed)!==JSON.stringify(draft??data.baseConfiguration);
-  async function validate(){
-    if(!attempt.current || busy)return;
+  async function validate(candidate=proposed):Promise<boolean>{
+    if(!attempt.current || busy)return false;
     setBusy(true);setValidation('');
     try{
-      const result=await client.validateConfiguration(runId,revision,attempt.current,crypto.randomUUID(),proposed);
-      if(!mounted.current)return;
+      const result=await client.validateConfiguration(runId,revision,attempt.current,crypto.randomUUID(),candidate);
+      if(!mounted.current)return false;
       setAccepted(result.accepted);setValidation(result.message);
-      if(result.accepted && result.configuration)setDraft(result.configuration);
-    }catch{if(mounted.current){setAccepted(false);setValidation('The draft could not be validated. Try again or reopen the explorer.');}}
+      if(result.accepted && result.configuration){setDraft(result.configuration);return true;}
+      return false;
+    }catch{if(mounted.current){setAccepted(false);setValidation('The draft could not be validated. Try again or reopen the explorer.');}return false;}
     finally{if(mounted.current)setBusy(false);}
   }
+  async function loadShowroom(){
+    const preset={profile:'lap',finish:'graphite',trim:'wide'};
+    const applied=await validate(preset);
+    if(applied){setProposed(preset);setSelected('siding');move('angled');}
+    return applied;
+  }
+  function chooseFinish(finish:string){setProposed(p=>({...p,finish}));setValidation('');setAccepted(undefined);}
   async function feedback(helpful:boolean){
     if(!attempt.current)return;
     setFeedbackBusy(true);
@@ -95,7 +91,7 @@ export function ProductExplorerView({data,openedAt,quoteMode=false}:{data:Produc
     finally{if(mounted.current)setFeedbackBusy(false);}
   }
   const move=(action:string)=>setCommand(c=>({id:c.id+1,action}));
-  const configurationForm=(<section className="panel product-config" aria-label="Configuration sandbox"><div><span className="eyebrow">EXPLORE A SEPARATE DEMO DRAFT</span><h2>{mode==='quote'?'Configure your sample project':'Try a different combination'}</h2><p>Product and color names follow the linked catalog. Widths and compatibility below belong to this illustrative scene. Your placed order stays separate.</p></div><form onSubmit={e=>{e.preventDefault();void validate();}}><div className="product-config-fields">{[['profile','profiles','Siding profile'],['finish','finishes','Color name'],['trim','trims','Illustrative trim width']].map(([field,options,name])=><label key={field}>{name}<select value={proposed[field as keyof ProductConfiguration]} disabled={busy} onChange={e=>{setProposed(p=>({...p,[field]:e.target.value}));setValidation('');setAccepted(undefined);}}>{data[options as 'profiles'|'finishes'|'trims'].map(o=><option key={o.id} value={o.id}>{o.label}</option>)}</select></label>)}</div><p className="product-demo-rule"><strong>Demo rule:</strong> the lap preview requires Wide demo width. This demonstrates validation; it is not a Diamond Kote compatibility or installation rule.</p><div className="product-config-submit"><button className="primary" disabled={busy||!attempt.current}>{busy?'Validating…':mode==='quote'?'Apply design & update price':'Validate & preview'}</button><span>{changed?'Unapplied choices · preview shows the last accepted configuration.':draft?'Accepted draft retained for this browser session.':'Submit these choices to create a demo draft.'}</span></div><p className={accepted?'config-accepted':'config-message'} role="status">{validation}</p></form></section>);
+  const configurationForm=(<section className="panel product-config" aria-label="Configuration sandbox"><div><span className="eyebrow">EXPLORE A SEPARATE DEMO DRAFT</span><h2>{mode==='quote'?'Configure your sample project':'Try a different combination'}</h2><p>Product and color names follow the linked catalog. Widths and compatibility below belong to this illustrative scene. Your placed order stays separate.</p></div><form onSubmit={e=>{e.preventDefault();void validate();}}><div className="product-config-fields">{[['profile','profiles','Siding profile'],['finish','finishes','Color name'],['trim','trims','Illustrative trim width']].map(([field,options,name])=><label key={field}>{name}<select value={proposed[field as keyof ProductConfiguration]} disabled={busy} onChange={e=>{setProposed(p=>({...p,[field]:e.target.value}));setValidation('');setAccepted(undefined);}}>{data[options as 'profiles'|'finishes'|'trims'].map(o=><option key={o.id} value={o.id}>{o.label}</option>)}</select></label>)}</div><fieldset className="product-swatches"><legend>Color swatches <span>· approximate</span></legend><div>{data.finishes.map(f=><button key={f.id} type="button" aria-label={`Choose ${f.label} color`} aria-pressed={proposed.finish===f.id} disabled={busy} onClick={()=>chooseFinish(f.id)}><span className="product-swatch-chip" style={{backgroundColor:f.color}} aria-hidden="true"/><span>{f.label}</span><span className="product-swatch-check" aria-hidden="true">{proposed.finish===f.id?'✓':''}</span></button>)}</div></fieldset><p className="product-demo-rule"><strong>Demo rule:</strong> the lap preview requires Wide demo width. This demonstrates validation; it is not a Diamond Kote compatibility or installation rule.</p><div className="product-config-submit"><button className="primary" disabled={busy||!attempt.current}>{busy?'Validating…':mode==='quote'?'Apply design & update price':'Validate & preview'}</button><span>{changed?'Unapplied choices · preview shows the last accepted configuration.':draft?'Accepted draft retained for this browser session.':'Submit these choices to create a demo draft.'}</span></div><p className={accepted?'config-accepted':'config-message'} role="status">{validation}</p></form></section>);
   return <div className={`product-explorer ${mode==='quote'?'product-quote-mode':''}`}>
 
     {mode!=='quote'&&<div className={`product-order-status ${data.detail.outcome==='cached'?'is-cached':''}`} role="status"><strong>{data.detail.outcome==='cached'?'Showing saved order information':'Order quantities verified'}</strong><span>Last verified {time(data.detail.lastVerifiedAt)}</span>{data.detail.outcome==='cached'&&<p>The order source could not answer the latest check. The preview uses the saved quantities; changing its appearance does not verify the order. {data.detail.supportReference&&<a href={`#/support/requests/${data.detail.supportReference}`}>View source-check reference →</a>}</p>}</div>}
@@ -105,16 +101,17 @@ export function ProductExplorerView({data,openedAt,quoteMode=false}:{data:Produc
       <section className="panel product-stage-panel" aria-label="Product preview">
         <div className="product-stage-heading"><span className="eyebrow">{mode==='quote'?'YOUR PRICED DESIGN':mode==='order'?'ORDER PRODUCT ILLUSTRATION':draft?'ACCEPTED DEMO DRAFT':'BASE ILLUSTRATION · NO ACCEPTED DRAFT'}</span><span className={`render-state ${renderState}`} data-testid="preview-render-state">{renderState==='ready'?'Interactive 3D':renderState==='fallback'?'Static preview':'Opening 3D…'}</span></div>
         <div className="product-stage" data-testid="product-stage" data-profile={configuration.profile} data-finish={configuration.finish} data-trim={configuration.trim}>
-          {renderState!=='fallback'&&Scene?<SceneBoundary failed={onError}><Scene configuration={configuration} color={color} selected={selected} onSelect={setSelected} command={command} onReady={onReady} onFailure={onFailure}/></SceneBoundary>:<StaticPreview configuration={configuration} color={color} selected={selected}/>}
+          {renderState!=='fallback'&&Scene?<SceneBoundary failed={onError}><Scene configuration={configuration} color={color} selected={selected} onSelect={setSelected} command={command} onReady={onReady} onFailure={onFailure}/></SceneBoundary>:<ProductIllustration configuration={configuration} color={color} selected={selected}/>}
           {renderState==='loading'&&<div className="preview-loading" role="status"><span className="spinner"/>Preparing your interactive preview</div>}
         </div>
-        <div className="product-camera" role="group" aria-label="3D view controls">{[['left','Rotate left'],['right','Rotate right'],['up','Tilt up'],['down','Tilt down'],['in','Zoom in'],['out','Zoom out'],['reset','Reset view']].map(([action,name])=><button key={action} disabled={renderState!=='ready'} onClick={()=>move(action)}>{name}</button>)}</div>
+        <div className="product-camera-presets" role="group" aria-label="Camera presets">{[['front','Front view'],['angled','Angled view'],['detail','Detail view']].map(([action,name])=><button key={action} disabled={renderState!=='ready'} onClick={()=>move(action)}>{name}</button>)}</div>
+        <details className="product-camera-more"><summary>More camera controls</summary><div className="product-camera" role="group" aria-label="3D view controls">{[['left','Rotate left'],['right','Rotate right'],['up','Tilt up'],['down','Tilt down'],['in','Zoom in'],['out','Zoom out'],['reset','Reset view']].map(([action,name])=><button key={action} disabled={renderState!=='ready'} onClick={()=>move(action)}>{name}</button>)}</div></details>
         <p className="product-caption">{renderState==='ready'?'Drag to rotate; scroll or pinch to zoom. Use the buttons for keyboard control.':renderState==='fallback'?'Interactive rendering is unavailable. Component selection, quantities and configuration remain available below.':'The static illustration stays visible while the scene opens.'}</p>
         {mode==='quote'&&configurationForm}
         <div className="product-component-tabs" role="group" aria-label="Select a product component">{data.components.map(c=><button key={c.id} aria-pressed={selected===c.id} onClick={()=>setSelected(c.id)}><span className={`component-dot ${c.id}`}/>{c.id==='siding'?'Siding':c.id==='trim'?'Trim':'Fastener pack'}</button>)}</div>
         <p className="product-scale-note">Independent demo · fictional order and sample SKUs. Geometry, layout and color swatches are illustrative. The assembly does not show quantities, installation instructions or a color-match guarantee.</p>
       </section>
-      {mode==='quote'?<QuoteBuilder configuration={configuration} runId={runId} unapplied={changed} selected={selected}/>:<section className="panel product-component-detail" aria-label="Selected product component" aria-live="polite">
+      {mode==='quote'?<QuoteBuilder configuration={configuration} runId={runId} unapplied={changed||busy} selected={selected} loadShowroom={loadShowroom} canLoadShowroom={!busy&&!!attempt.current}/>:<section className="panel product-component-detail" aria-label="Selected product component" aria-live="polite">
         <span className="eyebrow">LINKED ORDER COMPONENT</span><h2>{component.productName}</h2><p>{component.description}</p><span className="sample-sku">Sample SKU · {component.line.sku}</span>
         <dl className="product-quantities"><div><dt>Ordered</dt><dd>{component.line.ordered}</dd></div><div><dt>Shipped</dt><dd>{component.line.shipped}</dd></div><div className={component.line.remaining?'quantity-remaining':''}><dt>Remaining</dt><dd>{component.line.remaining}</dd></div></dl>
         <p>{component.line.remaining?`${component.line.remaining} remain unshipped. Exploring a configuration does not change these quantities.`:'All quantities on this sample line are shipped.'}</p>

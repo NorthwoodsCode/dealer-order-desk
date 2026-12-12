@@ -73,8 +73,9 @@ test('B5: pending reads cannot replace current navigation, persona, scenario or 
   await expect(page.locator('.orders-table')).toContainText('DEMO-2042');
   await expect(page.locator('.lines-table')).toHaveCount(0);
   await page.getByRole('button',{name:'Reset demo',exact:true}).click();
-  await page.getByRole('link',{name:'DEMO-1042',exact:true}).click();
+  // Establish the outage before opening the uncached order; click speed must not choose the expected state.
   await page.getByRole('button',{name:'Simulate source outage',exact:true}).click();
+  await page.getByRole('link',{name:'DEMO-1042',exact:true}).click();
   await page.getByRole('button',{name:'Refresh status',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Order status temporarily unavailable'})).toBeVisible();
   await page.getByRole('button',{name:'Restore source',exact:true}).click();

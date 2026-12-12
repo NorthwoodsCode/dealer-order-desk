@@ -5,7 +5,7 @@ export async function controls(page, open = true) {
 }
 export async function boot(page, url = '') {
   await page.goto(url);
-  await expect(page.getByRole('heading', {name:'Orders',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading', {name:'Orders',exact:true})).toBeVisible({timeout:15000});
   await expect(page.getByRole('link',{name:'DEMO-1042',exact:true})).toBeVisible();
   await expect(page.getByTestId('runtime-ready')).toContainText('Connected · .NET 10.');
 }

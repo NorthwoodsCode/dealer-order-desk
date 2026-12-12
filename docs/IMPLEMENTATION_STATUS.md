@@ -1,8 +1,14 @@
 # Implementation and verification status
 
-The follow-up [specification re-review](REVIEW.md) records the corrected clipboard feedback, expanded push-trigger coverage, clean setup verification, and additional browser cases. The design/quote/order revision is recorded first; previous extension records and original gates remain below.
+The follow-up [specification re-review](REVIEW.md) records the corrected clipboard feedback, expanded push-trigger coverage, clean setup verification, and additional browser cases. The presentation refinements are recorded first; previous extension records and original gates remain below.
 
 This record distinguishes the compiled application, hosted deployment, browser emulation and physical device testing.
+
+## Presentation refinements
+
+Five small additions improve the interview workflow: selectable approximate color swatches, Front/Angled/Detail camera framing, a saved-design illustration on reviewed and printed quotes, changes relative to the previous calculated price, and **Load showroom example**. The preset validates the design before preparing the known $1,100.10 pickup example; save and order creation remain separate actions. Saved illustrations use the saved configuration and the same C# catalog swatches as the explorer. [Behavior and presenter shortcuts](DESIGN_QUOTE_ORDER.md#presentation-shortcuts).
+
+Local Release build `local-a1f70d8a0616` passed strict TypeScript, compilation, **60 C# tests and six formatting tests**. The first full browser run passed 40 of 43 cases. Three test assumptions were corrected: deterministic uncached-outage setup, an explicit cold-start readiness allowance, and distinct camera-view comparisons instead of byte-identical return-to-initial rendering. Those three cases then passed against the same artifact, verifying all **43 unique browser cases**. [Local verification record](verification/presentation-browser-summary.json). Final build `local-e14471792e1d` adds a print-only correction found during visual review; all five affected quote/camera browser cases passed again after compilation and strict TypeScript. Light/dark desktop, tablet and phone captures had no page errors or horizontal overflow. [Visual record](verification/presentation-local-visual-check.json).
 
 ## Design, quote and order
 

@@ -10,7 +10,7 @@ public sealed record DemoQuote(string Id, string RequestId, string AccountId, st
     QuotePricing Pricing, string? OrderId = null, DateTimeOffset? OrderedAt = null);
 public sealed record CommerceResult(bool Success, string Message, QuotePricing? Pricing = null, DemoQuote? Quote = null);
 public sealed record CommerceWorkspace(string RunId, long Revision, bool CanCreate, ImmutableArray<DemoQuote> Quotes,
-    int QuoteCount, int OrderCount, decimal QuotedValue, decimal? ConversionPercent);
+    int QuoteCount, int OrderCount, decimal QuotedValue, decimal? ConversionPercent, ImmutableArray<ProductOption> Finishes);
 public sealed class CommerceState { public List<DemoQuote> Quotes { get; } = []; }
 
 // Fictional USD price book for the interview demonstration, not manufacturer or dealer pricing.
@@ -25,7 +25,7 @@ public sealed class CommerceService(ISessionStore store, TimeProvider clock)
             var quotes=s.Commerce.Quotes.Where(q=>persona.Accounts.Contains(q.AccountId)).Reverse().ToImmutableArray();
             var orders=quotes.Count(q=>q.OrderId is not null);
             return new(s.RunId,s.Revision,CanCreate(s),quotes,quotes.Length,orders,quotes.Sum(q=>q.Pricing.Total),
-                quotes.Length==0?null:Math.Round(orders*100m/quotes.Length,1));
+                quotes.Length==0?null:Math.Round(orders*100m/quotes.Length,1),ProductExplorerService.Finishes);
         }
     }
     private static bool CanCreate(SessionState s)=>s.PersonaId=="dealer-a";

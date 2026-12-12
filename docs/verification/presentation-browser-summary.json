@@ -1,0 +1,67 @@
+{
+  "buildId": "local-a1f70d8a0616",
+  "core": {
+    "total": "60",
+    "executed": "60",
+    "passed": "60",
+    "failed": "0",
+    "error": "0",
+    "timeout": "0",
+    "aborted": "0",
+    "inconclusive": "0",
+    "passedButRunAborted": "0",
+    "notRunnable": "0",
+    "notExecuted": "0",
+    "disconnected": "0",
+    "warning": "0",
+    "completed": "0",
+    "inProgress": "0",
+    "pending": "0"
+  },
+  "formatting": {
+    "passed": 6,
+    "failed": 0
+  },
+  "typecheck": "Passed",
+  "releaseBuild": "Passed",
+  "browser": {
+    "initial": {
+      "startTime": "2026-12-12T01:46:29.862Z",
+      "duration": 361346.641,
+      "expected": 40,
+      "skipped": 0,
+      "unexpected": 3,
+      "flaky": 0
+    },
+    "correctedCases": {
+      "startTime": "2026-12-12T01:53:12.698Z",
+      "duration": 12294.248,
+      "expected": 3,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "uniqueCasesVerified": 43,
+    "corrections": [
+      "Outage established before opening the uncached order, removing a click-speed-dependent expectation.",
+      "Cold runtime startup receives an explicit 15-second readiness budget; no application timing was changed.",
+      "Camera tests compare the three distinct rendered views instead of requiring a byte-identical initial frame."
+    ]
+  },
+  "totalUniqueChecksPassed": 109,
+  "physicalDeviceTested": false,
+  "finalBuild": {
+    "buildId": "local-e14471792e1d",
+    "strictTypeScript": "Passed",
+    "releaseBuild": "Passed",
+    "change": "Print-only CSS hides navigation and on-screen order instructions.",
+    "affectedBrowserCases": {
+      "startTime": "2026-12-12T01:57:59.833Z",
+      "duration": 42467.228,
+      "expected": 5,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  }
+}

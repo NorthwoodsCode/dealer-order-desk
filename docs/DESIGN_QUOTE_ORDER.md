@@ -14,6 +14,14 @@ Open **Design & quote** in the main navigation. This extension connects the exis
 
 For a recovery example, simulate an order-source outage after saving the quote. Creating an order is blocked, the quote is retained, and the message describes how to restore the source through Presenter tools. Restore and retry. Repeated submissions return the same order rather than producing duplicates.
 
+## Presentation shortcuts
+
+- **Color swatches** select the same pending color as the named dropdown. A checkmark and pressed state identify the choice; **Apply design & update price** still validates it before changing the preview or price. Swatches remain approximate.
+- **Front view**, **Angled view** and **Detail view** frame the real 3D scene. **More camera controls** reveals incremental rotation, tilt, zoom and reset. Camera buttons are disabled in the static fallback.
+- **Load showroom example** validates Lap / Graphite / Wide, then sets 40 siding units, 10 trim boards, four fastener packs, pickup and the project name Showroom refresh. It produces the fictional **$1,100.10 before-tax** total without saving a quote or creating an order. It replaces the current builder inputs; previously saved quotes are preserved.
+- The price-change message compares each successful calculation with the previous successful total in this open builder. It includes the baseline and excludes tax; unapplied choices and invalid quantities do not show a new change. The base-to-showroom example decreases by **$102.90**. A change is not a promised discount or a business-savings claim.
+- Saved quotes include a small static illustration and summary generated from their saved profile/color/trim. The same illustration prints with the quote and does not follow later draft edits. It uses the existing approximate catalog swatches and does not require WebGL.
+
 ## Fictional price book
 
 | Item or rule | Sample value |

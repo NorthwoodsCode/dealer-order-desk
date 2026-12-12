@@ -24,8 +24,18 @@ test('products: scene is lazy, camera changes pixels and canvas selection matche
   await openProduct(page);await expect(page.getByTestId('preview-render-state')).toHaveText('Interactive 3D',{timeout:15000});
   expect(urls.some(u=>u.includes('product-scene-'))).toBe(true);
   const canvas=page.locator('.product-stage canvas');const before=await canvas.screenshot();
-  await page.getByRole('button',{name:'Rotate left',exact:true}).click();
+  await page.getByRole('button',{name:'Front view',exact:true}).click();
   await expect.poll(async()=>!(await canvas.screenshot()).equals(before)).toBe(true);
+  const front=await canvas.screenshot();
+  await page.getByRole('button',{name:'Detail view',exact:true}).click();
+  await expect.poll(async()=>!(await canvas.screenshot()).equals(front)).toBe(true);
+  const detail=await canvas.screenshot();
+  await page.getByRole('button',{name:'Angled view',exact:true}).click();
+  await expect.poll(async()=>{const frame=await canvas.screenshot();return !frame.equals(front)&&!frame.equals(detail);}).toBe(true);
+  const angled=await canvas.screenshot();
+  await page.getByText('More camera controls',{exact:true}).click();
+  await page.getByRole('button',{name:'Rotate left',exact:true}).click();
+  await expect.poll(async()=>!(await canvas.screenshot()).equals(angled)).toBe(true);
   await page.getByRole('button',{name:'Reset view',exact:true}).click();
   await page.getByRole('button',{name:'Fastener pack',exact:true}).click();
   const box=(await canvas.boundingBox())!;
@@ -42,6 +52,8 @@ test('products: missing WebGL retains static selection and usable configuration 
   await page.addInitScript(()=>{const get=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type:string,...args:any[]){if(type==='webgl2')return null;return (get as any).call(this,type,...args);} as any;});
   await boot(page);await openProduct(page);
   await expect(page.getByTestId('preview-render-state')).toHaveText('Static preview');
+  await expect(page.getByRole('button',{name:'Front view',exact:true})).toBeDisabled();
+  await page.getByText('More camera controls',{exact:true}).click();
   await expect(page.getByRole('button',{name:'Rotate left',exact:true})).toBeDisabled();
   await page.getByRole('button',{name:'Trim',exact:true}).click();
   await expect(page.getByRole('region',{name:'Selected product component'})).toContainText('SAMPLE-TRM-01');
