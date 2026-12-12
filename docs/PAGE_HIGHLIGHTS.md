@@ -171,3 +171,16 @@ Design & quote → Configure & price → Saved quote → New order → quote act
 For a short demonstration, emphasize the visual configuration and price change, the saved quote becoming an order, and one clear example of delivery or support value. Keep the wider metrics reference available for questions.
 
 Closing line: “This demonstrates how I would connect dealer needs, product and pricing rules, order visibility, support evidence and measurable improvement in a customer portal.”
+
+
+## Needs attention and receiving reports
+
+**Who it helps:** Dealers, a scoped quote approver and support staff working through outstanding decisions and discrepancies.
+
+**Show:** Request approval of a saved quote, make the decision as the approver, and return to the dealer to order. On DEMO-1042, report ten of twelve siding units received and show the two missing units independently of eight still unshipped. Follow the resulting support task and its history.
+
+**Why it matters:** Connects an issue to evidence and an action. Repeated failures are grouped; completion follows verified recovery or a specific workflow decision. The page also states the limited coverage of this browser session.
+
+**Speaking line:** “This is a work list built from the portal's records. It helps the team decide what needs attention and keeps the evidence attached to the action.”
+
+[Detailed walkthrough](EXCEPTION_INBOX.md) · [Verification and publication status](IMPLEMENTATION_STATUS.md#exception-inbox). These additions are implemented locally; publication is tracked separately.

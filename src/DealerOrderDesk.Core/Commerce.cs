@@ -7,10 +7,13 @@ public sealed record QuoteLine(string Sku, string Description, string Unit, int 
 public sealed record QuotePricing(ProductConfiguration Configuration, QuoteQuantities Quantities, string Fulfillment,
     ImmutableArray<QuoteLine> Lines, decimal Subtotal, decimal Discount, decimal Freight, decimal Total, string PriceBook);
 public sealed record DemoQuote(string Id, string RequestId, string AccountId, string Project, DateTimeOffset CreatedAt,
-    QuotePricing Pricing, string? OrderId = null, DateTimeOffset? OrderedAt = null);
+    QuotePricing Pricing, string? OrderId = null, DateTimeOffset? OrderedAt = null)
+{
+    public ApprovalRequest? Approval { get; init; }
+}
 public sealed record CommerceResult(bool Success, string Message, QuotePricing? Pricing = null, DemoQuote? Quote = null);
 public sealed record CommerceWorkspace(string RunId, long Revision, bool CanCreate, ImmutableArray<DemoQuote> Quotes,
-    int QuoteCount, int OrderCount, decimal QuotedValue, decimal? ConversionPercent, ImmutableArray<ProductOption> Finishes);
+    int QuoteCount, int OrderCount, decimal QuotedValue, decimal? ConversionPercent, ImmutableArray<ProductOption> Finishes, string PersonaId = "", string Role = "");
 public sealed class CommerceState { public List<DemoQuote> Quotes { get; } = []; }
 
 // Fictional USD price book for the interview demonstration, not manufacturer or dealer pricing.
@@ -22,10 +25,10 @@ public sealed class CommerceService(ISessionStore store, TimeProvider clock)
         lock(store.Gate)
         {
             var s=store.State;var persona=OrderDeskService.Personas.Single(p=>p.Id==s.PersonaId);
-            var quotes=s.Commerce.Quotes.Where(q=>persona.Accounts.Contains(q.AccountId)).Reverse().ToImmutableArray();
+            var quotes=s.Commerce.Quotes.Where(q=>persona.Accounts.Contains(q.AccountId)).Reverse().Select(q => q with { Approval = s.Workflows.Approvals.GetValueOrDefault(q.Id) }).ToImmutableArray();
             var orders=quotes.Count(q=>q.OrderId is not null);
             return new(s.RunId,s.Revision,CanCreate(s),quotes,quotes.Length,orders,quotes.Sum(q=>q.Pricing.Total),
-                quotes.Length==0?null:Math.Round(orders*100m/quotes.Length,1),ProductExplorerService.Finishes);
+                quotes.Length==0?null:Math.Round(orders*100m/quotes.Length,1),ProductExplorerService.Finishes,s.PersonaId,persona.Role);
         }
     }
     private static bool CanCreate(SessionState s)=>s.PersonaId=="dealer-a";
@@ -92,6 +95,8 @@ public sealed class CommerceService(ISessionStore store, TimeProvider clock)
             if(index<0)return new(false,"This quote is not available in the current demo session.");
             var quote=s.Commerce.Quotes[index];
             if(quote.OrderId is not null)return new(true,"This quote already has a simulated order.",quote.Pricing,quote);
+            if(s.Workflows.Approvals.TryGetValue(quoteId,out var approval) && approval.Status!="approved")
+                return new(false,"This quote requires approval before order creation.",quote.Pricing,quote);
             if(!s.SourceAvailable)return new(false,"The simulated order source is unavailable. Restore the order source in Presenter tools, then retry. Your saved quote is retained.",quote.Pricing,quote);
             var now=clock.GetUtcNow();var orderId=$"DEMO-{3001+s.Commerce.Quotes.Count(q=>q.OrderId is not null)}";
             var order=new OrderDetails(orderId,quote.AccountId,"Processing",now,

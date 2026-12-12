@@ -1,0 +1,876 @@
+{
+  "status": "Passed locally",
+  "recordedAt": "2026-12-12T23:13:53.167451+00:00",
+  "build": {
+    "buildId": "local-20b445eef3ca",
+    "builtAt": "2026-12-12T22:54:11.012Z"
+  },
+  "publication": {
+    "extensionDeployed": false,
+    "lastRecordedPublicBuild": "0b1622115fdb82c7982d533b900293136ebfd25c",
+    "publicSmokeForExtension": "Not run"
+  },
+  "core": {
+    "passed": 68,
+    "failed": 0,
+    "results": "artifacts/core-tests/attention.trx"
+  },
+  "formatting": {
+    "passed": 6,
+    "failed": 0,
+    "command": "node tests/ui/time.test.mjs",
+    "npmSuiteAlsoPassed": true
+  },
+  "typeScript": "Passed strict checks",
+  "releaseBuild": "Passed; trimmed C# assemblies and source-generated serialization exercised in Chromium",
+  "browser": {
+    "passed": 55,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0,
+    "execution": "Four sequential Playwright shards against the same local Release artifact",
+    "shards": [
+      {
+        "shard": "1/4",
+        "results": "artifacts/attention-browser-shard-1.json",
+        "startTime": "2026-12-12T23:03:08.265Z",
+        "duration": 67753.095,
+        "expected": 17,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      {
+        "shard": "2/4",
+        "results": "artifacts/attention-browser-shard-2.json",
+        "startTime": "2026-12-12T23:06:00.102Z",
+        "duration": 57234.549,
+        "expected": 14,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      {
+        "shard": "3/4",
+        "results": "artifacts/attention-browser-shard-3.json",
+        "startTime": "2026-12-12T23:11:24.981Z",
+        "duration": 55215.02,
+        "expected": 12,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      {
+        "shard": "4/4",
+        "results": "artifacts/attention-browser-shard-4.json",
+        "startTime": "2026-12-12T23:12:35.435Z",
+        "duration": 73521.845,
+        "expected": 12,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    ],
+    "cases": [
+      {
+        "id": "ac4d568caf1644a25ff7-a77178fe81d3874ee034",
+        "file": "application.spec.ts",
+        "title": "B1 B2 B5: real runtime, full recovery twice, matching diagnostics and build",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 5894
+          }
+        ]
+      },
+      {
+        "id": "ac4d568caf1644a25ff7-8c6f91e948553bb92c91",
+        "file": "application.spec.ts",
+        "title": "B3: uncached failure invents no dynamic details, is investigated and recovers",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 2964
+          }
+        ]
+      },
+      {
+        "id": "ac4d568caf1644a25ff7-8068ce9c120299366424",
+        "file": "application.spec.ts",
+        "title": "B4: saved filters, search, Back and functional account rules",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 6285
+          }
+        ]
+      },
+      {
+        "id": "ac4d568caf1644a25ff7-0f9392630bff20734de8",
+        "file": "application.spec.ts",
+        "title": "B5: pending reads cannot replace current navigation, persona, scenario or reset",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 3485
+          }
+        ]
+      },
+      {
+        "id": "ac4d568caf1644a25ff7-2bc67a8bbf646530bea8",
+        "file": "application.spec.ts",
+        "title": "B6: static runtime assets use the project prefix and correct MIME types",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 1941
+          }
+        ]
+      },
+      {
+        "id": "ac4d568caf1644a25ff7-e4bf819d4198b1e6e58e",
+        "file": "application.spec.ts",
+        "title": "B7: usable touch layout 1180x820, rotation and clipboard fallback",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 3981
+          }
+        ]
+      },
+      {
+        "id": "ac4d568caf1644a25ff7-2dbde6cbedaef381c48f",
+        "file": "application.spec.ts",
+        "title": "B7: usable touch layout 1024x768, rotation and clipboard fallback",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 3699
+          }
+        ]
+      },
+      {
+        "id": "ac4d568caf1644a25ff7-516c917c437bd77bda55",
+        "file": "application.spec.ts",
+        "title": "B7: usable touch layout 768x1024, rotation and clipboard fallback",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 3493
+          }
+        ]
+      },
+      {
+        "id": "ac4d568caf1644a25ff7-330401af0138a67bd9e7",
+        "file": "application.spec.ts",
+        "title": "B7: usable touch layout 390x844, rotation and clipboard fallback",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 3259
+          }
+        ]
+      },
+      {
+        "id": "ac4d568caf1644a25ff7-a539edbb3c47da183e96",
+        "file": "application.spec.ts",
+        "title": "B8: failed runtime download shows startup recovery and no fake business data",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 2164
+          }
+        ]
+      },
+      {
+        "id": "57c074b4db6a7da080e4-ea3d20acbc98bfa6cc97",
+        "file": "attention.spec.ts",
+        "title": "attention: request and scoped approval unlock the exact quote for ordering",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 5158
+          }
+        ]
+      },
+      {
+        "id": "57c074b4db6a7da080e4-f926035a2c3971f86a4b",
+        "file": "attention.spec.ts",
+        "title": "attention: receipt discrepancy and support resolution preserve unshipped quantities",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 5558
+          }
+        ]
+      },
+      {
+        "id": "57c074b4db6a7da080e4-7af2fe41d3b1e732522f",
+        "file": "attention.spec.ts",
+        "title": "attention: failures are deduplicated and only verified recovery resolves them",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 3749
+          }
+        ]
+      },
+      {
+        "id": "57c074b4db6a7da080e4-a3de68a4761980f02c64",
+        "file": "attention.spec.ts",
+        "title": "attention: accepted arrival change can be reviewed independently by each persona",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 3342
+          }
+        ]
+      },
+      {
+        "id": "57c074b4db6a7da080e4-0f54dfa7570c9458d703",
+        "file": "attention.spec.ts",
+        "title": "attention: Release bridge enforces receipt and approval permissions and rejects stale mutations",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 2175
+          }
+        ]
+      },
+      {
+        "id": "57c074b4db6a7da080e4-9930d27c84629bce68ef",
+        "file": "attention.spec.ts",
+        "title": "attention: inbox and receiving remain readable in both themes on desktop tablet and phone",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 5317
+          }
+        ]
+      },
+      {
+        "id": "57c074b4db6a7da080e4-01637bcec84dd4ae44ca",
+        "file": "attention.spec.ts",
+        "title": "attention: fresh examples prepare real workflow records and reset prior tasks",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 3730
+          }
+        ]
+      },
+      {
+        "id": "8109404adeb653b0236f-e84efcaba8b227177ddc",
+        "file": "commerce.spec.ts",
+        "title": "commerce: real 3D, sample pricing, saved quote, outage recovery and new order",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 6510
+          }
+        ]
+      },
+      {
+        "id": "8109404adeb653b0236f-ff230eae3834cb5ad084",
+        "file": "commerce.spec.ts",
+        "title": "commerce: quantities, snapshots, account scope, reset and direct reload",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 6153
+          }
+        ]
+      },
+      {
+        "id": "8109404adeb653b0236f-8688e25b4a661cb0fd1e",
+        "file": "commerce.spec.ts",
+        "title": "commerce: static preview, keyboard entry, responsive themes and printable quote",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 2830
+          }
+        ]
+      },
+      {
+        "id": "8109404adeb653b0236f-8fd243baad388a422a49",
+        "file": "commerce.spec.ts",
+        "title": "commerce: showroom preset, keyboard swatches and immutable printed design",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 4182
+          }
+        ]
+      },
+      {
+        "id": "f79498a14c3b467b2545-2b3157f643113151c3c2",
+        "file": "insights.spec.ts",
+        "title": "insights: measured workflow, reproducible examples, filters and complete evidence",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 5573
+          }
+        ]
+      },
+      {
+        "id": "f79498a14c3b467b2545-a93c7ac4cedd59b93530",
+        "file": "insights.spec.ts",
+        "title": "insights: settled searches, feedback updates, account scope and reset",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 5566
+          }
+        ]
+      },
+      {
+        "id": "f79498a14c3b467b2545-a52e36814871322beda0",
+        "file": "insights.spec.ts",
+        "title": "insights: keyboard disclosures, themes and responsive evidence",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 2488
+          }
+        ]
+      },
+      {
+        "id": "aa09586c1d16412a1f00-759e4baa74cf53ac620a",
+        "file": "journeys.spec.ts",
+        "title": "journey: partial uses real C# results",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 2235
+          }
+        ]
+      },
+      {
+        "id": "aa09586c1d16412a1f00-713705c2782fa886d618",
+        "file": "journeys.spec.ts",
+        "title": "journey: saved uses real C# results",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 3328
+          }
+        ]
+      },
+      {
+        "id": "aa09586c1d16412a1f00-2e328c3914d63b595ca8",
+        "file": "journeys.spec.ts",
+        "title": "journey: unavailable uses real C# results",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 2991
+          }
+        ]
+      },
+      {
+        "id": "aa09586c1d16412a1f00-a729e042dd3e5b771ca3",
+        "file": "journeys.spec.ts",
+        "title": "journey: delivery uses real C# results",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 3403
+          }
+        ]
+      },
+      {
+        "id": "aa09586c1d16412a1f00-3dd252e66467110ba0ef",
+        "file": "journeys.spec.ts",
+        "title": "journey: dismissal, reset, navigation and a later run cannot fabricate completion",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 4680
+          }
+        ]
+      },
+      {
+        "id": "aa09586c1d16412a1f00-0524d598568e1d42d4a4",
+        "file": "journeys.spec.ts",
+        "title": "UX: independent feed labels, summary before map, accessible presenter panel and theme",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 3282
+          }
+        ]
+      },
+      {
+        "id": "aa09586c1d16412a1f00-4e15b481a4f651f99c58",
+        "file": "journeys.spec.ts",
+        "title": "UX: displayed age and expired estimate change without inventing a new verification",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 2847
+          }
+        ]
+      },
+      {
+        "id": "5f29463b615085e38945-77e2866d4ae6bca8a231",
+        "file": "page-guide.spec.ts",
+        "title": "page guide: contextual navigation, keyboard, responsive themes and focus",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 5995
+          }
+        ]
+      },
+      {
+        "id": "5f29463b615085e38945-ef9ffe1151ec05838fb4",
+        "file": "page-guide.spec.ts",
+        "title": "page guide: keeps quote inputs, supports saved/new order and support, stays out of print",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 5338
+          }
+        ]
+      },
+      {
+        "id": "000c94276132c4f97581-cbcde8753484a3b12e5a",
+        "file": "products.spec.ts",
+        "title": "products: real WebGL, C# configuration, preserved order and reproducible metrics",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 5286
+          }
+        ]
+      },
+      {
+        "id": "000c94276132c4f97581-13c663d160ab0aecf7b3",
+        "file": "products.spec.ts",
+        "title": "products: scene is lazy, camera changes pixels and canvas selection matches the component list",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 5885
+          }
+        ]
+      },
+      {
+        "id": "000c94276132c4f97581-cf9604abbc3a31331471",
+        "file": "products.spec.ts",
+        "title": "products: missing WebGL retains static selection and usable configuration with honest metrics",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 2912
+          }
+        ]
+      },
+      {
+        "id": "000c94276132c4f97581-9c2f92905b46bad5ad30",
+        "file": "products.spec.ts",
+        "title": "products: later context loss falls back and does not rewrite successful initialization",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 3620
+          }
+        ]
+      },
+      {
+        "id": "000c94276132c4f97581-5f639ff9a2dde0b25ee6",
+        "file": "products.spec.ts",
+        "title": "products: drafts, cached orders, direct reload, account scope and invalid bridge input",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 6696
+          }
+        ]
+      },
+      {
+        "id": "000c94276132c4f97581-0c38bc307aaafbd6e1f7",
+        "file": "products.spec.ts",
+        "title": "products: navigation during scene loading records interruption and rejects late completion",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 2765
+          }
+        ]
+      },
+      {
+        "id": "000c94276132c4f97581-1051ad96eab3daa07a0a",
+        "file": "products.spec.ts",
+        "title": "products: keyboard selection, responsive themes and feedback updates keep a single attempt",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 3753
+          }
+        ]
+      },
+      {
+        "id": "12f883ce49bb8436c3d7-da2057129fa07b1492df",
+        "file": "review.spec.ts",
+        "title": "review: a new failed attempt clears the previous reference copy confirmation",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 2780
+          }
+        ]
+      },
+      {
+        "id": "12f883ce49bb8436c3d7-3b4d2ca0394950ba8994",
+        "file": "review.spec.ts",
+        "title": "review: trimmed bridge rejects malformed input and enforces account/role rules without the UI",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 2216
+          }
+        ]
+      },
+      {
+        "id": "12f883ce49bb8436c3d7-5acc31662b5fdde058b1",
+        "file": "review.spec.ts",
+        "title": "review: Back/Forward, stale references after reload and independent browser sessions",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 6756
+          }
+        ]
+      },
+      {
+        "id": "99c0cc37c61e0a140428-a7aa222ed8290f72309e",
+        "file": "talking-point.spec.ts",
+        "title": "talking points: hoverable text, keyboard, Escape, one hint and navigation cleanup",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 3612
+          }
+        ]
+      },
+      {
+        "id": "99c0cc37c61e0a140428-92a629baa6b2bd818101",
+        "file": "talking-point.spec.ts",
+        "title": "talking points: current price, metric source and delivery context",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 5392
+          }
+        ]
+      },
+      {
+        "id": "99c0cc37c61e0a140428-c0d877509330593e5fab",
+        "file": "talking-point.spec.ts",
+        "title": "talking points: touch toggles, viewport edges, themes, quote preservation and print",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 4787
+          }
+        ]
+      },
+      {
+        "id": "8168eb6e17e693d86faf-a77f29147a0f09507972",
+        "file": "theme.spec.ts",
+        "title": "theme follows the device until selected, persists across reload, and leaves other origin storage alone",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 4477
+          }
+        ]
+      },
+      {
+        "id": "8168eb6e17e693d86faf-7bd0fb1929fb18d785fc",
+        "file": "theme.spec.ts",
+        "title": "dark dealer-to-support workflow retains readable content, touch layout and state when toggled",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 5324
+          }
+        ]
+      },
+      {
+        "id": "8168eb6e17e693d86faf-c4c5eb8f4fb0371e2d7f",
+        "file": "theme.spec.ts",
+        "title": "denied storage and failed runtime still allow device theme and manual switching",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 2154
+          }
+        ]
+      },
+      {
+        "id": "fab3008c90ae658841cc-908bc2ff3480b6e46173",
+        "file": "tracking.spec.ts",
+        "title": "delivery map: keyboard controls, verified progress, saved position and endpoint semantics",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 6976
+          }
+        ]
+      },
+      {
+        "id": "fab3008c90ae658841cc-70b360a88222278d5033",
+        "file": "tracking.spec.ts",
+        "title": "delivery map: tile failure and retry preserve tracking, including no verified position",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 3637
+          }
+        ]
+      },
+      {
+        "id": "fab3008c90ae658841cc-8545708e7fbae6be01ba",
+        "file": "tracking.spec.ts",
+        "title": "tracking: real C# playback, preserved outage data, matching support and recovery",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 5297
+          }
+        ]
+      },
+      {
+        "id": "fab3008c90ae658841cc-241cd6407d362441aa64",
+        "file": "tracking.spec.ts",
+        "title": "tracking: uncached outage, separate order feed, reset, direct reload and account scoping",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 5932
+          }
+        ]
+      },
+      {
+        "id": "fab3008c90ae658841cc-e3c434f2fcc49ce7aff3",
+        "file": "tracking.spec.ts",
+        "title": "tracking: automatic polling advances real C# playback and stops on navigation",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 18292
+          }
+        ]
+      },
+      {
+        "id": "fab3008c90ae658841cc-672164acb95c4d5d7b2a",
+        "file": "tracking.spec.ts",
+        "title": "tracking: tablet and narrow touch layouts, keyboard theme choice and saved marker",
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 6399
+          }
+        ]
+      }
+    ]
+  },
+  "visual": {
+    "layouts": [
+      {
+        "width": 1180,
+        "height": 820
+      },
+      {
+        "width": 768,
+        "height": 1024
+      },
+      {
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "screens": [
+      "Needs attention",
+      "Receiving report"
+    ],
+    "horizontalOverflow": false,
+    "pageErrors": [],
+    "physicalDeviceTested": false,
+    "captures": [
+      {
+        "file": "docs/screenshots/attention-approval.png",
+        "width": 1180,
+        "height": 1190,
+        "sha256": "e77bcd6cc79977843edbedb66b88afae6a280d9ab9ddf51ba3781bbbe9dbcef9"
+      },
+      {
+        "file": "docs/screenshots/attention-approved-quote.png",
+        "width": 1180,
+        "height": 2277,
+        "sha256": "5dbf81f1e13e8f8ded44331eaaf0733eae536de3a2ccde3a607b357c2380dbe2"
+      },
+      {
+        "file": "docs/screenshots/attention-dark-desktop.png",
+        "width": 1180,
+        "height": 1262,
+        "sha256": "4c61cf32064c98b021c7db92e5e3c70975d3690b6d1da97544504d1c27361cd7"
+      },
+      {
+        "file": "docs/screenshots/attention-dark-phone.png",
+        "width": 390,
+        "height": 1670,
+        "sha256": "4cc4c7c6da4936ee535b9848826f9383645c3508fc709d92705ef50a83dad6d6"
+      },
+      {
+        "file": "docs/screenshots/attention-dark-tablet.png",
+        "width": 768,
+        "height": 1346,
+        "sha256": "6fdb166a574e4621f544eaa281496e9e055147435669bb4c8769964312062601"
+      },
+      {
+        "file": "docs/screenshots/attention-light-desktop.png",
+        "width": 1180,
+        "height": 1262,
+        "sha256": "ab7105fea817ae36bb3fe255f6d276ec814df71bd5b14aa68e8ff9651c6cf636"
+      },
+      {
+        "file": "docs/screenshots/attention-light-phone.png",
+        "width": 390,
+        "height": 1670,
+        "sha256": "a4fd8271363b0de5b5b6fa31d4bdcf657b7465e63bff042deb6e070a9e9bb5da"
+      },
+      {
+        "file": "docs/screenshots/attention-light-tablet.png",
+        "width": 768,
+        "height": 1346,
+        "sha256": "865b0726094c7e48843b13d87fc16f5d2955b941fc9b3836350ae6640376c5f0"
+      },
+      {
+        "file": "docs/screenshots/attention-receiving-report.png",
+        "width": 1180,
+        "height": 1607,
+        "sha256": "c289182441856951276706e8d12fc3755c6ba6d65366542b71d9f0b60c64db6a"
+      },
+      {
+        "file": "docs/screenshots/attention-shortage-resolved.png",
+        "width": 1180,
+        "height": 1310,
+        "sha256": "e91e77d3dcc75a0259c857f22c2676c0ff996666fff4a6a87d7a4dfa80cd0eb3"
+      },
+      {
+        "file": "docs/screenshots/attention-shortage.png",
+        "width": 1180,
+        "height": 1190,
+        "sha256": "1d0f8f2ae39f503bb01dc32e9b6c08724aa24832cf78d1332c0933012b487c0c"
+      },
+      {
+        "file": "docs/screenshots/receiving-dark-desktop.png",
+        "width": 1180,
+        "height": 1493,
+        "sha256": "0de8a3367119ebe630b66f721ef5f0be470a14b6dc8e1736b947cbd4585d1259"
+      },
+      {
+        "file": "docs/screenshots/receiving-dark-phone.png",
+        "width": 390,
+        "height": 2068,
+        "sha256": "2ec84f0d1e0eb38b3b672d4fc8ad2e4bb14baece8014bdeb7edf0823e717703d"
+      },
+      {
+        "file": "docs/screenshots/receiving-dark-tablet.png",
+        "width": 768,
+        "height": 1699,
+        "sha256": "3d04ac98a7dbb816f5eb1de8981b07d572a24da6f966e525dc14f2a0575b14a1"
+      },
+      {
+        "file": "docs/screenshots/receiving-light-desktop.png",
+        "width": 1180,
+        "height": 1493,
+        "sha256": "7874697ef8c4b7d6f2178fe1ef9fb8060abbfb77143cd427b8be84f95b6258e8"
+      },
+      {
+        "file": "docs/screenshots/receiving-light-phone.png",
+        "width": 390,
+        "height": 2068,
+        "sha256": "f05445e3dcdec3e996a1ccb76e0dbea7729e2f8d68fddb8464bfba76a3f2d0df"
+      },
+      {
+        "file": "docs/screenshots/receiving-light-tablet.png",
+        "width": 768,
+        "height": 1699,
+        "sha256": "4324d4052f5d5b51424055c748a47dbc4a6e2c218b610f6123e272ff23596a7d"
+      }
+    ],
+    "inspection": "Selected desktop, tablet and phone captures were visually inspected, including approval and receiving workflow states."
+  },
+  "runNotes": [
+    "Initial full run passed 52 of 54 cases. Two new test setup assumptions were corrected: wait for initial verification before outage, and reopen History after switching persona.",
+    "Added a seventh case covering fresh example launchers. Two longer reruns terminated with exit 143 after 30 and 27 passing checks, with no assertion failure recorded; orphaned preview servers were stopped.",
+    "A server restart interrupted the launch of group 3. Saved results for groups 1 and 2 were confirmed before resuming. Final four shorter groups completed successfully. Full-page workflow capture now scrolls to the top before capture to avoid offscreen fixed-element screenshot artifacts.",
+    "Optional wasm-tools native optimization workload was not installed in this local environment; build also retained the existing lazy 3D bundle-size warning.",
+    "New screenshots show the local build. Older public screenshots, recordings, deck, deployment ZIP and live-smoke records retain their prior provenance."
+  ]
+}

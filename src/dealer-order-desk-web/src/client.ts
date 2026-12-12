@@ -1,4 +1,4 @@
-export interface Persona { id: string; name: string; role: 'DealerUser' | 'SupportAgent'; accounts: string[] }
+export interface Persona { id: string; name: string; role: 'DealerUser' | 'SupportAgent' | 'DealerApprover'; accounts: string[] }
 export interface DemoStatus { persona: Persona; sourceAvailable: boolean; revision: number; runId: string; seedBaseAt: string; trackingAvailable: boolean }
 export interface RuntimeInfo { dotnetVersion: string; applicationVersion: string; buildId: string; runId: string }
 export interface DirectoryEntry { orderId: string; accountId: string; dealerName: string; purchaseOrder: string; placedAt: string }
@@ -13,7 +13,7 @@ export interface ShipmentLine { sku:string; description:string; quantity:number 
 export interface Shipment { shipmentId:string; orderId:string; accountId:string; vehicleLabel:string; originLabel:string; destinationLabel:string; route:GeoPoint[]; lines:ShipmentLine[]; unassignedLines:ShipmentLine[] }
 export interface VehicleLocation { shipmentId:string; accountId:string; sequence:number; routeIndex:number; position:GeoPoint; reportedAt:string; arrivalWindowStart:string; arrivalWindowEnd:string }
 export interface Tracking { observationId:string|null; locationFreshUntil:string|null; outcome:'fresh'|'cached'|'unavailable'|'not_found'|'not_tracked'|'invalid_source_data'|'demo_state_changed'|'unexpected_error'; shipment:Shipment|null; location:VehicleLocation|null; lastVerifiedAt:string|null; lastAttemptedAt:string|null; supportReference:string|null; message:string; runId:string; revision:number }
-export type TrackingAction = 'normal'|'outage'|'advance'|'uncached';
+export type TrackingAction = 'normal'|'outage'|'advance'|'uncached'|'delay';
 export interface OrderDeskClient {
   getRuntimeInfo(): Promise<RuntimeInfo>; getSession(): Promise<Persona>; getDemoStatus(): Promise<DemoStatus>;
   selectPersona(personaId: string): Promise<DemoStatus>; setScenario(action: 'normal'|'outage'|'uncached'): Promise<DemoStatus>;
@@ -31,12 +31,20 @@ export interface PreviewAttempt { id:string; accountId:string; orderId:string; p
 export interface ConfigurationResult { accepted:boolean; message:string; configuration:ProductConfiguration|null }
 export interface QuoteQuantities { siding:number; trim:number; fasteners:number }
 export interface QuotePricing {configuration:ProductConfiguration;quantities:QuoteQuantities;fulfillment:'delivery'|'pickup';lines:{sku:string;description:string;unit:string;quantity:number;unitPrice:number;lineTotal:number}[];subtotal:number;discount:number;freight:number;total:number;priceBook:string}
-export interface DemoQuote {id:string;requestId:string;accountId:string;project:string;createdAt:string;pricing:QuotePricing;orderId:string|null;orderedAt:string|null}
+export interface DemoQuote {approval:ApprovalRequest|null;id:string;requestId:string;accountId:string;project:string;createdAt:string;pricing:QuotePricing;orderId:string|null;orderedAt:string|null}
 export interface CommerceResult {success:boolean;message:string;pricing:QuotePricing|null;quote:DemoQuote|null}
-export interface CommerceWorkspace {runId:string;revision:number;canCreate:boolean;quotes:DemoQuote[];quoteCount:number;orderCount:number;quotedValue:number;conversionPercent:number|null;finishes:ProductOption[]}
+export interface CommerceWorkspace {personaId:string;role:Persona['role'];runId:string;revision:number;canCreate:boolean;quotes:DemoQuote[];quoteCount:number;orderCount:number;quotedValue:number;conversionPercent:number|null;finishes:ProductOption[]}
 export interface ProductInsights { attempts:PreviewAttempt[]; submissions:{id:string;attemptId:string;accountId:string;orderId:string;at:string;proposed:ProductConfiguration;accepted:boolean;reason:string}[]; feedback:{attemptId:string;accountId:string;helpful:boolean}[]; metrics:InsightMetric[] }
 export interface InsightsReport {productExperience:ProductInsights;source:'session'|'example';runId:string;from:string;to:string;scope:string;feed:string;orderAgeMinutes:number;capped:boolean;metrics:InsightMetric[];checks:InsightCheck[];searches:{id:string;accountId:string;at:string;results:number}[];feedback:{checkId:string;accountId:string;orderId:string;answered:boolean}[];investigations:{reference:string;accountId:string;orderId:string;at:string}[];journeys:{id:string;accountId:string}[];dealers:{id:string;visits:string[]}[];orders:{id:string;partial:boolean}[];tickets:{id:string;orderId:string;openedAt:string;resolvedAt:string|null}[];deliveries:{id:string;estimateRecordedAt:string;windowStart:string;windowEnd:string;deliveredAt:string|null}[]}
-type Envelope = {commerce?:CommerceWorkspace;quoteResult?:CommerceResult;products?:ProductExplorer; attempt?:PreviewAttempt; configuration?:ConfigurationResult; insights?:InsightsReport; recorded?:boolean; runtime?: RuntimeInfo; session?: Persona; demo?: DemoStatus; orders?: Summary[]; detail?: Detail; support?: Support; tracking?: Tracking; error?: string };
+export interface WorkflowEvent {at:string;actor:string;action:string;note:string}
+export interface ApprovalRequest {quoteId:string;accountId:string;requester:string;status:'pending'|'approved'|'changes_requested'|'withdrawn';version:number;requestedAt:string;updatedAt:string;replacementId:string|null;history:WorkflowEvent[]}
+export interface WorkflowResult {success:boolean;message:string}
+export interface ReceivedLine {sku:string;description:string;expected:number;received:number;missing:number}
+export interface ReceivingReport {orderId:string;shipmentId:string;accountId:string;status:'reported'|'under_review'|'resolved'|'complete';version:number;reportedAt:string;updatedAt:string;lines:ReceivedLine[];history:WorkflowEvent[]}
+export interface ReceivingWorkspace {runId:string;revision:number;shipment:Shipment;report:ReceivingReport|null;canReport:boolean;canResolve:boolean}
+export interface InboxItem {id:string;category:'orders'|'tracking'|'approvals'|'receiving';accountId:string;entityId:string;title:string;evidence:string;path:string;state:string;version:number;firstSeen:string;updatedAt:string;reference:string|null;action:string|null;lastVerifiedAt:string|null;lastAttemptedAt:string|null;priorWindowStart:string|null;priorWindowEnd:string|null;currentWindowStart:string|null;currentWindowEnd:string|null}
+export interface InboxReport {runId:string;revision:number;items:InboxItem[];activeCount:number;ordersChecked:number;ordersInScope:number;shipmentsChecked:number;historyTruncated:boolean}
+type Envelope = {inbox?:InboxReport;workflow?:WorkflowResult;receiving?:ReceivingWorkspace;commerce?:CommerceWorkspace;quoteResult?:CommerceResult;products?:ProductExplorer; attempt?:PreviewAttempt; configuration?:ConfigurationResult; insights?:InsightsReport; recorded?:boolean; runtime?: RuntimeInfo; session?: Persona; demo?: DemoStatus; orders?: Summary[]; detail?: Detail; support?: Support; tracking?: Tracking; error?: string };
 type Dispatcher = (operation: string, input: string) => Promise<string>;
 let initialized: Promise<Dispatcher> | undefined;
 function initialize(): Promise<Dispatcher> {
@@ -54,6 +62,8 @@ export class WasmOrderDeskClient implements OrderDeskClient {
     const dispatch = await initialize();
     const response: Envelope = JSON.parse(await dispatch(operation, JSON.stringify(input)));
     if (response.error || response[key] == null) throw new Error(response.error || 'Invalid C# response.');
+    if (['approvalAction','receivingAction','reviewArrival','getOrder','getTracking','getProductExplorer','submitQuote','resetDemo','selectPersona'].includes(operation))
+      window.dispatchEvent(new Event('attention-changed'));
     return response[key]!;
   }
   private observations:Promise<unknown> = Promise.resolve();
@@ -66,6 +76,14 @@ export class WasmOrderDeskClient implements OrderDeskClient {
     await this.observations;
     return this.call('getInsights','insights',{source,feed,orderAgeMinutes});
   }
+  getInbox = () => this.call('getInbox','inbox');
+  getReceiving = (orderId:string) => this.call('getReceiving','receiving',{orderId});
+  approvalAction = (runId:string,revision:number,quoteId:string,version:number,action:string,note='',replacementId='',submissionId=crypto.randomUUID()) =>
+    this.call('approvalAction','workflow',{runId,revision,quoteId,version,action,note,replacementId,submissionId});
+  receivingAction = (runId:string,revision:number,orderId:string,version:number,action:string,quantities:{sku:string;quantity:number}[],note='',submissionId=crypto.randomUUID()) =>
+    this.call('receivingAction','workflow',{runId,revision,orderId,version,action,quantities,note,submissionId});
+  reviewArrival = (runId:string,revision:number,orderId:string,version:number,submissionId=crypto.randomUUID()) =>
+    this.call('reviewArrival','workflow',{runId,revision,orderId,version,submissionId});
   getProductExplorer = (orderId:string,trigger:CheckTrigger='navigation') => this.call('getProductExplorer','products',{orderId,trigger});
   getCommerce = () => this.call('getCommerce','commerce');
   priceQuote = (runId:string,revision:number,configuration:ProductConfiguration,quantities:QuoteQuantities,fulfillment:string) =>

@@ -8,6 +8,7 @@ public sealed class OrderDeskService(IOrderSource source, ISessionStore store, I
 {
     public static readonly ImmutableArray<Persona> Personas = [
         new("dealer-a", "Northwoods Demo", "DealerUser", ["DEALER-A"]),
+        new("dealer-approver", "Northwoods approver", "DealerApprover", ["DEALER-A"]),
         new("dealer-b", "Lakeside Demo", "DealerUser", ["DEALER-B"]),
         new("support-agent", "Demo Support", "SupportAgent", ["DEALER-A", "DEALER-B"])
     ];
@@ -152,6 +153,7 @@ public sealed class OrderDeskService(IOrderSource source, ISessionStore store, I
             {
                 var verified = clock.GetUtcNow();
                 s.Snapshots[(directory.AccountId, orderId)] = new(accepted, verified);
+                InboxService.Observe(s, directory.AccountId, orderId, "order", "fresh", attempted, verified, true, null, verified);
                 var observation = InsightsService.RecordCheck(s, directory.AccountId, orderId, "order", trigger, "fresh", attempted,
                     verified, null, stopwatch.Elapsed.TotalMilliseconds, null, accepted.Status == "Partially shipped");
                 return new("fresh", accepted, directory, verified, attempted, null, "Order information verified just now.", s.RunId, s.Revision, s.Seed.Shipments.ContainsKey(orderId), observation);
@@ -163,6 +165,7 @@ public sealed class OrderDeskService(IOrderSource source, ISessionStore store, I
             s.Diagnostics.Add(reference, new(reference, directory.AccountId, orderId, attempted, Math.Round(stopwatch.Elapsed.TotalMilliseconds, 1),
                 failure!, useSnapshot, previous?.LastVerifiedAt, s.RunId, s.Revision, summary));
             var outcome = useSnapshot ? "cached" : canFallback ? "unavailable" : failure!;
+            InboxService.Observe(s, directory.AccountId, orderId, "order", outcome, attempted, useSnapshot ? previous!.LastVerifiedAt : null, useSnapshot, reference, clock.GetUtcNow());
             var failureObservation = InsightsService.RecordCheck(s, directory.AccountId, orderId, "order", trigger, outcome, attempted,
                 useSnapshot ? previous!.LastVerifiedAt : null, null, stopwatch.Elapsed.TotalMilliseconds, reference,
                 useSnapshot && previous!.Order.Status == "Partially shipped");

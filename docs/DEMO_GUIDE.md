@@ -71,3 +71,14 @@ The delivery guide starts with automatic checks off for a controlled walkthrough
 Open **DEMO-1042 → View products in 3D**. Select a component and connect it to the sample order quantities. In **Explore configuration**, validate Lap Siding with Standard demo width to show the fictional constraint, then choose Wide demo width and validate successfully. Return to **Explore order products** to show the preserved order context. Submit optional preview feedback and open **Portal insights → 3D experience**. [Detailed walkthrough and product-source boundaries](PRODUCT_EXPLORER.md).
 
 On the physical presentation device, check drag/pinch, camera buttons, component selection, draft validation and both appearances. The static fallback must remain useful if graphics support is unavailable. Rendering performance in browser automation is not a physical-device guarantee.
+
+
+## Exception inbox walkthrough
+
+The new extension is available in the local implementation; check [publication status](IMPLEMENTATION_STATUS.md#exception-inbox) before expecting it on the public site. Open **Needs attention → Try an inbox example**. Each launcher clears the existing session, so use it after the main saved-quote demonstration.
+
+1. **Approval:** Start fresh approval example. Switch to Northwoods approver in Presenter tools, open the pending quote, review and approve it. Switch back to Northwoods Demo and create the order.
+2. **Receiving:** Start fresh shortage example. Enter 10, 10 and 4 received units, review and submit. Show two missing siding units separately from eight unshipped. Use the support persona to review the report and record a demo resolution.
+3. **Recovery:** Start fresh verification example. Show the failed-check item, restore the order source, then open the order to verify it. Return to Needs attention and inspect History.
+
+[Complete rules and evidence](EXCEPTION_INBOX.md). Test these controls and both themes on the actual presentation device. Approval personas and support outcomes remain simulated; no replacement or credit is submitted externally.

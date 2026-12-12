@@ -21,7 +21,7 @@ public static partial class Program
         try
         {
             var input = JsonSerializer.Deserialize(json, BridgeJson.Default.Input) ?? new();
-            if (new[] { input.PersonaId, input.Search, input.Status, input.OrderId, input.Reference, input.Action, input.Trigger, input.Source, input.Feed, input.RunId, input.ObservationId, input.AttemptId, input.SubmissionId, input.Profile, input.Finish, input.Trim, input.Reason, input.Project, input.Fulfillment, input.QuoteId }
+            if (new[] { input.PersonaId, input.Search, input.Status, input.OrderId, input.Reference, input.Action, input.Trigger, input.Source, input.Feed, input.RunId, input.ObservationId, input.AttemptId, input.SubmissionId, input.Profile, input.Finish, input.Trim, input.Reason, input.Project, input.Fulfillment, input.QuoteId, input.ReplacementId }
                 .Any(value => value is null || value.Length > 100))
                 throw new ArgumentException("Invalid input.");
             Response response = operation switch
@@ -35,6 +35,11 @@ public static partial class Program
                 "getOrder" => new() { Detail = await Desk.GetOrderAsync(input.OrderId, trigger: input.Trigger) },
                 "getTracking" => new() { Tracking = await Services.Tracking.GetTrackingAsync(input.OrderId, trigger: input.Trigger) },
                 "getProductExplorer" => new() { Products = await Services.Products.GetAsync(input.OrderId,trigger:input.Trigger) },
+                "getInbox" => new() { Inbox = Services.Inbox.Get() },
+                "approvalAction" => new() { Workflow = Services.Approvals.Act(input.RunId,input.Revision,input.SubmissionId,input.QuoteId,input.Version,input.Action,input.Note,input.ReplacementId) },
+                "getReceiving" => new() { Receiving = Services.Receiving.Get(input.OrderId) },
+                "receivingAction" => new() { Workflow = Services.Receiving.Act(input.RunId,input.Revision,input.SubmissionId,input.OrderId,input.Version,input.Action,input.Quantities,input.Note) },
+                "reviewArrival" => new() { Workflow = Services.Inbox.ReviewArrival(input.RunId,input.Revision,input.SubmissionId,input.OrderId,input.Version) },
                 "getCommerce" => new() { Commerce = Services.Commerce.GetWorkspace() },
                 "priceQuote" => new() { QuoteResult = Services.Commerce.Price(input.RunId,input.Revision,new(input.Profile,input.Finish,input.Trim),new(input.SidingQuantity,input.TrimQuantity,input.FastenerQuantity),input.Fulfillment) },
                 "saveQuote" => new() { QuoteResult = Services.Commerce.Save(input.RunId,input.Revision,input.SubmissionId,input.Project,new(input.Profile,input.Finish,input.Trim),new(input.SidingQuantity,input.TrimQuantity,input.FastenerQuantity),input.Fulfillment) },
@@ -70,6 +75,10 @@ public static partial class Program
 public sealed record RuntimeInfo(string DotnetVersion, string ApplicationVersion, string BuildId, string RunId);
 public sealed class Input
 {
+    public int Version { get; set; }
+    public string Note { get; set; } = "";
+    public string ReplacementId { get; set; } = "";
+    public ReceivedQuantity[] Quantities { get; set; } = [];
     public string Project { get; set; } = "";
     public string Fulfillment { get; set; } = "delivery";
     public string QuoteId { get; set; } = "";
@@ -101,6 +110,9 @@ public sealed class Input
 }
 public sealed record Response
 {
+    public InboxReport? Inbox { get; init; }
+    public WorkflowResult? Workflow { get; init; }
+    public ReceivingWorkspace? Receiving { get; init; }
     public CommerceWorkspace? Commerce { get; init; }
     public CommerceResult? QuoteResult { get; init; }
     public ProductExplorerResult? Products { get; init; }

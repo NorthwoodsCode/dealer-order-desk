@@ -10,6 +10,20 @@ type Guide = {
 };
 
 const guides = {
+  attention: {
+    title:'Needs attention',audience:'Dealers, quote approvers and support staff reviewing tasks within their account scope.',
+    steps:['Filter active issues or review history. Each item shows its supporting evidence.','Open a saved quote to request or decide approval; open a shipment to report received quantities.','Use a successful source check, approval decision or receiving resolution to complete the relevant task.'],
+    value:'Brings pending decisions and exceptions together so the team can act with context.',
+    example:'Twelve siding units on a shipment and ten reported received means two missing; eight still unshipped remain separate.',
+    say:'The inbox turns portal information into a work list. Each item explains what happened and links to the action that can move it forward.'
+  },
+  receiving: {
+    title:'Receiving report',audience:'Dealers receiving a shipment and support staff investigating reported shortages.',
+    steps:['Enter an explicit received quantity for every assigned product.','Review discrepancies and submit a dealer report. Source order quantities stay separate.','Support records a response or simulated resolution; corrections preserve history.'],
+    value:'Gives support the order, shipment and per-product discrepancy without requiring the dealer to repeat the details.',
+    example:'DEMO-1042 has twelve siding units on this vehicle. Reporting ten received creates a two-unit shortage report.',
+    say:'The received count belongs to this shipment. A reported shortage is different from items that have not shipped yet.'
+  },
   orders: {
     title: 'Find the right order',
     audience: 'Dealer sales and service staff answering a customer’s order question.',
@@ -104,6 +118,8 @@ export function guideForPage(route: string, createdOrder = false): Guide | undef
   if (route === '#/orders') return guides.orders;
   if (route === '#/quotes') return guides.workspace;
   if (/^#\/quotes\/[^/]+$/.test(route)) return guides.quote;
+  if (route === '#/attention') return guides.attention;
+  if (/^#\/orders\/[^/]+\/receiving$/.test(route)) return guides.receiving;
   if (/^#\/orders\/[^/]+\/products\/quote$/.test(route)) return guides.configure;
   if (/^#\/orders\/[^/]+\/products$/.test(route)) return guides.products;
   if (/^#\/orders\/[^/]+\/tracking$/.test(route)) return guides.tracking;

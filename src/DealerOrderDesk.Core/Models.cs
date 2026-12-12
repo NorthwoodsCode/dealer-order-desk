@@ -39,6 +39,8 @@ public interface ISessionStore
 }
 public sealed class SessionState
 {
+    public WorkflowState Workflows { get; } = new();
+    public int ArrivalDelayMinutes { get; set; }
     public InsightState Insights { get; } = new();
     public ProductState Products { get; } = new();
     public CommerceState Commerce { get; } = new();

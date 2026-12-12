@@ -130,11 +130,43 @@ Use the same initial reset and Design & quote starting point. Skip delivery and 
 4. **2:10–2:45 — Value:** Open Portal insights → Fictional business example. Show adoption and its explanation. Say: “The value comes from helping dealers complete useful tasks. These example metrics show how Wausau could assess adoption and decide what to improve.”
 5. **2:45–3:00 — Close:** “I also have delivery and failure-recovery examples available. Which part would you like to explore?”
 
+**Optional exception inbox demonstration**
+
+This segment uses the new local implementation; check [publication status](IMPLEMENTATION_STATUS.md#exception-inbox) before presenting it on the public site. It is separate from the six-minute sequence. Each fresh example resets quotes, reports and earlier activity.
+
+**Say:**
+
+> “The inbox brings the next action to the dealer or support team. Each item shows the issue, the supporting evidence and the workflow that can resolve it.”
+
+**Approval:** Open **Needs attention → Try an inbox example → Start fresh approval example**. Explain the pending quote. Switch Presenter tools to **Northwoods approver**, open **Review quote**, and approve. Switch back to **Northwoods Demo** and create the order.
+
+> “Approval belongs to this saved design and price. Once requested, it blocks ordering until the separate approver decides. A revised quote needs its own approval.”
+
+**Receiving:** Return to Needs attention and start the fresh shortage example. Enter **10 siding units, 10 trim boards and four fastener packs**, review and submit. Show the report and inbox item. Switch to **Demo Support** to record a response or simulated resolution.
+
+> “Twelve siding units were assigned to this shipment, and the dealer reports receiving ten. That leaves two reported missing. The eight units that have not shipped remain a separate fact. Support starts with the shipment, quantities and history already attached.”
+
+**Recovery:** Start the fresh verification example. Show its inbox item, restore the order source, open the order and return to History.
+
+> “Repeated failures stay together as one issue. Restoring a simulator setting does not resolve it; the successful check does. These workflows run in the browser session today. A production version would need persistent shared records and real identity.”
+
 **Answers to likely follow-up questions**
+
+Use the answer that matches the question, then pause. These optional answers are separate from the six-minute walkthrough. The quoted lines are spoken answers; presenter notes and references are preparation material. Production architecture and operating practices below are proposals, not implemented features or claims about Wausau's current systems.
+
+**“What is the overall potential of this solution?”**
+
+> “The potential is to connect the dealer's journey from choosing a product and preparing a quote through ordering, delivery and support. That could reduce repeated data entry, catch configuration mistakes earlier and make routine order questions easier to answer.
+>
+> “I would pilot one high-value workflow with a small dealer group and compare quote preparation time, successful task completion, order corrections and support contacts against a baseline. The demo shows the working experience; a pilot would establish whether it delivers those benefits.”
 
 **“Is this connected to our systems?”**
 
 > “It uses simulated sources. The code separates the source interface from the business rules, so there is a defined place to connect approved systems. Real integration would require the team’s contracts, identity model and validation.”
+
+**“Does it integrate with Microsoft Fabric today?”**
+
+> “No. The portal's Insights and workflow history use this browser session; there is no Fabric connection or data pipeline. A useful future step would be to define durable events for quote approvals, receiving discrepancies and source recovery, then work with the data team on an approved ingestion design. That could support analysis of approval turnaround, recurring shortages and recovery times. Operational decisions would still belong to the portal's authoritative services.”
 
 **“What actually runs behind it?”**
 
@@ -143,6 +175,63 @@ Use the same initial reset and Design & quote starting point. Skip delivery and 
 **“What would you do first for production?”**
 
 > “I would confirm the highest-priority dealer task and the authoritative systems with the product and architecture teams. Then I would implement a narrow end-to-end path with server-enforced identity and account access, persistent records, approved pricing and order integration, and operational monitoring.”
+
+**“How would it scale to more dealers and orders?”**
+
+> “I would separate delivering the interface from handling shared business transactions. Today, static files are delivered to each browser, and each browser runs its own C# session. That does not establish production transaction capacity.
+>
+> “For production, I would introduce authenticated APIs and persistent records. Parts of the C# rules and tests could be reused, while session storage and simulated order submission would need redesign. I would establish expected traffic and performance targets, then test realistic workloads before claiming a supported scale.”
+
+**If they want implementation detail:**
+
+- Enforce account access, authoritative pricing and order validation on the server. Browser validation can still provide immediate feedback. [Client-side authorization limits](https://learn.microsoft.com/en-us/aspnet/core/blazor/security/webassembly/?view=aspnetcore-10.0).
+- Keep shared records outside individual API instances so requests can run across multiple instances. Use indexed queries and pagination as data grows. A single application with clearly separated responsibilities can scale horizontally. [Architecture guidance](https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/common-web-application-architectures).
+- Use database transactions and persistent request identifiers to prevent duplicate orders across retries and server restarts. Distinguish a queued submission from an order accepted by the authoritative system.
+- Measure response times, error rates, database pressure, upstream limits and operating cost under expected peaks and failures. Check startup and 3D performance on representative devices too. Functional test counts do not establish concurrent-user capacity.
+
+**“Can you give a concrete scaling example?”**
+
+> “Tracking checks every 15 seconds inside the current browser simulation. If 1,000 active tracking screens each called a real upstream system at that frequency, that would be about 67 requests per second before retries. I would investigate sharing refreshed tracking data across authorized viewers and coordinating updates, so customer traffic doesn't translate directly into ERP or carrier traffic. The interface would still show when the information was last verified.”
+
+**Presenter note:** This is illustrative request arithmetic, not a measured load-test result. Shared caches would need appropriate account scoping and freshness rules. The current simulation makes no ERP or carrier requests.
+
+**“How is this hosted and deployed today?”**
+
+> “GitHub Pages hosts the static files. React renders the interface, and the compiled C# services run through WebAssembly in the browser, so the demo doesn't require an application server.
+>
+> “GitHub Actions restores locked dependencies, runs the C# and formatting tests, checks TypeScript and builds the Release application. Browser tests exercise that build. Eligible main-branch runs deploy the same verified artifact, then an automated check exercises the public site and confirms the expected build ID.”
+
+**Evidence:** [Deployment workflow](../.github/workflows/pages.yml), [build scripts and commands](../README.md#build-and-run), and [recorded release verification](IMPLEMENTATION_STATUS.md#inline-talking-points). Pull requests are verified without deploying to Pages. The current workflow checks the deployed site but does not automatically roll back a failed release.
+
+**“Where would you host a production version?”**
+
+> “I would first confirm the company's hosting, identity, networking and support standards. If Azure fits those standards, one initial design would be an ASP.NET Core application on Azure App Service serving the React interface and authenticated APIs, with a managed SQL database for persistent records. We could separate frontend delivery later if there is a clear need. Hosting, availability and cost choices would follow the pilot's requirements.”
+
+**Presenter note:** App Service supports .NET applications and APIs; this is a proposed deployment, not Azure experience demonstrated by the current repository. GitHub Pages remains the portfolio host; its usage rules exclude production commercial transaction sites. [App Service overview](https://learn.microsoft.com/en-us/azure/app-service/overview) · [GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits).
+
+**“How would you release changes safely?”**
+
+> “I would use reviewed changes and automated checks to produce a versioned release artifact. I would validate it in staging with separate test data and integration endpoints, checking login, account isolation, quoting, ordering and recovery. Then I would promote the same artifact through the team's release approval process, keeping environment configuration separate. After release, I would check availability, errors and business operations, with the previous version available for recovery.”
+
+**Presenter note:** Deployment slots can support staging validation and swapping back on eligible App Service plans. They do not by themselves create isolated databases or integration environments; those must be configured deliberately. [Staging slots and supported tiers](https://learn.microsoft.com/en-us/azure/app-service/deploy-staging-slots).
+
+**“What if a deployment fails?”**
+
+> “I would have clear failure thresholds and a rehearsed recovery procedure. We could redeploy the previous application artifact or swap back where supported. Database changes should remain compatible with the previous version where possible. An application rollback doesn't undo database changes or submitted orders, so those need a separate recovery plan. After recovery, I would verify the customer workflow and investigate the failed release.”
+
+**“What else would you plan for operating it?”**
+
+> “I would configure HTTPS, health checks, useful alerts, database backups and tested restoration. Credentials would stay outside source code and browser files, using managed identities where supported and a secret store where credentials are still needed. Infrastructure would be defined in version control so environments can be recreated. I would also agree who handles incidents and how support can trace a failed customer request.”
+
+**Reference:** [Managed identities and Key Vault for App Service](https://learn.microsoft.com/en-us/azure/app-service/tutorial-connect-msi-key-vault).
+
+**“What would it cost?”**
+
+> “I would estimate from expected traffic, data volume, availability requirements and the company's existing services. Hosting, database capacity, monitoring, backups, maps and integrations all contribute. I would start with a costed pilot, track its usage and support effort, and update the estimate before expanding. The portfolio demo's hosting cost would not be a reliable estimate for production.”
+
+**“How much of that is implemented already?”**
+
+> “The working demo has automated builds, tests, deployment and public-site verification. Its business data is simulated and stays in the browser session. Production identity, persistent storage, enterprise integrations, staging promotion, operational monitoring and automated rollback would be additional work.”
 
 **“Is that an official Diamond Kote model or price?”**
 
@@ -163,6 +252,8 @@ Use the same initial reset and Design & quote starting point. Skip delivery and 
 **“How did you verify it?”**
 
 > “The published build passed 60 C# tests, six formatting tests and 48 browser tests, followed by public-site workflow checks. Those cover the demonstrated behavior. The actual interview device needs its own rehearsal.”
+
+**When showing the local exception inbox extension instead:** “This local build passed 68 C# tests, six formatting tests and 55 browser checks. Those include approval permissions, reported shortages, source recovery and both themes at desktop, tablet and phone widths. The extension has not yet been deployed or rehearsed on the physical interview device.” [Verification record](IMPLEMENTATION_STATUS.md#exception-inbox).
 
 **“Did you use AI?”**
 
@@ -187,4 +278,4 @@ Design & quote → showroom preset → camera views → White / $76 decrease →
 
 **Reference material**
 
-[Page highlights](PAGE_HIGHLIGHTS.md) · [Device rehearsal checklist](DEMO_GUIDE.md) · [Architecture](ARCHITECTURE.md) · [Code walkthrough](CODE_WALKTHROUGH.md) · [Published verification](IMPLEMENTATION_STATUS.md#contextual-page-guides).
+[Technology stack](../README.md#technology-stack) · [Page highlights](PAGE_HIGHLIGHTS.md) · [Device rehearsal checklist](DEMO_GUIDE.md) · [Architecture](ARCHITECTURE.md) · [Code walkthrough](CODE_WALKTHROUGH.md) · [Published verification](IMPLEMENTATION_STATUS.md#inline-talking-points).

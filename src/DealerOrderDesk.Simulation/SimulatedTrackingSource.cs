@@ -17,7 +17,7 @@ public sealed class SimulatedTrackingSource(ISessionStore store, TimeProvider cl
             available = s.TrackingAvailable;
             var sequence = Math.Max(0, (long)((now - s.TrackingStartedAt.Value).TotalSeconds / 15)) + s.TrackingStepOffset;
             var index = (int)Math.Min(shipment.Route.Length - 1, sequence);
-            var eta = now.AddMinutes((shipment.Route.Length - 1 - index) * 5);
+            var eta = now.AddMinutes((shipment.Route.Length - 1 - index) * 5 + s.ArrivalDelayMinutes);
             location = new(shipment.ShipmentId, shipment.AccountId, sequence, index, shipment.Route[index], now, eta, eta.AddMinutes(15));
         }
         await Task.Delay(200, cancellationToken);

@@ -14,9 +14,14 @@ import { PageGuide, guideForPage } from './page-guide';
 import { JourneyCards,JourneyGuide,observeJourney,journeys,type JourneyId,type JourneyState } from './journeys';
 import {TalkingPoint} from './talking-point';
 import './styles.css';
+import {AttentionView,ReceivingView} from './attention';
+import type {InboxReport,ReceivingWorkspace} from './client';
 
-type View = {kind:'commerce';commerce:CommerceWorkspace;quoteId?:string} | {kind:'orders'; orders:Summary[]} | {kind:'detail'; detail:Detail} | {kind:'support'; support:Support} | {kind:'tracking'; tracking:Tracking} | {kind:'products'; products:ProductExplorer; openedAt:number} | {kind:'scenarios'} | {kind:'insights'} | {kind:'loading'} | {kind:'notice'; message:string};
+type View = {kind:'attention'} | {kind:'receiving';receiving:ReceivingWorkspace} | {kind:'commerce';commerce:CommerceWorkspace;quoteId?:string} | {kind:'orders'; orders:Summary[]} | {kind:'detail'; detail:Detail} | {kind:'support'; support:Support} | {kind:'tracking'; tracking:Tracking} | {kind:'products'; products:ProductExplorer; openedAt:number} | {kind:'scenarios'} | {kind:'insights'} | {kind:'loading'} | {kind:'notice'; message:string};
 function App() {
+  const [inbox,setInbox]=useState<InboxReport>();
+  const [inboxError,setInboxError]=useState('');
+  const [inboxRefresh,setInboxRefresh]=useState(0);
   const [runtime,setRuntime] = useState<RuntimeInfo>();
   const [demo,setDemo] = useState<DemoStatus>();
   const [startupError,setStartupError] = useState('');
@@ -42,6 +47,8 @@ function App() {
   const activeRoute = useRef(route);
   const filters = useRef({search:'',status:'all'});
   const ready = useRef(false);
+  const receivingId=route.match(/^#\/orders\/([^/]+)\/receiving$/)?.[1];
+  const isAttention=route==='#/attention';
   const orderId = route.match(/^#\/orders\/([^/]+)$/)?.[1];
   const productId = route.match(/^#\/orders\/([^/]+)\/products(?:\/quote)?$/)?.[1];
   const quoteMode=route.endsWith('/products/quote');
@@ -50,6 +57,20 @@ function App() {
   const trackingId = route.match(/^#\/orders\/([^/]+)\/tracking$/)?.[1];
   const supportReference = route.match(/^#\/support\/requests\/([^/]+)$/)?.[1];
 
+  useEffect(()=>{
+    if(!runtime||!demo)return;
+    let active=true,sequence=0;
+    const refresh=async()=>{
+      const ticket=++sequence;
+      try{const next=await client.getInbox();if(active&&ticket===sequence&&next.runId===demo.runId&&next.revision===demo.revision){setInbox(next);setInboxError('');}}
+      catch{if(active&&ticket===sequence)setInboxError('The attention list could not be updated. Try Update list again.');}
+    };
+    const update=()=>{void refresh();};
+    update();window.addEventListener('attention-changed',update);
+    const timer=window.setInterval(()=>{if(!document.hidden)update();},5000);
+    return()=>{active=false;clearInterval(timer);window.removeEventListener('attention-changed',update);};
+  },[runtime,demo?.runId,demo?.revision,route,inboxRefresh]);
+  const currentInbox=inbox?.runId===demo?.runId&&inbox?.revision===demo?.revision?inbox:undefined;
   async function load(target = activeRoute.current, preserve = false, trigger:CheckTrigger='navigation', recordSearch=false) {
     const lookupStarted=performance.now();
     const ticket = ++generation.current;
@@ -63,7 +84,10 @@ function App() {
       const product = target.match(/^#\/orders\/([^/]+)\/products(?:\/quote)?$/)?.[1];
       const quote = target.match(/^#\/quotes(?:\/([^/]+))?$/);
       const reference = target.match(/^#\/support\/requests\/([^/]+)$/)?.[1];
-      if(quote) next={kind:'commerce',commerce:await client.getCommerce(),quoteId:quote[1]};
+      const receiving=target.match(/^#\/orders\/([^/]+)\/receiving$/)?.[1];
+      if(target==='#/attention') next={kind:'attention'};
+      else if(receiving) next={kind:'receiving',receiving:await client.getReceiving(decodeURIComponent(receiving))};
+      else if(quote) next={kind:'commerce',commerce:await client.getCommerce(),quoteId:quote[1]};
       else if (product) next = {kind:'products',products:await client.getProductExplorer(decodeURIComponent(product),trigger),openedAt:lookupStarted};
       else if (tracking) next = {kind:'tracking',tracking:await client.getTracking(decodeURIComponent(tracking),trigger)};
       else if (order) next = {kind:'detail', detail:await client.getOrder(decodeURIComponent(order),trigger)};
@@ -156,6 +180,35 @@ function App() {
   const guidedOrder=journey?journeys.find(j=>j.id===journey.id)!.order:undefined;
   const showGuide=journey && (route===`#/orders/${guidedOrder}${journey.id==='delivery'?'/tracking':''}`
     || (!!journey.reference && route===`#/support/requests/${journey.reference}`));
+  async function startAttentionExample(kind:'approval'|'shortage'|'verification') {
+    if(controlPending.current)return;
+    const ticket=++generation.current;controlPending.current=true;setControlBusy(true);setJourney(undefined);setNotice('');
+    window.clearTimeout(filterTimer.current);
+    try {
+      let state=await client.resetDemo();
+      if(ticket!==generation.current)return;
+      setDemo(state);setAutoRefresh(false);setMetricsNotice('');
+      filters.current={search:'',status:'all'};setSearch('');setStatus('all');
+      let target='#/attention';
+      if(kind==='approval') {
+        await client.getProductExplorer('DEMO-1042');if(ticket!==generation.current)return;
+        const saved=await client.saveQuote(state.runId,state.revision,crypto.randomUUID(),'Inbox approval example',{profile:'panel',finish:'sand',trim:'standard'},{siding:20,trim:10,fasteners:4},'pickup');
+        if(ticket!==generation.current)return;
+        if(!saved.success||!saved.quote)throw new Error('Quote setup failed');
+        const requested=await client.approvalAction(state.runId,state.revision,saved.quote.id,0,'request');
+        if(!requested.success)throw new Error('Approval setup failed');
+      } else if(kind==='shortage') {
+        await client.getTracking('DEMO-1042','scenario');target='#/orders/DEMO-1042/receiving';
+      } else {
+        await client.getOrder('DEMO-1042','scenario');if(ticket!==generation.current)return;
+        state=await client.setScenario('outage');if(ticket!==generation.current)return;
+        setDemo(state);await client.getOrder('DEMO-1042','scenario');
+      }
+      if(ticket!==generation.current)return;
+      setInboxRefresh(n=>n+1);navigate(target);
+    } catch {if(ticket===generation.current)setNotice('The inbox example could not start. Reset the demo and try again.');}
+    finally {controlPending.current=false;setControlBusy(false);}
+  }
   async function startJourney(id:JourneyId) {
     if(controlPending.current) return;
     window.clearTimeout(filterTimer.current);setMetricsNotice('');
@@ -185,7 +238,7 @@ function App() {
       <div className="brand"><span className="brand-icon"><Icon name="box"/></span><div><strong>Dealer Order Desk</strong><span>Independent demo · fictional data</span></div></div>
       <div className="header-actions"><div className="identity"><span className="avatar">{demo?.persona.role==='SupportAgent'?'DS':demo?.persona.id==='dealer-b'?'LD':'ND'}</span><div><strong>{demo?.persona.name || 'Demo session'}</strong><span>{demo?.persona.role==='SupportAgent'?'Support workspace':demo?.persona.accounts[0] || 'Starting…'}</span></div></div><ThemeToggle/></div>
     </header>
-    <nav className="nav-bar" aria-label="Main navigation"><a className={isOrders || orderId || trackingId || (productId&&!quoteMode)?'active':''} href="#/orders"><Icon name="box"/>Orders</a><a className={isCommerce||quoteMode?'active':''} href="#/quotes">Design & quote</a><a className={isScenarios?'active':''} href="#/scenarios">Explore scenarios</a><a className={isInsights?'active':''} href="#/insights">Portal insights</a>{supportReference && <span className="active"><Icon name="support"/>Support investigation</span>}<span className="nav-note">A clearer view of every order.</span></nav>
+    <nav className="nav-bar" aria-label="Main navigation"><a className={isOrders || orderId || trackingId || (productId&&!quoteMode)?'active':''} href="#/orders"><Icon name="box"/>Orders</a><a className={isAttention?'active':''} href="#/attention">Needs attention{currentInbox&&<span className="attention-count">{currentInbox.activeCount}</span>}</a><a className={isCommerce||quoteMode?'active':''} href="#/quotes">Design & quote</a><a className={isScenarios?'active':''} href="#/scenarios">Explore scenarios</a><a className={isInsights?'active':''} href="#/insights">Portal insights</a>{supportReference && <span className="active"><Icon name="support"/>Support investigation</span>}<span className="nav-note">A clearer view of every order.</span></nav>
     <main id="main-content" tabIndex={-1}>
       {startupError ? <section className="startup panel"><Icon name="warning"/><h1>We couldn’t start the application</h1><p>The website’s C# runtime could not load. Check your internet connection, then reload to try again.</p><button className="primary" onClick={()=>location.reload()}>Reload application</button><details><summary>Startup details</summary><pre>{startupError}</pre></details></section>
       : !runtime || !demo ? <section className="startup panel" role="status"><span className="spinner"/><h1>Opening your order desk</h1><p>Starting the application runtime. This may take a moment on the first visit.</p></section>
@@ -193,19 +246,22 @@ function App() {
         <PresenterTools demo={demo} runtime={runtime} readyMs={readyMs} busy={controlBusy}
           trackingOrder={view.kind==='tracking'&&view.tracking.shipment?trackingId:undefined}
           atDestination={view.kind==='tracking'&&!!view.tracking.location&&view.tracking.location.routeIndex===view.tracking.shipment!.route.length-1}
-          persona={id=>{setJourney(undefined);void change(()=>client.selectPersona(id),'#/orders',true);}}
+          persona={id=>{setJourney(undefined);void change(()=>client.selectPersona(id),isAttention||receivingId||isCommerce?activeRoute.current:'#/orders',true);}}
           orderScenario={action=>void change(()=>client.setScenario(action),action==='uncached'?'#/orders/DEMO-1044':undefined)}
           trackingScenario={action=>void change(()=>client.setTrackingScenario(decodeURIComponent(trackingId!),action),activeRoute.current)}
           reset={()=>{setMetricsNotice('');setJourney(undefined);setAutoRefresh(true);void change(()=>client.resetDemo(),'#/orders',true);}}/>
         <div className="announcement" role="status">{notice}</div>
         {!isOrders && !isInsights && <a className="back-link" href={quoteMode||isCommerce?'#/quotes':trackingId||productId?`#/orders/${trackingId||productId}`:'#/orders'}>← {quoteMode||isCommerce?'Back to Design & quote':trackingId||productId?'Back to order':'Back to orders'}</a>}
-        <div className="page-heading"><div><p className="eyebrow">{isCommerce||quoteMode?'DESIGN · QUOTE · ORDER':isOrders?'YOUR ORDER DESK':isScenarios?'CUSTOMER JOURNEYS':isInsights?'MEASURE & IMPROVE':productId?'PRODUCT VISUALIZATION':trackingId?'SHIPMENT VISIBILITY':supportReference?'DEMO SUPPORT':'ORDER DETAILS'}</p><div className="page-title"><h1>{isCommerce?'Design & quote':quoteMode?'Configure & price':isOrders?'Orders':isScenarios?'Explore scenarios':isInsights?'Portal insights':productId?'3D product explorer':trackingId?'Shipment tracking':supportReference?'Support investigation':orderId || 'Page not found'}</h1>{pageGuide&&<TalkingPoint key={`${route}:${demo.runId}`} label="this page" text={pageGuide.say}/>} {pageGuide&&<button type="button" ref={guideTrigger} className="page-guide-trigger" aria-expanded={guideOpen} aria-controls="page-guide" title="How to use this page and why it matters" onClick={()=>setGuideOpen(open=>!open)}><span className="page-guide-icon" aria-hidden="true">?</span>Page guide</button>}</div><p>{isCommerce||quoteMode?'Product choices, sample pricing and order creation in one demo workflow.':isOrders?`${demo.persona.name} · ${demo.persona.accounts.join(' / ')}`:isScenarios?'Choose a customer need and follow the working application.':isInsights?'Explore dealer experience, source reliability and the decisions they inform.':productId?`${productId} · Diamond Kote product context · simulated order`:trackingId?`${trackingId} · Fictional delivery example`:detail?.directory?`${detail.directory.purchaseOrder} · ${detail.directory.dealerName} · ${detail.directory.accountId}`:supportReference?'Trace a failed refresh to its recorded source attempt.':'Order status and shipment information'}</p></div><div className="heading-actions">{detail?.order?.orderId==='DEMO-1042' && <a className="button" href={`#/orders/${orderId}/products`}>View products in 3D</a>}{detail?.hasTrackingExample && <a className="button" href={`#/orders/${orderId}/tracking`}>Track shipment<Icon name="arrow"/></a>}{(orderId || trackingId || productId) && <button className="primary" disabled={readBusy || controlBusy} onClick={()=>void load(activeRoute.current,true,'manual')}><Icon name="refresh"/>{readBusy?'Refreshing…':trackingId?'Check location':'Refresh status'}</button>}</div></div>
+        <div className="page-heading"><div><p className="eyebrow">{isAttention?'YOUR WORK LIST':receivingId?'SHIPMENT RECEIVING':isCommerce||quoteMode?'DESIGN · QUOTE · ORDER':isOrders?'YOUR ORDER DESK':isScenarios?'CUSTOMER JOURNEYS':isInsights?'MEASURE & IMPROVE':productId?'PRODUCT VISUALIZATION':trackingId?'SHIPMENT VISIBILITY':supportReference?'DEMO SUPPORT':'ORDER DETAILS'}</p><div className="page-title"><h1>{isAttention?'Needs attention':receivingId?'Receiving report':isCommerce?'Design & quote':quoteMode?'Configure & price':isOrders?'Orders':isScenarios?'Explore scenarios':isInsights?'Portal insights':productId?'3D product explorer':trackingId?'Shipment tracking':supportReference?'Support investigation':orderId || 'Page not found'}</h1>{pageGuide&&<TalkingPoint key={`${route}:${demo.runId}`} label="this page" text={pageGuide.say}/>} {pageGuide&&<button type="button" ref={guideTrigger} className="page-guide-trigger" aria-expanded={guideOpen} aria-controls="page-guide" title="How to use this page and why it matters" onClick={()=>setGuideOpen(open=>!open)}><span className="page-guide-icon" aria-hidden="true">?</span>Page guide</button>}</div><p>{isAttention?'Review issues, approve quotes and follow receiving reports.':receivingId?`${receivingId} · Dealer-reported quantities`:isCommerce||quoteMode?'Product choices, sample pricing and order creation in one demo workflow.':isOrders?`${demo.persona.name} · ${demo.persona.accounts.join(' / ')}`:isScenarios?'Choose a customer need and follow the working application.':isInsights?'Explore dealer experience, source reliability and the decisions they inform.':productId?`${productId} · Diamond Kote product context · simulated order`:trackingId?`${trackingId} · Fictional delivery example`:detail?.directory?`${detail.directory.purchaseOrder} · ${detail.directory.dealerName} · ${detail.directory.accountId}`:supportReference?'Trace a failed refresh to its recorded source attempt.':'Order status and shipment information'}</p></div><div className="heading-actions">{detail?.order?.orderId==='DEMO-1042' && <a className="button" href={`#/orders/${orderId}/products`}>View products in 3D</a>}{detail?.hasTrackingExample && <a className="button" href={`#/orders/${orderId}/tracking`}>Track shipment<Icon name="arrow"/></a>}{(orderId || trackingId || productId) && <button className="primary" disabled={readBusy || controlBusy} onClick={()=>void load(activeRoute.current,true,'manual')}><Icon name="refresh"/>{readBusy?'Refreshing…':trackingId?'Check location':'Refresh status'}</button>}</div></div>
         {pageGuide&&<PageGuide key={`${route}:${demo.runId}`} guide={pageGuide} open={guideOpen} close={closeGuide}/>}
         {journey && showGuide && <JourneyGuide journey={journey} dismiss={()=>setJourney(undefined)}/>}
         {isInsights && metricsNotice && <p role="status">{metricsNotice}</p>}
-        {view.kind==='insights' && <InsightsView startExample={()=>void startJourney('saved')}/>}
+        {view.kind==='attention'&&(currentInbox?<AttentionView key={`${currentInbox.runId}:${demo.persona.id}`} data={currentInbox} refresh={()=>setInboxRefresh(n=>n+1)} investigate={investigate} starting={controlBusy} startExample={kind=>void startAttentionExample(kind)}/>:<p role="status">Loading attention records…</p>)}
+        {isAttention&&inboxError&&<p role="alert">{inboxError}<button onClick={()=>setInboxRefresh(n=>n+1)}>Update list</button></p>}
+        {view.kind==='receiving'&&<ReceivingView key={`${view.receiving.runId}:${demo.revision}:${receivingId}`} data={view.receiving}/>}
+        {view.kind==='insights'  && <InsightsView startExample={()=>void startJourney('saved')}/>}
         {view.kind==='scenarios' && <JourneyCards busy={controlBusy} start={id=>void startJourney(id)}/>}
-        {view.kind==='commerce'&&<CommerceView key={`${view.commerce.runId}:${view.quoteId||'list'}`} data={view.commerce} quoteId={view.quoteId}/>}
+        {view.kind==='commerce'&&<CommerceView key={`${view.commerce.runId}:${demo.revision}:${view.quoteId||'list'}`} data={view.commerce} quoteId={view.quoteId}/>}
         {isOrders&&<section className="commerce-orders-prompt"><div><strong>Planning your next project?</strong><p>Configure a product in 3D, compare sample pricing and create a simulated order.</p></div><a className="button" href="#/quotes">Start designing & quoting →</a></section>}
         {isOrders && <section className="panel orders-panel">
           <form className="filters" onSubmit={e=>e.preventDefault()}><label className="search-label">Search orders<div className="search-field"><Icon name="search"/><input type="search" placeholder="Order number or purchase order" maxLength={100} value={search} onChange={e=>filter(e.target.value,status)}/></div></label><label>Last verified status<select value={status} onChange={e=>filter(search,e.target.value)}><option value="all">All statuses</option><option>Not checked</option><option>Processing</option><option>Partially shipped</option><option>Shipped</option></select></label><button type="button" onClick={()=>filter('','all')}>Clear filters</button></form>

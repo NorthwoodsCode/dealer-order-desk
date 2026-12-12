@@ -1,8 +1,8 @@
 # Dealer Order Desk
 
-A dealer design-to-order proof of concept: configure a product in 3D, calculate fictional USD pricing, save a quote and create a simulated order. Existing order visibility, geographic delivery tracking, source-outage recovery, support diagnostics and Insights complete the customer story.
+A dealer design-to-order proof of concept: configure a product in 3D, calculate fictional USD pricing, save a quote and create a simulated order. Quote approvals, shipment receiving reports, an exception inbox, order visibility, geographic delivery tracking, source-outage recovery, support diagnostics and Insights complete the customer story.
 
-[Open the demo](https://northwoodscode.github.io/dealer-order-desk/) · [Role alignment](#alignment-with-the-customer-solutions-developer-role) · [Build and run](#build-and-run) · [Build/deployment runs](https://github.com/NorthwoodsCode/dealer-order-desk/actions/workflows/pages.yml) · [Two-minute demo guide](docs/DEMO_GUIDE.md) · [Verification record](docs/IMPLEMENTATION_STATUS.md)
+[Open the demo](https://northwoodscode.github.io/dealer-order-desk/) · [Technology stack](#technology-stack) · [Role alignment](#alignment-with-the-customer-solutions-developer-role) · [Build and run](#build-and-run) · [Build/deployment runs](https://github.com/NorthwoodsCode/dealer-order-desk/actions/workflows/pages.yml) · [Two-minute demo guide](docs/DEMO_GUIDE.md) · [Verification record](docs/IMPLEMENTATION_STATUS.md)
 
 | Real implementation | Simulated or intentionally absent |
 |---|---|
@@ -21,6 +21,37 @@ The interface uses red, near-black and white, informed by [Wausau Supply’s pub
 [Dark orders](docs/screenshots/dark-orders.png) · [Dark support investigation](docs/screenshots/dark-support-investigation.png)
 
 [Fresh order](docs/screenshots/fresh-order.png) · [Cached order](docs/screenshots/cached-order.png) · [Matching support investigation](docs/screenshots/support-investigation.png) · [Uncached outage](docs/screenshots/unavailable-order.png)
+
+## Technology stack
+
+| Area | Technology / configured version | Purpose in this project |
+|---|---|---|
+| Interface | React / React DOM **19.3.1**, TypeScript **5.9.3**, HTML and CSS | Typed customer and presenter views, responsive layouts, light/dark themes and accessible controls |
+| Business rules | C# / **.NET 10**, SDK **10.0.405** | Configuration validation, sample pricing, quote/order workflows, tracking, diagnostics and metric calculations |
+| Browser execution | .NET WebAssembly, `JSExport` and JSON interop | Executes the compiled C# services in the visitor's browser through a typed TypeScript client |
+| 3D visualization | React Three Fiber **9.8.2**, Three.js **0.187.0** | Loads the interactive product assembly on demand, with component selection, camera controls and a static fallback |
+| Geographic map | Leaflet **1.9.4**, optional OpenStreetMap tiles | Displays simulated delivery checkpoints and positions; a local SVG diagram handles unavailable tiles |
+| Frontend build | Vite **8.4.2** | Bundles the interface and lazy-loaded scenes for the `/dealer-order-desk/` deployment path |
+| Development tooling | Node.js **24.24.0**, npm, .NET `wasm-tools` | Runs setup/build scripts, restores dependencies and assembles the static Release artifact |
+| C# tests | xUnit **2.9.3**, Microsoft.NET.Test.Sdk **18.0.1** | Verifies business rules, source failures, account scope, cancellation and session integrity |
+| Browser tests | Playwright **1.66.0**, Chromium | Exercises the compiled application, responsive/touch layouts, WebGL, screenshots and live deployment checks |
+| Formatting tests | Node.js built-in `node:test` | Checks time formatting, daylight-saving transitions and freshness labels |
+| Build and hosting | GitHub Actions → GitHub Pages | Builds and tests the Release artifact, deploys the verified files and checks the published build |
+| Session state | C# in-memory storage; browser `localStorage` for appearance only | Keeps quotes, simulated orders, observations and diagnostics within one browser session; reset/reload clears business state |
+
+The browser hosts both the interface and the C# services. There is no application server, database or external business API in this deployment. JSON crosses the JavaScript/.NET interop boundary; the optional map tiles are a separate external resource.
+
+Versions come from [package.json](package.json), [.nvmrc](.nvmrc), [global.json](global.json), [the .NET target configuration](Directory.Build.props) and [the C# test project](tests/DealerOrderDesk.Core.Tests/DealerOrderDesk.Core.Tests.csproj). The SDK allows the latest installed patch within its configured feature band. See [architecture](docs/ARCHITECTURE.md) for runtime and storage details, [the code walkthrough](docs/CODE_WALKTHROUGH.md) for implementation entry points, and [the deployment workflow](.github/workflows/pages.yml) for build and release steps.
+
+## Needs attention, approvals and receiving
+
+The new **Needs attention** inbox links active source failures, stale tracking, changed arrival windows, quote approvals and reported shipment shortages to their next action. Repeated failed checks update one issue; verified recovery preserves its history. Each persona sees only its account scope.
+
+Saved quotes can request approval from a separate demo approver; order creation is blocked until that quote is approved. Shipment receiving reports compare expected and received quantities per product: 12 shipped and 10 received means two reported missing, independently of eight still unshipped. Scoped support can review and record simulated resolutions. Version checks, duplicate-request handling and retained history protect each workflow.
+
+Open **Needs attention → Try an inbox example** for repeatable approval, shortage and verification scenarios. These reset the current session. [Behavior and walkthrough](docs/EXCEPTION_INBOX.md) · [Implementation and publication status](docs/IMPLEMENTATION_STATUS.md#exception-inbox). The extension is implemented locally; the earlier public release and its evidence remain separately identified in the status record.
+
+Local verification passed **68 C# tests, six formatting tests and all 55 browser checks**, strict TypeScript and the Release build. [Results and screenshots](docs/verification/attention-browser-summary.json).
 
 ## Contextual page guides
 
@@ -154,7 +185,7 @@ Open `http://127.0.0.1:4173/dealer-order-desk/`. `setup` runs from Node built-in
 
 Lockfiles are committed. SDK patch changes that alter runtime dependencies require a deliberate lockfile update; do not bypass locked restore. The local build ID is a source-content hash; Actions uses the full commit SHA. See `build.json` in the artifact/live site and **Presenter tools → Runtime & build information**.
 
-The uncompressed static artifact is approximately 9.4 MB. The 3D scene is a separate lazy-loaded JavaScript chunk (about 942 KB uncompressed / 246 KB gzip in the local verification build); it is not fetched on the Orders page. Actual runtime readiness is measured in the presenter panel; there is no guaranteed connection/device timing. The runtime and UI load from the same deployment origin without third-party fonts, APIs or CDNs.
+The uncompressed static artifact is approximately 9.4 MB. The 3D scene is a separate lazy-loaded JavaScript chunk (about 942 KB uncompressed / 246 KB gzip in the local verification build); it is not fetched on the Orders page. Actual runtime readiness is measured in the presenter panel; there is no guaranteed connection/device timing. The application code and .NET runtime load from the same deployment origin. The optional OpenStreetMap tile background is the only third-party runtime service; a local diagram takes over when tiles are unavailable.
 
 ## Delivery and boundaries
 

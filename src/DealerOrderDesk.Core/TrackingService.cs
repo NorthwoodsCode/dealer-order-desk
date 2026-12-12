@@ -11,7 +11,7 @@ public sealed class TrackingService(ITrackingSource source, ISessionStore store,
 
     public void SetScenario(string orderId, string action)
     {
-        if (action is not ("outage" or "normal" or "advance" or "uncached"))
+        if (action is not ("outage" or "normal" or "advance" or "uncached" or "delay"))
             throw new ArgumentException("Unknown tracking scenario.");
         lock (store.Gate)
         {
@@ -23,6 +23,11 @@ public sealed class TrackingService(ITrackingSource source, ISessionStore store,
                 if (!s.TrackingAvailable) throw new ArgumentException("Restore the tracking feed before advancing.");
                 s.TrackingStartedAt ??= clock.GetUtcNow();
                 s.TrackingStepOffset++;
+            }
+            else if (action == "delay")
+            {
+                if (!s.TrackingAvailable) throw new ArgumentException("Restore tracking before changing arrival.");
+                s.ArrivalDelayMinutes += 30;
             }
             else s.TrackingAvailable = action == "normal";
             if (action == "uncached") s.TrackingSnapshots.Remove((shipment.AccountId, shipment.ShipmentId));
@@ -87,6 +92,7 @@ public sealed class TrackingService(ITrackingSource source, ISessionStore store,
                 {
                     var verified = clock.GetUtcNow();
                     s.TrackingSnapshots[key] = new(accepted, verified);
+                    InboxService.Observe(s, shipment.AccountId, orderId, "tracking", "fresh", attempted, verified, true, null, verified, accepted);
                     var observation = InsightsService.RecordCheck(s, shipment.AccountId, orderId, "tracking", trigger, "fresh", attempted,
                         verified, accepted.ReportedAt, stopwatch.Elapsed.TotalMilliseconds, null, !shipment.UnassignedLines.IsEmpty);
                     return new("fresh", shipment, accepted, verified, attempted, null, "Simulated location verified.", s.RunId, s.Revision, accepted.ReportedAt + LocationFreshness, observation);
@@ -99,6 +105,7 @@ public sealed class TrackingService(ITrackingSource source, ISessionStore store,
                 Math.Round(stopwatch.Elapsed.TotalMilliseconds, 1), failure!, useSnapshot, previous?.LastVerifiedAt,
                 s.RunId, s.Revision, summary, "tracking", shipment.ShipmentId));
             var outcome = useSnapshot ? "cached" : canFallback ? "unavailable" : failure == "invalid_tracking_data" ? "invalid_source_data" : "unexpected_error";
+            InboxService.Observe(s, shipment.AccountId, orderId, "tracking", outcome, attempted, useSnapshot ? previous!.LastVerifiedAt : null, useSnapshot, reference, clock.GetUtcNow(), useSnapshot ? previous!.Location : null);
             var failureObservation = InsightsService.RecordCheck(s, shipment.AccountId, orderId, "tracking", trigger, outcome, attempted,
                 useSnapshot ? previous!.LastVerifiedAt : null, useSnapshot ? previous!.Location.ReportedAt : null,
                 stopwatch.Elapsed.TotalMilliseconds, reference, !shipment.UnassignedLines.IsEmpty);

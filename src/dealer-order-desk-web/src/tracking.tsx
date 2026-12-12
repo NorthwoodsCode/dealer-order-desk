@@ -39,6 +39,7 @@ export function TrackingView({tracking:t,busy,autoRefresh,setAutoRefresh,investi
     <div className="tracking-refresh"><label><input type="checkbox" checked={autoRefresh} onChange={e=>setAutoRefresh(e.target.checked)}/>Auto-refresh every 15 seconds</label><span>Checks pause while this page is hidden.</span></div>
     <ShipmentMap tracking={t} saved={saved}/>
 
+    <a className="button" href={`#/orders/${s.orderId}/receiving`}>Report received quantities</a>
     <p className="session-note">Tracking is a separate simulated feed. A location update does not change order quantities or confirm delivery.</p>
   </div>;
 }

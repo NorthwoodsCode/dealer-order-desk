@@ -1,8 +1,22 @@
 # Implementation and verification status
 
-The follow-up [specification re-review](REVIEW.md) records the corrected clipboard feedback, expanded push-trigger coverage, clean setup verification, and additional browser cases. The inline talking points are recorded first; previous extension records and original gates remain below.
+The follow-up [specification re-review](REVIEW.md) records the corrected clipboard feedback, expanded push-trigger coverage, clean setup verification, and additional browser cases. The local exception inbox extension is recorded first; previous published extension records and original gates remain below.
 
 This record distinguishes the compiled application, hosted deployment, browser emulation and physical device testing.
+
+## Exception inbox
+
+Implemented locally: **Needs attention** combines observed order/tracking failures, stale locations, changed arrival windows, quote approvals and dealer-reported shortages. Items link to the relevant action and retain history. C# enforces account scope, roles, exact versions and duplicate-request handling. A separate approver decides requested quote approvals; support reviews receiving discrepancies. Twelve siding units assigned to a shipment and ten reported received produce two missing, independently of eight still unshipped. [Behavior and rehearsal guide](EXCEPTION_INBOX.md) · [Interview script](INTERVIEW_SCRIPT.md).
+
+Three fresh examples prepare approval, receiving and source-recovery demonstrations. Inbox reads use session records and local freshness evaluation; they do not perform upstream checks. Actual successful source reads resolve verification issues. Reload/reset clears the records. The extension adds no shared database, production identity, external claims/credit/order submission or Microsoft Fabric integration.
+
+Release build `local-20b445eef3ca` is in `artifacts/pages/`. Strict TypeScript, Release compilation, **68 C# cases** and **six time-formatting cases** passed. The local environment lacks the optional `wasm-tools` native optimization workload; the Release trimmed assemblies and source-generated bridge are exercised by the browser checks. The existing lazy 3D bundle size warning remains.
+
+All **55 browser cases passed**, with no failed, skipped or flaky cases, in four sequential groups against that same Release artifact (253.7 seconds combined). Seven new cases cover approval/order conversion, receiving/correction/support resolution, source deduplication and recovery, persona-specific arrival review, direct bridge permissions, responsive layouts and fresh example launchers. Two initial test setup assumptions were corrected; interrupted longer runs were replaced by complete shorter groups. [Build, test and capture record](verification/attention-browser-summary.json).
+
+Seventeen local screenshots cover workflow states plus inbox/receiving in light and dark themes at 1180×820, 768×1024 and 390×844 viewports. The layout check found no horizontal overflow or page errors. Selected desktop/tablet/phone captures were visually inspected. [Approval](screenshots/attention-approval.png) · [Receiving report](screenshots/attention-receiving-report.png) · [Dark phone inbox](screenshots/attention-dark-phone.png). These are browser checks, not physical-device or production-load evidence.
+
+**Publication:** release requested; the verified extension is being committed for the main-branch deployment workflow. The preceding public build is `0b1622115fdb82c7982d533b900293136ebfd25c`, documented below. Its 60 C#/48-browser result, public-site checks, video, deck and deployment ZIP retain their earlier provenance until refreshed release evidence is recorded. Release capture and live smoke now include approval and receiving workflows. Physical-device rehearsal remains separate.
 
 ## Inline talking points
 
@@ -137,6 +151,8 @@ Light/dark tracking, outage, support and recovery screenshots were refreshed. Th
 Single-run startup-to-Orders observations were 1,209 ms on the GitHub runner and 5,964 ms independently. These are environment-specific measurements, not performance guarantees. Each check recorded 28 WebAssembly asset responses across initial load and reload. The exact tested Pages artifact was downloaded and packaged as the ZIP below; its checksum is recorded in the [verification summary](verification/tracking-browser-summary.json). Light/dark screenshots and WebM/MP4 backups were refreshed from that run. The existing presentation is archived at its original build and does not claim to show tracking or the expanded test counts.
 
 ## Toolchain and artifacts
+
+This table records the preceding published talking-points release. The current local exception inbox build and its verification are recorded above.
 
 | Item | Observed version / location |
 |---|---|

@@ -30,7 +30,7 @@ GitHub Actions compiles the application; Pages serves the resulting files. The v
 
 ## State and access
 
-The allowlisted personas are Dealer A, Dealer B, and Support. A reference is not authorization. Dealer access to diagnostics is rejected in C#, and support is scoped to the two seeded accounts. These checks are executable behavior, **not a production security boundary**: the browser receives all fictional data and code.
+The allowlisted personas are Dealer A, Dealer B, the Northwoods approver for Dealer A, and Support. A reference is not authorization. Dealer access to diagnostics is rejected in C#, and support is scoped to the two seeded accounts. These checks are executable behavior, **not a production security boundary**: the browser receives all fictional data and code.
 
 Reset creates a new run, fixture dates and seed snapshots, returns to Dealer A, and clears diagnostics. Persona/scenario changes advance revision while preserving history. An obsolete request cannot commit snapshots or diagnostics; older same-order reads cannot overwrite newer ones. React also discards results from obsolete navigation generations and clears protected content on persona switches.
 
@@ -73,3 +73,12 @@ The [Design, quote and order extension](DESIGN_QUOTE_ORDER.md) adds `CommerceSer
 `ProductExplorerService` reuses `OrderDeskService` for accepted order results, then provides explicit catalog mappings and an independent session draft. C# validates proposed configurations and records scoped rendering/submission/feedback observations. `ProductInsights` calculates separate metrics included in the existing report and JSON export. Drafts and product records use the shared run/revision/account boundaries and clear on reset.
 
 The lightweight React product interface uses a dynamically imported React Three Fiber scene. Procedural geometry, on-demand rendering and a static SVG fallback support the presentation workflow without an external model service. The model and accepted specification consume the same C# configuration. [Full design and sources](PRODUCT_EXPLORER.md).
+
+
+## Exception inbox and action workflows
+
+`WorkflowState` in the C# session owns approval requests, versioned receiving reports, current source observations, failure episodes and arrival-review evidence. `ApprovalService` and `ReceivingService` enforce scope, roles, versions and request identity. `CommerceService.Submit` independently enforces requested approval. `InboxService` projects these records into account-scoped active/history items; it does not infer current failures from historical diagnostics or the capped analytics collections.
+
+Order/tracking services record outcomes only after their existing run, revision and sequence guards pass. Reading the inbox can recognize a passed location-freshness deadline without making a source request or recording a verification. Arrival review is bound to a displayed version and persona. Source success, approval decisions and receiving resolutions have separate completion rules.
+
+The WASM bridge exposes allowlisted workflow reads/actions and source-generated DTOs. React adds `#/attention` and `#/orders/:id/receiving`, uses the same runtime, and refreshes inbox state locally on changes and while visible. Quote approval stays on the saved-quote screen. Fresh examples drive actual service calls after an explicitly disclosed session reset. [Behavior, limits and verification](EXCEPTION_INBOX.md).
