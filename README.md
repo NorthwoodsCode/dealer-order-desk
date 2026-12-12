@@ -36,7 +36,7 @@ Open [Portal insights](https://northwoodscode.github.io/dealer-order-desk/#/insi
 
 **This demo session** measures actual interactions with simulated sources. **Fictional business example** calculates population/support/delivery metrics from inspectable example records: 60% adoption, 75% positive feedback, nine contacts per 100 orders and 80% arrival-estimate accuracy. These are fictional illustrations, not Wausau results or targets. Use the guided measurement walkthrough, feed/age filters and JSON evidence download to explain how a decision follows from the data. [Definitions, examples and walkthrough](docs/PORTAL_INSIGHTS.md).
 
-The earlier Insights release passed **47 C# tests, six time-formatting tests and 30 browser tests** passed locally and in GitHub Actions. Hosted and independent live checks also passed the metrics walkthrough. [Deployment evidence](docs/IMPLEMENTATION_STATUS.md#portal-insights-historical).
+The earlier Insights release passed **47 C# tests, six time-formatting tests and 30 browser tests** locally and in GitHub Actions. Hosted and independent live checks also passed the metrics walkthrough. [Deployment evidence](docs/IMPLEMENTATION_STATUS.md#portal-insights-historical).
 
 ## 3D product explorer
 
@@ -44,13 +44,13 @@ Open **DEMO-1042 → View products in 3D** to explore an illustrative Diamond Ko
 
 **Portal insights → 3D experience** measures rendering, time until interactive, configuration acceptance and optional helpfulness, with raw evidence and a separate fictional dataset. The interface loads 3D on demand and provides a static fallback. [Sources, walkthrough, architecture and metric definitions](docs/PRODUCT_EXPLORER.md).
 
-Published and verified: **54 C# tests, six time-formatting tests and all 39 browser tests** passed in GitHub Actions. Hosted and independent live checks completed the updated delivery map and actual 3D/configuration workflow. [Latest deployment evidence](docs/IMPLEMENTATION_STATUS.md#delivery-progress-map).
-
 ## Design, quote and order
 
-Open **Design & quote → Start a quote in 3D**. Apply a design, adjust quantities, compare sample delivery/pickup pricing and save a quote. Review its line items, then create a separate simulated Processing order. Quote counts, sample quoted value and conversion update from session records. The original sample order remains unchanged.
+Open [Design & quote](https://northwoodscode.github.io/dealer-order-desk/#/quotes) → **Start a quote in 3D**. Apply a design, adjust quantities, compare sample delivery/pickup pricing and save a quote. Review its line items, then create a separate simulated Processing order. Quote counts, sample quoted value and conversion update from session records. The original sample order remains unchanged.
 
 Prices are fictional USD examples, not Wausau or manufacturer prices. Tax, live inventory, payment and external submission are absent. Reset/reload clears quotes and newly created orders. [Worked example, role fit and verification](docs/DESIGN_QUOTE_ORDER.md).
+
+Published and verified: **60 C# tests, six formatting tests and all 42 browser tests** passed locally and in GitHub Actions. Hosted and independent public checks completed the design-to-order workflow and the existing portal scenarios. [Latest deployment evidence](docs/IMPLEMENTATION_STATUS.md#design-quote-and-order).
 
 ## Delivery tracking example
 
@@ -64,7 +64,7 @@ The **Delivery progress** panel pairs a pannable OpenStreetMap background with c
 
 ## Alignment with the Customer Solutions Developer role
 
-This independent portfolio project addresses the dealer-facing order visibility and support responsibilities in the supplied Wausau Supply Company Customer Solutions Developer posting. Its strongest evidence is working C# and React code, clear communication of uncertain order information, traceable failures, and repeatable testing and delivery. The mapping below explains the relevance of the current implementation; it does not claim that the project implements WSC's platforms or establishes every qualification for the role.
+This independent portfolio project addresses the design, quote, order, visualization and support responsibilities in the supplied Wausau Supply Company Customer Solutions Developer posting. Its strongest evidence is the working dealer workflow: a validated 3D design feeds calculated prices, a saved quote becomes a simulated order, and the same portal supports order visibility and failure recovery. C# and React code, scoped session metrics and repeatable verification support that demonstration. The mapping below explains the relevance of the current implementation; it does not claim that the project implements WSC's platforms or establishes every qualification for the role.
 
 ### Responsibilities: what is demonstrated, how, and why
 
@@ -87,7 +87,7 @@ This independent portfolio project addresses the dealer-facing order visibility 
 | Skill in the posting | Current evidence | What remains |
 |---|---|---|
 | **C#/.NET, JavaScript/TypeScript, HTML/CSS, React** | React 19 and TypeScript render the interface; actual .NET 10 services execute validation, quantities, snapshots and diagnostics through WebAssembly. | The present runtime is the browser. No ASP.NET Core server is implemented. |
-| **Optimizely or comparable B2B commerce** | A working dealer order-status scenario demonstrates relevant workflow design. | No Optimizely or other commercial B2B platform implementation is present. Identify the target product and version before studying its APIs and extension points; study alone is not hands-on experience. |
+| **Optimizely or comparable B2B commerce** | A working design-to-order scenario demonstrates configuration, calculated pricing, quote review and post-order visibility. | No Optimizely or other commercial B2B platform implementation is present. Identify the target product and version before studying its APIs and extension points; study alone is not hands-on experience. |
 | **REST/JSON APIs and SQL** | Typed DTOs and serialized JSON cross the JavaScript/.NET interop boundary. | Interop is not HTTP. The proposed ASP.NET Core REST API and EF Core/SQLite mode are unimplemented, and business data is currently held in memory. |
 | **Azure cloud services** | GitHub Actions builds the app and GitHub Pages hosts its static files. | This does not demonstrate Azure deployment, Azure identity or Azure integration services. |
 | **M3/ION, Dynamics/Power Platform, EDI, configurators and AI/LLM tools** | Failure handling and explicit data contracts provide related integration concepts. The project is AI-assisted. | Actual platform integrations and customer-facing AI are absent. The independent 3D configuration example uses fictional rules; it is not an enterprise configurator integration. AI assistance does not establish experience delivering an AI product. |
@@ -110,6 +110,8 @@ The Schofield/Wausau location preference, possible on-site attendance equivalent
 
 ### A focused interview demonstration
 
+Lead with **Design & quote → Start a quote in 3D**: configure Graphite Lap Siding with Wide demo trim, set siding quantity to 40 and choose pickup. Show the **$1,100.10 before-tax sample total**, save the quote, create its simulated order and show session conversion. Then use the existing DEMO-1042 for a separate delivery/support example:
+
 1. Open **DEMO-1042** and explain ordered, shipped and remaining quantities, plus the three timestamps.
 2. Simulate a source outage and refresh. Explain why the saved payload and last-verification time remain unchanged.
 3. Follow the generated reference into **Support investigation** and connect the dealer-facing message to the recorded failed attempt.
@@ -118,7 +120,7 @@ The Schofield/Wausau location preference, possible on-site attendance equivalent
 
 A concise introduction for the current implementation:
 
-> This dealer order-status proof of concept explores how to keep customers informed when an upstream order source is unavailable. React provides the interface, and real C# services handle validation, verified snapshots and traceable support diagnostics. The published demo runs C# through WebAssembly, with fictional source data and identities. It gives me concrete code, tests and failure scenarios to discuss in relation to customer-platform development and support.
+> This dealer portal connects product design, pricing, quotes and orders in one visible workflow. A 3D configuration feeds a calculated sample quote, which becomes a simulated order. Delivery information, support recovery and session metrics show how the portal could help dealers and Wausau teams follow what happens next. React provides the interface and C# runs the rules through WebAssembly. Prices, orders and enterprise sources are simulated; the workflow and its validation are executable.
 
 Use the project alongside examples of prior work, collaboration, prioritization and support. Be prepared to explain and modify its code, including the parts produced with AI assistance. It is supporting evidence for the role, not a prediction of a hiring outcome.
 

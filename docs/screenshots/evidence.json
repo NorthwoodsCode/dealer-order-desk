@@ -1,33 +1,33 @@
 {
-  "buildId": "220d7c741c289e520ea6d8e1f96798407cd21778",
-  "builtAt": "2026-12-11T22:51:52.277Z",
+  "buildId": "f2267ec1e9355035466494ec2cc9e5394dc8c510",
+  "builtAt": "2026-12-12T00:36:40.007Z",
   "viewport": {
     "width": 1180,
     "height": 820
   },
-  "capturedAt": "2026-12-11T22:53:53.383Z",
-  "reference": "DOD-EB7AEED0C88348E2841890A629674B9F",
-  "verified": "Dec 11, 4:53:30 PM CST",
-  "recoveredAt": "Dec 11, 4:53:31 PM CST",
-  "sourceUpdated": "Dec 11, 2:53:29 PM CST",
+  "capturedAt": "2026-12-12T00:39:10.021Z",
+  "reference": "DOD-2AFC4957ACFC42E3926CECE9AF3D9345",
+  "verified": "Dec 11, 6:38:38 PM CST",
+  "recoveredAt": "Dec 11, 6:38:39 PM CST",
+  "sourceUpdated": "Dec 11, 4:38:38 PM CST",
   "tracking": {
     "initial": "44.62,-89.83",
     "position": "44.66,-89.78",
-    "reported": "2026-12-11T22:53:32.751+00:00",
-    "verified": "2026-12-11T22:53:32.951+00:00",
-    "recovered": "2026-12-11T22:53:34.267+00:00",
-    "reference": "DOD-2795709B16F64B36AE6E4E579C203417",
-    "orderVerified": "Dec 11, 4:53:32 PM CST",
+    "reported": "2026-12-12T00:38:41.337+00:00",
+    "verified": "2026-12-12T00:38:41.537+00:00",
+    "recovered": "2026-12-12T00:38:42.871+00:00",
+    "reference": "DOD-805F906A2ADB4B87BD8594E76C7B398D",
+    "orderVerified": "Dec 11, 6:38:40 PM CST",
     "shipment": "SHIP-1042-A"
   },
   "darkTracking": {
     "initial": "44.62,-89.83",
     "position": "44.66,-89.78",
-    "reported": "2026-12-11T22:53:42.316+00:00",
-    "verified": "2026-12-11T22:53:42.516+00:00",
-    "recovered": "2026-12-11T22:53:43.817+00:00",
-    "reference": "DOD-7699729C41A743E9BD65D99F5057BE9D",
-    "orderVerified": "Dec 11, 4:53:41 PM CST",
+    "reported": "2026-12-12T00:38:51.284+00:00",
+    "verified": "2026-12-12T00:38:51.485+00:00",
+    "recovered": "2026-12-12T00:38:52.921+00:00",
+    "reference": "DOD-E7A0EC3014B14B55BF4D6E1F7C71F607",
+    "orderVerified": "Dec 11, 6:38:50 PM CST",
     "shipment": "SHIP-1042-A"
   },
   "journeys": [
@@ -37,30 +37,30 @@
     },
     {
       "scenario": "saved",
-      "reference": "DOD-1CFDBAC747D6403390708700F2703118",
+      "reference": "DOD-FD0CE4D25FA0417D94FDBD80CF521E9C",
       "result": "matching diagnostic and recovery verified"
     },
     {
       "scenario": "unavailable",
-      "reference": "DOD-63DE96E780BD4DD0B92DFDEAEECCE324",
+      "reference": "DOD-286274CCC9C94C47BC15C9A609C495A3",
       "result": "matching diagnostic and recovery verified"
     },
     {
       "scenario": "delivery",
-      "reference": "DOD-93CADA0A2C8B43D6AD414B7901AC8661",
+      "reference": "DOD-9461F65C6B304C45BCFF4899123ADCE1",
       "result": "matching diagnostic and recovery verified"
     }
   ],
   "darkJourney": {
     "scenario": "delivery",
-    "reference": "DOD-A584433279DC419DB28EBFA005E7D4BE",
+    "reference": "DOD-03944B1406F8495B817191D7FD3D746B",
     "result": "matching diagnostic and recovery verified"
   },
   "insights": {
     "session": {
       "verification": "66.7%",
       "answers": "100%",
-      "recovery": "0.6 seconds"
+      "recovery": "0.7 seconds"
     },
     "example": {
       "adoption": "60%",
@@ -90,7 +90,7 @@
       "rendering": "100%",
       "configurationAcceptance": "50%",
       "helpfulness": "100%",
-      "timeUntilInteractive": "372.6 ms"
+      "timeUntilInteractive": "411.9 ms"
     },
     "example": {
       "rendering": "90%",
@@ -106,7 +106,7 @@
       "rendering": "100%",
       "configurationAcceptance": "50%",
       "helpfulness": "100%",
-      "timeUntilInteractive": "291.1 ms"
+      "timeUntilInteractive": "294.8 ms"
     },
     "example": {
       "rendering": "90%",
@@ -115,5 +115,37 @@
       "helpfulness": "75%"
     },
     "result": "Product mapping, rejected/accepted C# drafts, order preservation and metrics verified"
+  },
+  "commerce": {
+    "quote": "QUOTE-001",
+    "order": "DEMO-3001",
+    "profile": "lap",
+    "finish": "graphite",
+    "trim": "wide",
+    "sidingQuantity": 40,
+    "subtotal": 1158,
+    "discount": 57.9,
+    "freight": 0,
+    "totalBeforeTax": 1100.1,
+    "conversion": "100%",
+    "outage": "Saved quote retained; retry created one order",
+    "originalOrder": "Preserved",
+    "pricing": "Fictional USD price book"
+  },
+  "darkCommerce": {
+    "quote": "QUOTE-001",
+    "order": "DEMO-3001",
+    "profile": "lap",
+    "finish": "graphite",
+    "trim": "wide",
+    "sidingQuantity": 40,
+    "subtotal": 1158,
+    "discount": 57.9,
+    "freight": 0,
+    "totalBeforeTax": 1100.1,
+    "conversion": "100%",
+    "outage": "Saved quote retained; retry created one order",
+    "originalOrder": "Preserved",
+    "pricing": "Fictional USD price book"
   }
 }

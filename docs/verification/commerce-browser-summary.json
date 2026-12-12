@@ -46,5 +46,59 @@
     ],
     "physicalDeviceTested": false
   },
-  "feature": "3D configuration, sample decimal pricing, quote snapshots, idempotent simulated orders, source outage recovery and scoped session conversion metrics"
+  "feature": "3D configuration, sample decimal pricing, quote snapshots, idempotent simulated orders, source outage recovery and scoped session conversion metrics",
+  "deployment": {
+    "commit": "f2267ec1e9355035466494ec2cc9e5394dc8c510",
+    "workflow": "https://github.com/NorthwoodsCode/dealer-order-desk/actions/runs/48906834280",
+    "status": "success",
+    "core": {
+      "total": "60",
+      "executed": "60",
+      "passed": "60",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "formattingPassed": 6,
+    "browser": {
+      "startTime": "2026-12-12T00:36:40.592Z",
+      "duration": 116333.20099999999,
+      "expected": 42,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "totalPassed": 108,
+    "archive": {
+      "files": 27,
+      "sha256": "adaa660876951627e6a0142b275593e842868cc3695db85b1ed2e4e5a7364017",
+      "sizeBytes": 3371508
+    },
+    "video": {
+      "codec": "h264",
+      "width": 1180,
+      "height": 820,
+      "durationSeconds": 134.2,
+      "speed": "4x slower playback",
+      "fullDecode": "Passed"
+    },
+    "publicSmoke": "commerce-independent-live-smoke.json",
+    "hostedSmoke": "commerce-actions-live-smoke.json",
+    "publicVisualCheck": "commerce-live-visual-check.json",
+    "screenshotProvenance": {
+      "commerce": "Public deployment, focused capture",
+      "standardWorkflow": "Hosted Actions artifact",
+      "deliveryProgressPanels": "Previous delivery-map local build, retained unchanged"
+    }
+  }
 }

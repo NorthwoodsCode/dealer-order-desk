@@ -14,6 +14,12 @@ Final local Release build `local-4c0b9b201095` passed strict TypeScript, compila
 
 The complete workflow was captured in both themes, including the **$1,100.10 before-tax** pickup example, retained quote during a source outage and the new order with zero shipped units. Desktop 1180×820, portrait tablet 768×1024 and phone 390×844 layouts had no page errors or horizontal overflow. [Local visual record](verification/commerce-local-visual-check.json). Browser emulation does not establish physical-tablet sign-off.
 
+[Design-to-order workflow 48906834280](https://github.com/NorthwoodsCode/dealer-order-desk/actions/runs/48906834280) built, tested and deployed commit `f2267ec1e9355035466494ec2cc9e5394dc8c510` on its first attempt. Hosted verification passed **60 C# tests, six formatting tests and all 42 browser cases**, strict TypeScript and Release compilation. The browser suite took 116.3 seconds, with no failed, skipped or flaky cases.
+
+Both [Actions live verification](verification/commerce-actions-live-smoke.json) and the [independent public-browser check](verification/commerce-independent-live-smoke.json) passed the existing order, tracking, scenario, Insights and actual WebGL workflows plus the complete pricing/quote/order example. They confirmed the expected deployed build and runtime assets with zero application errors. The [focused public capture](verification/commerce-live-visual-check.json) also passed the workflow in both themes and tablet/phone layout checks with no overflow. The commerce screenshots show this public build.
+
+The exact 27-file Pages artifact was downloaded and its refreshed ZIP verified byte for byte. The prior map artifact remains in `artifacts/delivery-map-deployed-backup.zip`. Standard screenshots and the WebM recording were refreshed from Actions; the H.264 MP4 was regenerated, slowed 4× to 134.20 seconds, and fully decoded without errors. Prior map-panel captures and the archived slide deck retain their earlier provenance. [Artifact, media and verification summary](verification/commerce-browser-summary.json).
+
 ## Delivery progress map
 
 The revised tracking view combines a real geographic background with a clear origin/destination route, compact position marker, checkpoint progress, arrival estimate and verification details. Leaflet loads only on the tracking route. Zoom, fit-route and center-on-vehicle controls support keyboard use. Light/dark desktop, portrait-tablet and phone layouts were inspected with no horizontal overflow. The simulation, road-route and proof-of-delivery boundaries remain explicit. [Behavior and provider details](TRACKING.md#delivery-progress-view).
@@ -103,15 +109,15 @@ Single-run startup-to-Orders observations were 1,209 ms on the GitHub runner and
 | React Three Fiber / Three.js | 9.8.2 / 0.187.0 |
 | Leaflet / TypeScript definitions | 1.9.4 / 1.9.21 |
 | Playwright / Chromium | 1.66.0 / 160.0.8195.19 |
-| Local application build | `local-ce4f9df23874` — 54 core, six formatting and 39 unique browser cases verified as recorded above |
-| Deployed application commit | `220d7c741c289e520ea6d8e1f96798407cd21778` |
-| Deployable static directory | `artifacts/delivery-map-deployed-pages/` — exact tested/uploaded Pages artifact downloaded from delivery-map Actions; `artifacts/pages/` retains the local build |
+| Local application build | `local-4c0b9b201095` — 60 core, six formatting and all 42 browser cases passed |
+| Deployed application commit | `f2267ec1e9355035466494ec2cc9e5394dc8c510` |
+| Deployable static directory | `artifacts/commerce-deployed-pages/` — exact tested/uploaded Pages artifact downloaded from design-to-order Actions; `artifacts/pages/` retains the local build |
 | Deployable ZIP | `artifacts/dealer-order-desk-deployed.zip` with adjacent SHA-256 file |
-| Core results | Local: `artifacts/core-tests/core.trx`; hosted: `artifacts/delivery-map-actions/verification-evidence/artifacts/core-tests/core.trx` |
-| Browser results | Local: `artifacts/delivery-map-browser-initial.json` plus corrected-case `artifacts/browser-results.json`; hosted full run: `artifacts/delivery-map-actions/verification-evidence/artifacts/browser-results.json` |
+| Core results | Local: `artifacts/core-tests/core.trx`; hosted: `artifacts/commerce-actions/verification-evidence/artifacts/core-tests/core.trx` |
+| Browser results | Local full run: `artifacts/browser-results.json`; hosted full run: `artifacts/commerce-actions/verification-evidence/artifacts/browser-results.json` |
 | Screenshots and capture provenance | `docs/screenshots/`, including `evidence.json` (light) and `dark-evidence.json` (dark) |
 | Automated recording | `artifacts/dealer-order-desk-walkthrough.webm`; local H.264 MP4 backup also prepared, slowed 4× for easier viewing |
-| Live results | `docs/verification/delivery-map-actions-live-smoke.json`, `delivery-map-independent-live-smoke.json`, `delivery-map-live-visual-check.json` and `delivery-map-browser-summary.json`; earlier records retained separately |
+| Live results | `docs/verification/commerce-actions-live-smoke.json`, `commerce-independent-live-smoke.json`, `commerce-live-visual-check.json` and `commerce-browser-summary.json`; earlier records retained separately |
 
 Local build/test environment: Linux, isolated temporary .NET/Node/browser installations, static loopback server at `/dealer-order-desk/`. Restricted-environment MSBuild process communication required running the build outside the sandbox. No such workaround is required in the GitHub-hosted Ubuntu workflow.
 

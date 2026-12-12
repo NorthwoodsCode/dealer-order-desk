@@ -1,0 +1,491 @@
+{
+  "status": "Passed",
+  "url": "https://northwoodscode.github.io/dealer-order-desk/",
+  "buildId": "f2267ec1e9355035466494ec2cc9e5394dc8c510",
+  "builtAt": "2026-12-12T00:36:40.007Z",
+  "runtime": "Connected · .NET 10.0.16",
+  "readyMs": 2863,
+  "checkedAt": "2026-12-12T00:41:57.389Z",
+  "workflow": {
+    "reference": "DOD-D2E49F623AD241ADB5C45D27CCE8389A",
+    "verified": "Dec 11, 6:41:39 PM CST",
+    "recoveredAt": "Dec 11, 6:41:40 PM CST",
+    "sourceUpdated": "Dec 11, 4:41:39 PM CST"
+  },
+  "tracking": {
+    "initial": "44.62,-89.83",
+    "position": "44.66,-89.78",
+    "reported": "2026-12-12T00:41:41.909+00:00",
+    "verified": "2026-12-12T00:41:42.11+00:00",
+    "recovered": "2026-12-12T00:41:43.35+00:00",
+    "reference": "DOD-5376BD2DD21B4085BDD9A1E27DA9A494",
+    "orderVerified": "Dec 11, 6:41:41 PM CST",
+    "shipment": "SHIP-1042-A"
+  },
+  "journeys": [
+    {
+      "scenario": "partial",
+      "result": "verified order loaded"
+    },
+    {
+      "scenario": "saved",
+      "reference": "DOD-BE033F4F6BC04059A60E63B7ED76433F",
+      "result": "matching diagnostic and recovery verified"
+    },
+    {
+      "scenario": "unavailable",
+      "reference": "DOD-20411055BCB84587B1F57820E90F7285",
+      "result": "matching diagnostic and recovery verified"
+    },
+    {
+      "scenario": "delivery",
+      "reference": "DOD-10B31A965CF04A13B8D0D1FD27A80C77",
+      "result": "matching diagnostic and recovery verified"
+    }
+  ],
+  "insights": {
+    "session": {
+      "verification": "66.7%",
+      "answers": "100%",
+      "recovery": "0.7 seconds"
+    },
+    "example": {
+      "adoption": "60%",
+      "answers": "75%",
+      "verification": "80%",
+      "arrival": "80%"
+    },
+    "result": "Live workflow, feedback, recovery and calculated fictional examples verified"
+  },
+  "products": {
+    "renderer": "WebGL frame rendered",
+    "session": {
+      "rendering": "100%",
+      "configurationAcceptance": "50%",
+      "helpfulness": "100%",
+      "timeUntilInteractive": "803 ms"
+    },
+    "example": {
+      "rendering": "90%",
+      "medianMs": 1400,
+      "configurationAcceptance": "80%",
+      "helpfulness": "75%"
+    },
+    "result": "Product mapping, rejected/accepted C# drafts, order preservation and metrics verified"
+  },
+  "commerce": {
+    "quote": "QUOTE-001",
+    "order": "DEMO-3001",
+    "profile": "lap",
+    "finish": "graphite",
+    "trim": "wide",
+    "sidingQuantity": 40,
+    "subtotal": 1158,
+    "discount": 57.9,
+    "freight": 0,
+    "totalBeforeTax": 1100.1,
+    "conversion": "100%",
+    "outage": "Saved quote retained; retry created one order",
+    "originalOrder": "Preserved",
+    "pricing": "Fictional USD price book"
+  },
+  "wasmAssets": 28,
+  "mapRequests": [
+    {
+      "url": "https://tile.openstreetmap.org/10/258/369.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/258/368.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/257/370.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/256/370.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/255/370.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/256/369.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/257/368.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/255/369.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/258/370.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/255/368.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/257/369.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/256/368.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/256/369.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/257/369.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/256/368.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/257/368.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/256/370.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/257/370.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/255/369.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/258/369.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/255/368.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/258/368.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/255/370.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/258/370.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/255/370.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/256/369.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/258/370.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/258/369.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/257/368.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/255/369.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/257/370.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/256/370.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/256/368.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/258/368.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/257/369.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/256/369.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/257/369.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/256/368.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/257/368.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/256/370.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/257/370.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/255/369.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/258/369.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/258/368.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/255/370.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/258/370.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/255/369.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/256/368.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/256/370.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/258/368.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/258/369.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/255/370.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/257/370.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/258/370.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/257/368.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/256/369.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/257/369.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/256/369.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/257/369.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/256/368.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/257/368.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/256/370.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/257/370.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/255/369.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/258/369.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/258/368.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/255/370.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/258/370.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/256/369.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/257/369.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/257/370.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/255/369.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/257/368.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/255/370.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/258/368.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/258/370.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/256/368.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/256/370.png",
+      "status": 200,
+      "type": "image/png"
+    },
+    {
+      "url": "https://tile.openstreetmap.org/10/258/369.png",
+      "status": 200,
+      "type": "image/png"
+    }
+  ],
+  "errors": []
+}

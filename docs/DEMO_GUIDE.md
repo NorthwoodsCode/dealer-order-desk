@@ -11,7 +11,7 @@ Open [Dealer Order Desk](https://northwoodscode.github.io/dealer-order-desk/) in
 
 Use **Presenter tools → Reset demo** to repeat. Source toggles alone never claim a fresh read. Reload starts a new default Dealer A session and clears references. The `Uncached outage` shortcut demonstrates DEMO-1044 without invented shipment details; it is disabled for Dealer B.
 
-Accurate description: “A React/TypeScript order-status proof of concept with real C# application services running through WebAssembly. The data, identities and upstream source are simulated. Static GitHub Pages hosting does not require an application server.”
+Accurate description: “A React/TypeScript dealer design-to-order proof of concept with real C# configuration, pricing and order services running through WebAssembly. The prices, orders, identities and upstream source are simulated. Static GitHub Pages hosting does not require an application server.”
 
 ## Actual-device checklist — Not run; candidate device required
 
@@ -33,7 +33,7 @@ Copy these files to the tablet using your normal file-transfer method and open t
 
 A local H.264 backup is also available at `artifacts/dealer-order-desk-walkthrough.mp4`. It shows the actual automated capture slowed 4×; it does not represent real-time interaction speed. It is separate from the site's download and the reproducible WebM capture command.
 
-The current walkthrough WebM/MP4 and hosted screenshots come from the tested delivery-map deployment `220d7c7`, including the geographic tracking map, 3D/configuration, session/business metrics, guided journeys and both appearances. The separate `delivery-progress*.png` and `dark-delivery-progress.png` panel screenshots show the final local build of the same revision; `node scripts/capture-delivery.mjs` refreshes those from the local release artifact, or accepts a deployed base URL. The MP4 was regenerated from the hosted recording and checked by decoding the complete 99.80-second file. This verifies the local media file; the actual-device checklist above still needs to be completed on the presentation tablet.
+The current walkthrough WebM/MP4 and standard screenshots come from the tested design-to-order deployment `f2267ec`, including calculated pricing, saved quotes, simulated orders, geographic tracking, 3D/configuration, metrics, guided journeys and both appearances. Focused `commerce-*.png` and `dark-commerce-*.png` captures show the same public deployment; `node scripts/capture-commerce.mjs` accepts a deployed base URL. The separate `delivery-progress*.png` and `dark-delivery-progress.png` panel captures retain the preceding delivery-map revision. The MP4 was regenerated from the hosted recording and checked by decoding the complete 134.20-second file. This verifies the local media file; the actual-device checklist above still needs to be completed on the presentation tablet.
 
 ### Light and dark appearance
 
