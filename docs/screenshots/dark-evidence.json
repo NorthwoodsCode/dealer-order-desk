@@ -1,33 +1,33 @@
 {
-  "buildId": "1951fe81dae070cdb0fe1efd6341a6235900bdd5",
-  "builtAt": "2026-12-12T02:35:16.870Z",
+  "buildId": "0b1622115fdb82c7982d533b900293136ebfd25c",
+  "builtAt": "2026-12-12T04:00:17.797Z",
   "viewport": {
     "width": 1180,
     "height": 820
   },
-  "capturedAt": "2026-12-12T02:37:50.485Z",
-  "reference": "DOD-CA4F84975CEA4246A1213FF3030ED088",
-  "verified": "Dec 11, 8:37:24 PM CST",
-  "recoveredAt": "Dec 11, 8:37:25 PM CST",
-  "sourceUpdated": "Dec 11, 6:37:24 PM CST",
+  "capturedAt": "2026-12-12T04:03:40.657Z",
+  "reference": "DOD-E1BFE49991FA4DCC8F51A2B7A2433AD0",
+  "verified": "Dec 11, 10:03:05 PM CST",
+  "recoveredAt": "Dec 11, 10:03:07 PM CST",
+  "sourceUpdated": "Dec 11, 8:03:05 PM CST",
   "tracking": {
     "initial": "44.62,-89.83",
     "position": "44.66,-89.78",
-    "reported": "2026-12-12T02:37:26.955+00:00",
-    "verified": "2026-12-12T02:37:27.155+00:00",
-    "recovered": "2026-12-12T02:37:28.49+00:00",
-    "reference": "DOD-AE9406C6671F4B8CBD98D44B1D0A6818",
-    "orderVerified": "Dec 11, 8:37:26 PM CST",
+    "reported": "2026-12-12T04:03:08.669+00:00",
+    "verified": "2026-12-12T04:03:08.869+00:00",
+    "recovered": "2026-12-12T04:03:10.42+00:00",
+    "reference": "DOD-A65347D6166D41F292C2FC1099F3F52E",
+    "orderVerified": "Dec 11, 10:03:08 PM CST",
     "shipment": "SHIP-1042-A"
   },
   "darkTracking": {
     "initial": "44.62,-89.83",
     "position": "44.66,-89.78",
-    "reported": "2026-12-12T02:37:26.955+00:00",
-    "verified": "2026-12-12T02:37:27.155+00:00",
-    "recovered": "2026-12-12T02:37:28.49+00:00",
-    "reference": "DOD-AE9406C6671F4B8CBD98D44B1D0A6818",
-    "orderVerified": "Dec 11, 8:37:26 PM CST",
+    "reported": "2026-12-12T04:03:08.669+00:00",
+    "verified": "2026-12-12T04:03:08.869+00:00",
+    "recovered": "2026-12-12T04:03:10.42+00:00",
+    "reference": "DOD-A65347D6166D41F292C2FC1099F3F52E",
+    "orderVerified": "Dec 11, 10:03:08 PM CST",
     "shipment": "SHIP-1042-A"
   },
   "journeys": [
@@ -37,30 +37,30 @@
     },
     {
       "scenario": "saved",
-      "reference": "DOD-8D8287F3CCF84E5B9DDAE53B8C1821C6",
+      "reference": "DOD-3F8073E3FD134018B55209B1DAECEB34",
       "result": "matching diagnostic and recovery verified"
     },
     {
       "scenario": "unavailable",
-      "reference": "DOD-05B099AC88734A23B875C2ED0EC6A791",
+      "reference": "DOD-76E198595A564785A0FC0D643001D0A4",
       "result": "matching diagnostic and recovery verified"
     },
     {
       "scenario": "delivery",
-      "reference": "DOD-AEEC660D10044B7FBEA8F26455E54698",
+      "reference": "DOD-6D46A29E7C1A4105B08FF60B522A0E38",
       "result": "matching diagnostic and recovery verified"
     }
   ],
   "darkJourney": {
     "scenario": "delivery",
-    "reference": "DOD-06E5224583C54EF48473A20B99B7BA25",
+    "reference": "DOD-16A74FF89AB046268652E40C48EAEF3C",
     "result": "matching diagnostic and recovery verified"
   },
   "insights": {
     "session": {
       "verification": "66.7%",
       "answers": "100%",
-      "recovery": "0.6 seconds"
+      "recovery": "0.8 seconds"
     },
     "example": {
       "adoption": "60%",
@@ -74,7 +74,7 @@
     "session": {
       "verification": "66.7%",
       "answers": "100%",
-      "recovery": "0.6 seconds"
+      "recovery": "0.7 seconds"
     },
     "example": {
       "adoption": "60%",
@@ -90,7 +90,7 @@
       "rendering": "100%",
       "configurationAcceptance": "50%",
       "helpfulness": "100%",
-      "timeUntilInteractive": "379.6 ms"
+      "timeUntilInteractive": "484.5 ms"
     },
     "example": {
       "rendering": "90%",
@@ -106,7 +106,7 @@
       "rendering": "100%",
       "configurationAcceptance": "50%",
       "helpfulness": "100%",
-      "timeUntilInteractive": "293.4 ms"
+      "timeUntilInteractive": "322.3 ms"
     },
     "example": {
       "rendering": "90%",
@@ -225,5 +225,15 @@
         "overflow": false
       }
     ]
+  },
+  "talkingPoints": {
+    "hover": true,
+    "pricing": {
+      "total": 1024.1,
+      "decrease": 76
+    },
+    "sessionAdoption": "Not measured",
+    "exampleAdoption": "60%",
+    "shipmentContext": true
   }
 }

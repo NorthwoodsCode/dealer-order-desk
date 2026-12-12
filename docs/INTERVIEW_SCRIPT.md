@@ -1,6 +1,6 @@
 **Dealer Order Desk — interview demonstration script**
 
-[Open the demo](https://northwoodscode.github.io/dealer-order-desk/#/quotes). Prepared against published application build `1951fe81dae070cdb0fe1efd6341a6235900bdd5`.
+[Open the demo](https://northwoodscode.github.io/dealer-order-desk/#/quotes). Prepared against published application build `0b1622115fdb82c7982d533b900293136ebfd25c`.
 
 Key speaking lines also appear directly in the demo: hover over **Talking point** beside a page title or the speech-bubble icon beside a section heading. Keyboard focus and touch are supported. Pricing and metric cues follow the current displayed values and data source.
 
@@ -162,7 +162,7 @@ Use the same initial reset and Design & quote starting point. Skip delivery and 
 
 **“How did you verify it?”**
 
-> “The published build passed 60 C# tests, six formatting tests and 45 browser tests, followed by public-site workflow checks. Those cover the demonstrated behavior. The actual interview device needs its own rehearsal.”
+> “The published build passed 60 C# tests, six formatting tests and 48 browser tests, followed by public-site workflow checks. Those cover the demonstrated behavior. The actual interview device needs its own rehearsal.”
 
 **“Did you use AI?”**
 

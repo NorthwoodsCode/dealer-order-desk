@@ -56,7 +56,7 @@ Open [Design & quote](https://northwoodscode.github.io/dealer-order-desk/#/quote
 
 Prices are fictional USD examples, not Wausau or manufacturer prices. Tax, live inventory, payment and external submission are absent. Reset/reload clears quotes and newly created orders. [Worked example, role fit and verification](docs/DESIGN_QUOTE_ORDER.md).
 
-Published and verified: **60 C# tests, six formatting tests and all 45 browser tests** passed in GitHub Actions. Hosted and independent public checks completed the design-to-order workflow, presentation shortcuts, contextual page guides and existing portal scenarios. [Latest deployment evidence](docs/IMPLEMENTATION_STATUS.md#contextual-page-guides).
+Published and verified: **60 C# tests, six formatting tests and all 48 browser tests** passed in GitHub Actions. Hosted and independent public checks completed the design-to-order workflow, presentation shortcuts, contextual page guides, inline talking points and existing portal scenarios. [Latest deployment evidence](docs/IMPLEMENTATION_STATUS.md#inline-talking-points).
 
 ## Delivery tracking example
 

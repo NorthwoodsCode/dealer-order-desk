@@ -12,6 +12,12 @@ Hover or keyboard focus reveals a cue; click/tap pins it. Escape, a second click
 
 Local verification passed strict TypeScript, Release compilation and nine affected browser cases. Visual capture exposed a tablet auto-scroll dismissal issue, which was corrected. Final build `local-05765754e680` passed all three targeted hint cases, including touch/scrolling and print, plus twelve pricing/metrics layout combinations across both themes and desktop/tablet/phone sizes with no overflow or page errors. [Browser record](verification/talking-points-local-browser.json) · [Visual record](verification/talking-points-local-visual.json).
 
+[Workflow 48928111748](https://github.com/NorthwoodsCode/dealer-order-desk/actions/runs/48928111748) built and deployed `0b1622115fdb82c7982d533b900293136ebfd25c` on its first attempt. Hosted verification passed **60 C# tests, six formatting tests and all 48 browser tests**, strict TypeScript and Release compilation. The browser suite took 154.5 seconds, with no failed, skipped or flaky cases.
+
+Both [Actions live verification](verification/talking-points-actions-live-smoke.json) and the [independent public-site check](verification/talking-points-independent-live-smoke.json) passed existing workflows and the new cues. The [public visual check](verification/talking-points-live-visual-check.json) passed twelve pricing/metrics combinations across both themes and desktop/tablet/phone widths, without page errors or horizontal overflow. [Price cue in the live demo](screenshots/talking-point-pricing.png).
+
+The 27-file published artifact and refreshed ZIP were verified byte for byte. The preceding artifact remains in `artifacts/page-guide-deployed-backup.zip`. Standard screenshots and the WebM were refreshed from Actions; focused talking-point screenshots show the public build. The refreshed H.264 backup is 190.44 seconds at 4× slower playback and decoded fully without errors. Dedicated page-guide crops, commerce responsive/camera/print captures, map-panel images and the slide deck retain their prior provenance. [Complete verification and media record](verification/talking-points-browser-summary.json).
+
 ## Contextual page guides
 
 **? Page guide** beside each page title explains who the page helps, how to use it, potential value for Wausau and a concrete example. Eleven contexts cover orders, design/quote workspace, configuration/pricing, saved quotes, existing and newly created order details, products, tracking, support, scenarios and Insights. Optional interview talking points and shared demo-control guidance remain inside the disclosure. [Complete presenter reference](PAGE_HIGHLIGHTS.md).
@@ -141,15 +147,15 @@ Single-run startup-to-Orders observations were 1,209 ms on the GitHub runner and
 | React Three Fiber / Three.js | 9.8.2 / 0.187.0 |
 | Leaflet / TypeScript definitions | 1.9.4 / 1.9.21 |
 | Playwright / Chromium | 1.66.0 / 160.0.8195.19 |
-| Local application build | `local-80374d5dad05` — strict TypeScript, compilation and all six affected browser cases passed |
-| Deployed application commit | `1951fe81dae070cdb0fe1efd6341a6235900bdd5` |
-| Deployable static directory | `artifacts/page-guide-deployed-pages/` — exact tested/uploaded Pages artifact; `artifacts/pages/` retains the local build |
+| Local application build | `local-05765754e680` — strict TypeScript, compilation and three final targeted hint cases passed; nine affected cases passed before the scrolling refinement |
+| Deployed application commit | `0b1622115fdb82c7982d533b900293136ebfd25c` |
+| Deployable static directory | `artifacts/talking-points-deployed-pages/` — exact tested/uploaded Pages artifact; `artifacts/pages/` retains the local build |
 | Deployable ZIP | `artifacts/dealer-order-desk-deployed.zip` with adjacent SHA-256 file |
-| Core results | Hosted: `artifacts/page-guide-actions/verification-evidence/artifacts/core-tests/core.trx` |
-| Browser results | Local focused run: `artifacts/browser-results.json`; hosted full run: `artifacts/page-guide-actions/verification-evidence/artifacts/browser-results.json` |
+| Core results | Hosted: `artifacts/talking-points-actions/verification-evidence/artifacts/core-tests/core.trx` |
+| Browser results | Local focused run: `artifacts/browser-results.json`; hosted full run: `artifacts/talking-points-actions/verification-evidence/artifacts/browser-results.json` |
 | Screenshots and capture provenance | `docs/screenshots/`, including `evidence.json` (light) and `dark-evidence.json` (dark) |
 | Automated recording | `artifacts/dealer-order-desk-walkthrough.webm`; local H.264 MP4 backup also prepared, slowed 4× for easier viewing |
-| Live results | `docs/verification/page-guide-actions-live-smoke.json`, `page-guide-independent-live-smoke.json`, `page-guide-live-visual-check.json` and `page-guide-browser-summary.json`; earlier records retained separately |
+| Live results | `docs/verification/talking-points-actions-live-smoke.json`, `talking-points-independent-live-smoke.json`, `talking-points-live-visual-check.json` and `talking-points-browser-summary.json`; earlier records retained separately |
 
 Local build/test environment: Linux, isolated temporary .NET/Node/browser installations, static loopback server at `/dealer-order-desk/`. Restricted-environment MSBuild process communication required running the build outside the sandbox. No such workaround is required in the GitHub-hosted Ubuntu workflow.
 

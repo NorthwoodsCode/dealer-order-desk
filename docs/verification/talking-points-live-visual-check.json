@@ -1,0 +1,103 @@
+{
+  "url": "https://northwoodscode.github.io/dealer-order-desk/",
+  "buildId": "0b1622115fdb82c7982d533b900293136ebfd25c",
+  "builtAt": "2026-12-12T04:00:17.797Z",
+  "checkedAt": "2026-12-12T04:06:24.716Z",
+  "workflow": {
+    "hover": true,
+    "pricing": {
+      "total": 1024.1,
+      "decrease": 76
+    },
+    "sessionAdoption": "Not measured",
+    "exampleAdoption": "60%",
+    "shipmentContext": true
+  },
+  "layouts": [
+    {
+      "part": "pricing",
+      "theme": "light",
+      "width": 1180,
+      "height": 820,
+      "overflow": false
+    },
+    {
+      "part": "metrics",
+      "theme": "light",
+      "width": 1180,
+      "height": 820,
+      "overflow": false
+    },
+    {
+      "part": "pricing",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "overflow": false
+    },
+    {
+      "part": "metrics",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "overflow": false
+    },
+    {
+      "part": "pricing",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    },
+    {
+      "part": "metrics",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    },
+    {
+      "part": "pricing",
+      "theme": "dark",
+      "width": 1180,
+      "height": 820,
+      "overflow": false
+    },
+    {
+      "part": "metrics",
+      "theme": "dark",
+      "width": 1180,
+      "height": 820,
+      "overflow": false
+    },
+    {
+      "part": "pricing",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "overflow": false
+    },
+    {
+      "part": "metrics",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "overflow": false
+    },
+    {
+      "part": "pricing",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    },
+    {
+      "part": "metrics",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    }
+  ],
+  "errors": []
+}
