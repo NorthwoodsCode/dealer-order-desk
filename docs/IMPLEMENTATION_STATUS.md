@@ -1,8 +1,16 @@
 # Implementation and verification status
 
-The follow-up [specification re-review](REVIEW.md) records the corrected clipboard feedback, expanded push-trigger coverage, clean setup verification, and additional browser cases. The contextual page guides are recorded first; previous extension records and original gates remain below.
+The follow-up [specification re-review](REVIEW.md) records the corrected clipboard feedback, expanded push-trigger coverage, clean setup verification, and additional browser cases. The inline talking points are recorded first; previous extension records and original gates remain below.
 
 This record distinguishes the compiled application, hosted deployment, browser emulation and physical device testing.
+
+## Inline talking points
+
+Short spoken cues now appear beside page titles and the headings for product preview, configuration, pricing, quote activity/review, order freshness and quantities, feedback, support evidence, shipment contents/arrival, delivery progress and each metric. The existing page guide retains its longer explanation. [Full rehearsal script](INTERVIEW_SCRIPT.md).
+
+Hover or keyboard focus reveals a cue; click/tap pins it. Escape, a second click/tap, outside interaction or page navigation dismisses it. Only one cue is shown at a time. The text can be hovered without disappearing, and the overlay stays inside the viewport, above its trigger when space permits. Scrolling keeps it aligned while the trigger is visible; moving the trigger out of view dismisses it. Printed quotes exclude the hints. Pricing narration follows the current total and previous-price comparison; metric narration distinguishes measured session activity, unavailable measurements and fictional examples.
+
+Local verification passed strict TypeScript, Release compilation and nine affected browser cases. Visual capture exposed a tablet auto-scroll dismissal issue, which was corrected. Final build `local-05765754e680` passed all three targeted hint cases, including touch/scrolling and print, plus twelve pricing/metrics layout combinations across both themes and desktop/tablet/phone sizes with no overflow or page errors. [Browser record](verification/talking-points-local-browser.json) · [Visual record](verification/talking-points-local-visual.json).
 
 ## Contextual page guides
 

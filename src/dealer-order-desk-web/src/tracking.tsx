@@ -2,6 +2,7 @@ import type {Tracking} from './client';
 import {CopyReference,Icon,time} from './views';
 import {age,arrivalWindow} from './time';
 import {ShipmentMap} from './shipment-map';
+import {TalkingPoint,talkingPoints} from './talking-point';
 
 export function TrackingView({tracking:t,busy,autoRefresh,setAutoRefresh,investigate}:{
   tracking:Tracking;busy:boolean;autoRefresh:boolean;setAutoRefresh:(value:boolean)=>void;
@@ -20,12 +21,12 @@ export function TrackingView({tracking:t,busy,autoRefresh,setAutoRefresh,investi
     </section>
     {t.supportReference && <section className="panel tracking-reference"><CopyReference reference={t.supportReference} key={t.supportReference}/><button disabled={busy} onClick={()=>investigate(t.supportReference!)}><Icon name="support"/>Investigate as demo support</button></section>}
     <div className="shipment-overview">
-      <section className="panel shipment-summary"><div className="section-heading"><div><h2>On this shipment</h2><p>{s.shipmentId} · {s.vehicleLabel}</p></div></div>
+      <section className="panel shipment-summary"><div className="section-heading"><div><div className="talking-point-heading"><h2>On this shipment</h2><TalkingPoint compact label="shipment contents" text={talkingPoints.shipment}/></div><p>{s.shipmentId} · {s.vehicleLabel}</p></div></div>
         <ul>{s.lines.map(l=><li key={l.sku}><strong>{l.quantity}</strong><span>{l.description}</span></li>)}</ul>
         {s.unassignedLines.length>0 && <div className="unassigned-lines"><strong>Still unshipped · Not on this vehicle</strong>{s.unassignedLines.map(l=><p key={l.sku}>{l.quantity} {l.description.toLowerCase()}{l.quantity===1?'':'s'} remain unshipped. No vehicle location or arrival estimate is assigned to them.</p>)}</div>}
         <details className="product-codes"><summary>Product codes</summary><ul>{s.lines.map(l=><li key={l.sku}><span>{l.description}</span><span>{l.sku}</span></li>)}</ul></details>
       </section>
-      <section className="panel tracking-facts"><div className="section-heading"><h2>Location & arrival</h2></div><dl>
+      <section className="panel tracking-facts"><div className="section-heading"><div className="talking-point-heading"><h2>Location & arrival</h2><TalkingPoint compact label="arrival estimates" text={talkingPoints.arrival}/></div></div><dl>
         <div><dt>{saved?'Saved simulated arrival window':'Simulated arrival window'}</dt><dd data-testid="arrival-window" data-start={p?.arrivalWindowStart} data-end={p?.arrivalWindowEnd}>{p?arrivalWindow(p.arrivalWindowStart,p.arrivalWindowEnd):'Unavailable'}</dd><span>Illustrative estimate, not a delivery commitment.</span>{p && Date.now()>Date.parse(p.arrivalWindowEnd) && <span className="expired-window">This window has passed. Check location for an update.</span>}</div>
         <div><dt>Location last verified</dt><dd data-testid="location-verified" data-timestamp={t.lastVerifiedAt || undefined}>{time(t.lastVerifiedAt)}</dd>{t.lastVerifiedAt && <span>{age(t.lastVerifiedAt)}</span>}</div>
       </dl><details className="timing-details"><summary>Location timing & coordinates</summary><dl>

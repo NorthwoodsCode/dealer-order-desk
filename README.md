@@ -24,6 +24,8 @@ The interface uses red, near-black and white, informed by [Wausau Supply’s pub
 
 ## Contextual page guides
 
+Hover over **Talking point** beside a page title or a speech-bubble icon beside a section heading to reveal a short line from the interview script. Keyboard focus also reveals it; tap/click pins it, and Escape, another tap or an outside click dismisses it. Pricing cues follow the displayed amount, and metric cues follow the selected data source. Hints stay out of printed quotes.
+
 Choose **? Page guide** beside a page title for its audience, usage steps, potential Wausau value and a worked example. An optional interview talking point keeps the explanation close to the live feature. Guidance follows the current page, including saved quotes and newly created orders, and stays out of printed quotes. [Full presenter reference](docs/PAGE_HIGHLIGHTS.md).
 
 ## Guided customer journeys

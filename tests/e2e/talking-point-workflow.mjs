@@ -1,0 +1,42 @@
+import {expect} from '@playwright/test';
+
+export async function talkingPointWorkflow(page,capture=async()=>{}) {
+  const tip=page.locator('.talking-point-tooltip');
+  await page.getByRole('link',{name:'Design & quote',exact:true}).click();
+  await page.getByRole('link',{name:'Start a quote in 3D',exact:false}).click();
+  await expect(page.getByTestId('preview-render-state')).toHaveText('Interactive 3D',{timeout:15000});
+  await page.getByRole('button',{name:'Load showroom example',exact:true}).click();
+  await expect(page.getByTestId('quote-total')).toHaveText('$1,100.10');
+  await page.getByRole('button',{name:'Talking point for product preview',exact:true}).hover();
+  await expect(tip).toContainText('custom illustration and approximate colors');
+  await capture('talking-point-3d');
+  await page.keyboard.press('Escape');
+  await page.getByRole('button',{name:'Choose White color',exact:true}).click();
+  await page.getByRole('button',{name:'Apply design & update price',exact:true}).click();
+  await expect(page.getByTestId('quote-total')).toHaveText('$1,024.10');
+  const pricing=page.getByRole('button',{name:'Talking point for sample pricing',exact:true});
+  await pricing.hover();await expect(tip).toContainText('$1,024.10 before tax');
+  await expect(tip).toContainText('$76.00 less');
+  const anchor=await pricing.boundingBox(),box=await tip.boundingBox();
+  expect(box.y+box.height).toBeLessThanOrEqual(anchor.y);
+  await capture('talking-point-pricing');await page.keyboard.press('Escape');
+  await expect(page.getByRole('textbox',{name:'Project name',exact:true})).toHaveValue('Showroom refresh');
+  await expect(page.getByTestId('quote-total')).toHaveText('$1,024.10');
+  await page.getByRole('link',{name:'Portal insights',exact:true}).click();
+  await expect(page.getByTestId('value-adoption')).toHaveText('Not measured');
+  const adoption=page.getByTestId('metric-adoption').getByRole('button');
+  await adoption.hover();await expect(tip).toContainText('does not yet supply the records');
+  await page.keyboard.press('Escape');
+  await page.getByRole('button',{name:'Fictional business example',exact:true}).click();
+  await expect(page.getByTestId('value-adoption')).toHaveText('60%');
+  await adoption.hover();await expect(tip).toContainText('12 active dealers out of 20 eligible dealers gives 60% adoption');
+  await capture('talking-point-metric');await page.keyboard.press('Escape');
+  await page.evaluate(()=>{location.hash='#/orders/DEMO-1042/tracking';});
+  const shipment=page.getByRole('button',{name:'Talking point for shipment contents',exact:true});
+  await shipment.hover();await expect(tip).toContainText('Items still waiting to ship');
+  await page.keyboard.press('Escape');
+  await page.getByRole('button',{name:'Talking point for delivery progress',exact:true}).hover();
+  await expect(tip).toContainText('reaching the endpoint does not confirm delivery');
+  await capture('talking-point-delivery');await page.keyboard.press('Escape');
+  return {hover:true,pricing:{total:1024.1,decrease:76},sessionAdoption:'Not measured',exampleAdoption:'60%',shipmentContext:true};
+}

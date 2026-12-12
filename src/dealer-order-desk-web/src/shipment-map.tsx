@@ -5,6 +5,7 @@ import {age,arrivalWindow} from './time';
 import {time} from './views';
 import 'leaflet/dist/leaflet.css';
 import './shipment-map.css';
+import {TalkingPoint,talkingPoints} from './talking-point';
 
 type MapControls={fit:()=>void;locate:()=>void;zoom:(delta:number)=>void};
 type MapState='loading'|'ready'|'unavailable';
@@ -92,7 +93,7 @@ export function ShipmentMap({tracking:t,saved}:{tracking:Tracking;saved:boolean}
   const progress=p?Math.round(p.routeIndex/Math.max(1,s.route.length-1)*100):null;
   const currentLabel=!p?'Awaiting location':complete?'At route endpoint':p.routeIndex===0?'At dispatch':'In simulated transit';
   return <section className={`panel tracking-map-panel shipment-route ${saved?'has-saved-position':''}`} aria-labelledby="shipment-route-heading">
-    <div className="section-heading"><div><p className="eyebrow">SHIPMENT {s.shipmentId}</p><h2 id="shipment-route-heading">Delivery progress</h2><p>{s.originLabel} <span aria-hidden="true">→</span> {s.destinationLabel}</p></div>
+    <div className="section-heading"><div><p className="eyebrow">SHIPMENT {s.shipmentId}</p><div className="talking-point-heading"><h2 id="shipment-route-heading">Delivery progress</h2><TalkingPoint compact label="delivery progress" text={talkingPoints.map}/></div><p>{s.originLabel} <span aria-hidden="true">→</span> {s.destinationLabel}</p></div>
       <span className={`badge ${saved||!p?'partial':'shipped'}`}><span className="dot"/>{p?saved?'Last verified position':'Position verified':'Location unavailable'}</span></div>
     <div className="route-workspace">
       <div className="route-map-column">

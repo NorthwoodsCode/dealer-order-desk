@@ -1,0 +1,16 @@
+button.talking-point-trigger{min-height:44px;min-width:44px;padding:8px 10px;gap:7px;border-color:transparent;background:transparent;color:var(--accent);font-size:12px;font-weight:600;flex-shrink:0;letter-spacing:normal}
+button.talking-point-trigger:hover,button.talking-point-trigger[aria-expanded=true]{border-color:var(--border);background:var(--hover)}
+button.talking-point-trigger.is-compact{padding:8px}
+.talking-point-heading{display:flex;align-items:center;gap:8px;min-width:0}
+.talking-point-heading>h2{flex:1;min-width:0}
+.talking-point-heading>.eyebrow{margin-bottom:0}
+.talking-point-section-label{margin:20px 0 8px}
+.talking-point-section-label h2{font-size:16px}
+.metric-card .talking-point-heading{width:100%;align-items:flex-start}
+.metric-card .talking-point-heading h2{min-height:0;margin-bottom:12px}
+.talking-point-tooltip{position:fixed;z-index:10000;width:350px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:9px;padding:16px 18px;box-shadow:0 8px 30px #0003;text-align:left;cursor:auto}
+.talking-point-label{display:block;font-size:10px;font-weight:750;letter-spacing:1.2px;color:var(--accent);margin-bottom:8px}
+.talking-point-tooltip p{color:var(--ink);font-size:14px;line-height:1.65;margin:0}
+.talking-point-tooltip small{display:block;font-size:10px;line-height:1.5;color:var(--muted);margin-top:12px}
+@media(max-width:600px){.page-title .talking-point-trigger{padding-inline:7px}.talking-point-tooltip{padding:14px 16px}.product-stage-heading .talking-point-heading{flex:1}.product-stage-heading .talking-point-heading .eyebrow{font-size:9px}}
+@media print{.talking-point-trigger,.talking-point-tooltip,.talking-point-section-label{display:none!important}}

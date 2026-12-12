@@ -1,0 +1,24 @@
+{
+  "initialBuild": "local-833bfcf1fdcb",
+  "initialAffectedBrowserCases": {
+    "startTime": "2026-12-12T03:37:14.721Z",
+    "duration": 41737.301,
+    "expected": 9,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "finalBuild": {
+    "buildId": "local-05765754e680",
+    "builtAt": "2026-12-12T03:55:24.800Z"
+  },
+  "finalTalkingPointCases": {
+    "startTime": "2026-12-12T03:56:33.248Z",
+    "duration": 12783.444,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "visualFinding": "Tablet capture found a hint closing on automatic scroll. Corrected overlays to follow visible anchors; final targeted tests and all 12 responsive theme/section captures passed."
+}

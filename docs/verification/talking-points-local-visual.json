@@ -1,0 +1,103 @@
+{
+  "url": "http://127.0.0.1:34919/dealer-order-desk/",
+  "buildId": "local-05765754e680",
+  "builtAt": "2026-12-12T03:55:24.800Z",
+  "checkedAt": "2026-12-12T03:57:53.521Z",
+  "workflow": {
+    "hover": true,
+    "pricing": {
+      "total": 1024.1,
+      "decrease": 76
+    },
+    "sessionAdoption": "Not measured",
+    "exampleAdoption": "60%",
+    "shipmentContext": true
+  },
+  "layouts": [
+    {
+      "part": "pricing",
+      "theme": "light",
+      "width": 1180,
+      "height": 820,
+      "overflow": false
+    },
+    {
+      "part": "metrics",
+      "theme": "light",
+      "width": 1180,
+      "height": 820,
+      "overflow": false
+    },
+    {
+      "part": "pricing",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "overflow": false
+    },
+    {
+      "part": "metrics",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "overflow": false
+    },
+    {
+      "part": "pricing",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    },
+    {
+      "part": "metrics",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    },
+    {
+      "part": "pricing",
+      "theme": "dark",
+      "width": 1180,
+      "height": 820,
+      "overflow": false
+    },
+    {
+      "part": "metrics",
+      "theme": "dark",
+      "width": 1180,
+      "height": 820,
+      "overflow": false
+    },
+    {
+      "part": "pricing",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "overflow": false
+    },
+    {
+      "part": "metrics",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "overflow": false
+    },
+    {
+      "part": "pricing",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    },
+    {
+      "part": "metrics",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    }
+  ],
+  "errors": []
+}

@@ -1,3 +1,4 @@
+import {talkingPointWorkflow} from '../tests/e2e/talking-point-workflow.mjs';
 import {pageGuideWorkflow} from '../tests/e2e/page-guide-workflow.mjs';
 import {chromium,expect} from '@playwright/test';
 import {mkdirSync,writeFileSync,readFileSync} from 'node:fs';
@@ -59,10 +60,11 @@ try {
   await page.getByRole('button',{name:'Dark theme',exact:true}).click();
   const darkShowroom=await showroomExample(page,name=>capture(`dark-${name}`));
   const pageGuide=await pageGuideWorkflow(page,capture);
+  const talkingPoints=await talkingPointWorkflow(page,capture);
   const video=page.video();
   await context.close();
   await video.saveAs(path.join(root,'artifacts/dealer-order-desk-walkthrough.webm'));
-  const evidence={...JSON.parse(readFileSync(path.join(pages,'build.json'),'utf8')),viewport:{width:1180,height:820},capturedAt:new Date().toISOString(),...workflow,tracking,darkTracking,journeys,darkJourney,insights,darkInsights,products,darkProducts,commerce,darkCommerce,showroom,darkShowroom,pageGuide};
+  const evidence={...JSON.parse(readFileSync(path.join(pages,'build.json'),'utf8')),viewport:{width:1180,height:820},capturedAt:new Date().toISOString(),...workflow,tracking,darkTracking,journeys,darkJourney,insights,darkInsights,products,darkProducts,commerce,darkCommerce,showroom,darkShowroom,pageGuide,talkingPoints};
   writeFileSync(path.join(dir,'evidence.json'),JSON.stringify(evidence,null,2));
   writeFileSync(path.join(dir,'dark-evidence.json'),JSON.stringify({...evidence,...darkWorkflow,tracking:darkTracking},null,2));
   console.log(JSON.stringify(evidence,null,2));

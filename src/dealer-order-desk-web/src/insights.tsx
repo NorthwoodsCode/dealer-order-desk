@@ -1,4 +1,5 @@
 import {useEffect,useState} from 'react';
+import {TalkingPoint,talkingPoints} from './talking-point';
 import {client,type Detail,type InsightMetric,type InsightsReport} from './client';
 import {time} from './time';
 
@@ -70,7 +71,8 @@ export function InsightsView({startExample}:{startExample:()=>void}){
 
 function MetricCard({metric:m,source}:{metric:InsightMetric;source:string}){
   const def=definitions[m.id];
-  return <article className="panel metric-card" data-testid={`metric-${m.id}`}><span className="eyebrow">{source==='session'?'THIS SESSION':'FICTIONAL WEEK'}</span><h2>{def.title}</h2><strong className="metric-value" data-testid={`value-${m.id}`}>{value(m)}</strong><p className="metric-sample">{m.denominator!==null?(m.numerator!==null?`${m.numerator} / ${m.denominator} records`:`${m.denominator} measured observations`):'No sample available'}</p>{m.unit==='%'&&m.value!==null&&<meter aria-label={`${def.title} percentage`} min={0} max={100} value={m.value}>{value(m)}</meter>}<p>{def.value}</p><details><summary>Calculation, example & next action</summary><dl><dt>Calculation</dt><dd>{def.formula}</dd><dt>What these numbers include</dt><dd>{m.detail}</dd><dt>Illustrative example</dt><dd>{def.example}</dd><dt>How Wausau could use it</dt><dd>{def.action}</dd></dl></details></article>;
+  const speech=m.value===null?`${def.value} This data source does not yet supply the records needed to measure it.`:m.id==='adoption'&&source==='example'?`In this fictional example, ${m.numerator} active dealers out of ${m.denominator} eligible dealers gives ${value(m)} adoption. That would prompt an onboarding conversation.`:`${def.value} ${source==='example'?'These figures come from the fictional example, not Wausau results.':'These figures describe this browser’s interactions with simulated sources.'}`;
+  return <article className="panel metric-card" data-testid={`metric-${m.id}`}><span className="eyebrow">{source==='session'?'THIS SESSION':'FICTIONAL WEEK'}</span><div className="talking-point-heading"><h2>{def.title}</h2><TalkingPoint compact label={def.title} text={speech}/></div><strong className="metric-value" data-testid={`value-${m.id}`}>{value(m)}</strong><p className="metric-sample">{m.denominator!==null?(m.numerator!==null?`${m.numerator} / ${m.denominator} records`:`${m.denominator} measured observations`):'No sample available'}</p>{m.unit==='%'&&m.value!==null&&<meter aria-label={`${def.title} percentage`} min={0} max={100} value={m.value}>{value(m)}</meter>}<p>{def.value}</p><details><summary>Calculation, example & next action</summary><dl><dt>Calculation</dt><dd>{def.formula}</dd><dt>What these numbers include</dt><dd>{m.detail}</dd><dt>Illustrative example</dt><dd>{def.example}</dd><dt>How Wausau could use it</dt><dd>{def.action}</dd></dl></details></article>;
 }
 
 export function OrderFeedback({detail}:{detail:Detail}){
@@ -84,5 +86,5 @@ export function OrderFeedback({detail}:{detail:Detail}){
     catch{setMessage('Your response could not be recorded. You can try again.');}
     finally{setBusy(false);}
   }
-  return <aside className="panel order-feedback" aria-label="Order feedback"><div><strong>Did you find the information you needed?</strong><p>Optional demo feedback · one response per order · reset or reload clears it.</p></div><div><button aria-pressed={answer===true} disabled={busy} onClick={()=>void respond(true)}>Yes, I found it</button><button aria-pressed={answer===false} disabled={busy} onClick={()=>void respond(false)}>Not yet</button></div><p role="status">{message}</p><a href="#/insights">See how feedback informs portal insights</a></aside>;
+  return <aside className="panel order-feedback" aria-label="Order feedback"><div><div className="talking-point-heading"><strong>Did you find the information you needed?</strong><TalkingPoint compact label="order feedback" text={talkingPoints.feedback}/></div><p>Optional demo feedback · one response per order · reset or reload clears it.</p></div><div><button aria-pressed={answer===true} disabled={busy} onClick={()=>void respond(true)}>Yes, I found it</button><button aria-pressed={answer===false} disabled={busy} onClick={()=>void respond(false)}>Not yet</button></div><p role="status">{message}</p><a href="#/insights">See how feedback informs portal insights</a></aside>;
 }

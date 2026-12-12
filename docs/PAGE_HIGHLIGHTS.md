@@ -1,6 +1,6 @@
 **Dealer Order Desk — page highlights and interview talking points**
 
-A concise version is available inside the demo through **? Page guide** beside each page title. [Open the portal](https://northwoodscode.github.io/dealer-order-desk/).
+A concise version is available inside the demo through **? Page guide** beside each page title. Use the [interview script](INTERVIEW_SCRIPT.md) for a timed walkthrough with exact clicks and narration. [Open the portal](https://northwoodscode.github.io/dealer-order-desk/).
 
 Opening line: “This portal demonstrates a dealer journey from product choice and pricing to order visibility and support. Each page helps the dealer make a decision, while the measurements show where the experience could improve.”
 
