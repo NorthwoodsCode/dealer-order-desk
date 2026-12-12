@@ -1,0 +1,103 @@
+{
+  "url": "https://northwoodscode.github.io/dealer-order-desk/",
+  "buildId": "08bd8037e76374d1eb88d168df8aab4f064b1f3f",
+  "builtAt": "2026-12-12T02:02:22.585Z",
+  "checkedAt": "2026-12-12T02:10:00.580Z",
+  "workflow": {
+    "quote": "QUOTE-001",
+    "order": "DEMO-3001",
+    "profile": "lap",
+    "finish": "graphite",
+    "trim": "wide",
+    "sidingQuantity": 40,
+    "subtotal": 1158,
+    "discount": 57.9,
+    "freight": 0,
+    "totalBeforeTax": 1100.1,
+    "conversion": "100%",
+    "outage": "Saved quote retained; retry created one order",
+    "originalOrder": "Preserved",
+    "pricing": "Fictional USD price book",
+    "presentation": "Color swatches, three camera presets, price changes and saved-design illustration verified"
+  },
+  "dark": {
+    "quote": "QUOTE-001",
+    "order": "DEMO-3001",
+    "profile": "lap",
+    "finish": "graphite",
+    "trim": "wide",
+    "sidingQuantity": 40,
+    "subtotal": 1158,
+    "discount": 57.9,
+    "freight": 0,
+    "totalBeforeTax": 1100.1,
+    "conversion": "100%",
+    "outage": "Saved quote retained; retry created one order",
+    "originalOrder": "Preserved",
+    "pricing": "Fictional USD price book",
+    "presentation": "Color swatches, three camera presets, price changes and saved-design illustration verified"
+  },
+  "showroom": {
+    "profile": "lap",
+    "finish": "graphite",
+    "trim": "wide",
+    "siding": 40,
+    "trimBoards": 10,
+    "fastenerPacks": 4,
+    "fulfillment": "pickup",
+    "totalBeforeTax": 1100.1,
+    "changeFromPrevious": -102.9,
+    "automaticSave": false
+  },
+  "darkShowroom": {
+    "profile": "lap",
+    "finish": "graphite",
+    "trim": "wide",
+    "siding": 40,
+    "trimBoards": 10,
+    "fastenerPacks": 4,
+    "fulfillment": "pickup",
+    "totalBeforeTax": 1100.1,
+    "changeFromPrevious": -102.9,
+    "automaticSave": false
+  },
+  "layouts": [
+    {
+      "name": "commerce-configure-price",
+      "width": 768,
+      "height": 1024,
+      "overflow": false
+    },
+    {
+      "name": "commerce-configure-price",
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    },
+    {
+      "name": "commerce-quote-review",
+      "width": 768,
+      "height": 1024,
+      "overflow": false
+    },
+    {
+      "name": "commerce-quote-review",
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    },
+    {
+      "name": "commerce-showroom-example",
+      "width": 768,
+      "height": 1024,
+      "overflow": false
+    },
+    {
+      "name": "commerce-showroom-example",
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    }
+  ],
+  "errors": []
+}

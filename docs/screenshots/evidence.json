@@ -1,33 +1,33 @@
 {
-  "buildId": "f2267ec1e9355035466494ec2cc9e5394dc8c510",
-  "builtAt": "2026-12-12T00:36:40.007Z",
+  "buildId": "08bd8037e76374d1eb88d168df8aab4f064b1f3f",
+  "builtAt": "2026-12-12T02:02:22.585Z",
   "viewport": {
     "width": 1180,
     "height": 820
   },
-  "capturedAt": "2026-12-12T00:39:10.021Z",
-  "reference": "DOD-2AFC4957ACFC42E3926CECE9AF3D9345",
-  "verified": "Dec 11, 6:38:38 PM CST",
-  "recoveredAt": "Dec 11, 6:38:39 PM CST",
-  "sourceUpdated": "Dec 11, 4:38:38 PM CST",
+  "capturedAt": "2026-12-12T02:04:55.321Z",
+  "reference": "DOD-9F65D690E72645D7B97D3EF89658B6E9",
+  "verified": "Dec 11, 8:04:21 PM CST",
+  "recoveredAt": "Dec 11, 8:04:22 PM CST",
+  "sourceUpdated": "Dec 11, 6:04:21 PM CST",
   "tracking": {
     "initial": "44.62,-89.83",
     "position": "44.66,-89.78",
-    "reported": "2026-12-12T00:38:41.337+00:00",
-    "verified": "2026-12-12T00:38:41.537+00:00",
-    "recovered": "2026-12-12T00:38:42.871+00:00",
-    "reference": "DOD-805F906A2ADB4B87BD8594E76C7B398D",
-    "orderVerified": "Dec 11, 6:38:40 PM CST",
+    "reported": "2026-12-12T02:04:23.958+00:00",
+    "verified": "2026-12-12T02:04:24.158+00:00",
+    "recovered": "2026-12-12T02:04:25.492+00:00",
+    "reference": "DOD-43ECEE08895E41CFA177491CAEAFED0B",
+    "orderVerified": "Dec 11, 8:04:23 PM CST",
     "shipment": "SHIP-1042-A"
   },
   "darkTracking": {
     "initial": "44.62,-89.83",
     "position": "44.66,-89.78",
-    "reported": "2026-12-12T00:38:51.284+00:00",
-    "verified": "2026-12-12T00:38:51.485+00:00",
-    "recovered": "2026-12-12T00:38:52.921+00:00",
-    "reference": "DOD-E7A0EC3014B14B55BF4D6E1F7C71F607",
-    "orderVerified": "Dec 11, 6:38:50 PM CST",
+    "reported": "2026-12-12T02:04:33.823+00:00",
+    "verified": "2026-12-12T02:04:34.023+00:00",
+    "recovered": "2026-12-12T02:04:35.408+00:00",
+    "reference": "DOD-74B5328104884B6393ABB009E01B26D0",
+    "orderVerified": "Dec 11, 8:04:33 PM CST",
     "shipment": "SHIP-1042-A"
   },
   "journeys": [
@@ -37,23 +37,23 @@
     },
     {
       "scenario": "saved",
-      "reference": "DOD-FD0CE4D25FA0417D94FDBD80CF521E9C",
+      "reference": "DOD-7BD6ADB6C05249CBBC7CE0216F7560A4",
       "result": "matching diagnostic and recovery verified"
     },
     {
       "scenario": "unavailable",
-      "reference": "DOD-286274CCC9C94C47BC15C9A609C495A3",
+      "reference": "DOD-91F6F325C6EE4E6D83DAC496D3E01345",
       "result": "matching diagnostic and recovery verified"
     },
     {
       "scenario": "delivery",
-      "reference": "DOD-9461F65C6B304C45BCFF4899123ADCE1",
+      "reference": "DOD-E0D02AB63DDF4C26BFEB858D172AC92C",
       "result": "matching diagnostic and recovery verified"
     }
   ],
   "darkJourney": {
     "scenario": "delivery",
-    "reference": "DOD-03944B1406F8495B817191D7FD3D746B",
+    "reference": "DOD-489210DBACA54BD0A9ECD425269B04A1",
     "result": "matching diagnostic and recovery verified"
   },
   "insights": {
@@ -90,7 +90,7 @@
       "rendering": "100%",
       "configurationAcceptance": "50%",
       "helpfulness": "100%",
-      "timeUntilInteractive": "411.9 ms"
+      "timeUntilInteractive": "405.2 ms"
     },
     "example": {
       "rendering": "90%",
@@ -106,7 +106,7 @@
       "rendering": "100%",
       "configurationAcceptance": "50%",
       "helpfulness": "100%",
-      "timeUntilInteractive": "294.8 ms"
+      "timeUntilInteractive": "293.9 ms"
     },
     "example": {
       "rendering": "90%",
@@ -130,7 +130,8 @@
     "conversion": "100%",
     "outage": "Saved quote retained; retry created one order",
     "originalOrder": "Preserved",
-    "pricing": "Fictional USD price book"
+    "pricing": "Fictional USD price book",
+    "presentation": "Color swatches, three camera presets, price changes and saved-design illustration verified"
   },
   "darkCommerce": {
     "quote": "QUOTE-001",
@@ -146,6 +147,31 @@
     "conversion": "100%",
     "outage": "Saved quote retained; retry created one order",
     "originalOrder": "Preserved",
-    "pricing": "Fictional USD price book"
+    "pricing": "Fictional USD price book",
+    "presentation": "Color swatches, three camera presets, price changes and saved-design illustration verified"
+  },
+  "showroom": {
+    "profile": "lap",
+    "finish": "graphite",
+    "trim": "wide",
+    "siding": 40,
+    "trimBoards": 10,
+    "fastenerPacks": 4,
+    "fulfillment": "pickup",
+    "totalBeforeTax": 1100.1,
+    "changeFromPrevious": -102.9,
+    "automaticSave": false
+  },
+  "darkShowroom": {
+    "profile": "lap",
+    "finish": "graphite",
+    "trim": "wide",
+    "siding": 40,
+    "trimBoards": 10,
+    "fastenerPacks": 4,
+    "fulfillment": "pickup",
+    "totalBeforeTax": 1100.1,
+    "changeFromPrevious": -102.9,
+    "automaticSave": false
   }
 }

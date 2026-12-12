@@ -1,0 +1,15 @@
+{
+  "url": "https://northwoodscode.github.io/dealer-order-desk/",
+  "buildId": "08bd8037e76374d1eb88d168df8aab4f064b1f3f",
+  "builtAt": "2026-12-12T02:02:22.585Z",
+  "checkedAt": "2026-12-12T02:10:52.093Z",
+  "directQuoteRoute": "Passed",
+  "cameraViews": [
+    "front",
+    "detail"
+  ],
+  "printThumbnail": "Visible",
+  "printNavigation": "Hidden",
+  "totalBeforeTax": 1100.1,
+  "errors": []
+}

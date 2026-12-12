@@ -10,6 +10,12 @@ Five small additions improve the interview workflow: selectable approximate colo
 
 Local Release build `local-a1f70d8a0616` passed strict TypeScript, compilation, **60 C# tests and six formatting tests**. The first full browser run passed 40 of 43 cases. Three test assumptions were corrected: deterministic uncached-outage setup, an explicit cold-start readiness allowance, and distinct camera-view comparisons instead of byte-identical return-to-initial rendering. Those three cases then passed against the same artifact, verifying all **43 unique browser cases**. [Local verification record](verification/presentation-browser-summary.json). Final build `local-e14471792e1d` adds a print-only correction found during visual review; all five affected quote/camera browser cases passed again after compilation and strict TypeScript. Light/dark desktop, tablet and phone captures had no page errors or horizontal overflow. [Visual record](verification/presentation-local-visual-check.json).
 
+[Presentation workflow 48916493397](https://github.com/NorthwoodsCode/dealer-order-desk/actions/runs/48916493397) built and deployed commit `08bd8037e76374d1eb88d168df8aab4f064b1f3f` on its first attempt. All **60 C# tests, six formatting tests and 43 browser cases** passed together in hosted verification, along with strict TypeScript and compilation. The browser suite took 116.5 seconds with no failed, skipped or flaky cases.
+
+Both [Actions live verification](verification/presentation-actions-live-smoke.json) and the [independent public-browser check](verification/presentation-independent-live-smoke.json) passed the existing portal workflows and the presentation additions, including the showroom preset. [Public visual capture](verification/presentation-live-visual-check.json) confirmed light/dark workflows and tablet/phone layouts without page errors or horizontal overflow. [Direct-link, camera and print evidence](verification/presentation-public-print.json) checks the published configurator route and the saved design in print, with navigation hidden.
+
+The 27-file Pages artifact and refreshed ZIP were verified byte for byte; the preceding commerce ZIP remains in `artifacts/commerce-deployed-backup.zip`. Standard screenshots and the WebM recording were refreshed from Actions; commerce, camera and print captures show the public build. The H.264 MP4 was regenerated at 4× slower playback, is 143.24 seconds long and decoded completely without errors. [Complete verification and artifact record](verification/presentation-browser-summary.json). The earlier map-panel images and archived slide deck retain their historical provenance.
+
 ## Design, quote and order
 
 The new **Design & quote** workspace connects the existing 3D product configuration to C#-calculated sample pricing, saved quote review/printing and separate simulated orders. Accepted designs, quantities, a sample volume discount and delivery/pickup update the visible price. Saved quotes retain their original prices; duplicate submissions return the same order. A source outage preserves the quote and blocks the order until a successful retry. Scoped quote counts, quoted value and conversion show actual session activity. [Worked example and role alignment](DESIGN_QUOTE_ORDER.md).
@@ -115,15 +121,15 @@ Single-run startup-to-Orders observations were 1,209 ms on the GitHub runner and
 | React Three Fiber / Three.js | 9.8.2 / 0.187.0 |
 | Leaflet / TypeScript definitions | 1.9.4 / 1.9.21 |
 | Playwright / Chromium | 1.66.0 / 160.0.8195.19 |
-| Local application build | `local-4c0b9b201095` — 60 core, six formatting and all 42 browser cases passed |
-| Deployed application commit | `f2267ec1e9355035466494ec2cc9e5394dc8c510` |
-| Deployable static directory | `artifacts/commerce-deployed-pages/` — exact tested/uploaded Pages artifact downloaded from design-to-order Actions; `artifacts/pages/` retains the local build |
+| Local application build | `local-e14471792e1d` — final print correction verified; 60 core, six formatting and 43 unique browser cases as recorded above |
+| Deployed application commit | `08bd8037e76374d1eb88d168df8aab4f064b1f3f` |
+| Deployable static directory | `artifacts/presentation-deployed-pages/` — exact tested/uploaded Pages artifact downloaded from presentation Actions; `artifacts/pages/` retains the local build |
 | Deployable ZIP | `artifacts/dealer-order-desk-deployed.zip` with adjacent SHA-256 file |
-| Core results | Local: `artifacts/core-tests/core.trx`; hosted: `artifacts/commerce-actions/verification-evidence/artifacts/core-tests/core.trx` |
-| Browser results | Local full run: `artifacts/browser-results.json`; hosted full run: `artifacts/commerce-actions/verification-evidence/artifacts/browser-results.json` |
+| Core results | Local: `artifacts/core-tests/core.trx`; hosted: `artifacts/presentation-actions/verification-evidence/artifacts/core-tests/core.trx` |
+| Browser results | Local initial run: `artifacts/presentation-browser-initial.json`; corrected and final focused results summarized above; hosted full run: `artifacts/presentation-actions/verification-evidence/artifacts/browser-results.json` |
 | Screenshots and capture provenance | `docs/screenshots/`, including `evidence.json` (light) and `dark-evidence.json` (dark) |
 | Automated recording | `artifacts/dealer-order-desk-walkthrough.webm`; local H.264 MP4 backup also prepared, slowed 4× for easier viewing |
-| Live results | `docs/verification/commerce-actions-live-smoke.json`, `commerce-independent-live-smoke.json`, `commerce-live-visual-check.json` and `commerce-browser-summary.json`; earlier records retained separately |
+| Live results | `docs/verification/presentation-actions-live-smoke.json`, `presentation-independent-live-smoke.json`, `presentation-live-visual-check.json`, `presentation-public-print.json` and `presentation-browser-summary.json`; earlier records retained separately |
 
 Local build/test environment: Linux, isolated temporary .NET/Node/browser installations, static loopback server at `/dealer-order-desk/`. Restricted-environment MSBuild process communication required running the build outside the sandbox. No such workaround is required in the GitHub-hosted Ubuntu workflow.
 
