@@ -4,6 +4,8 @@ import { client, type DemoStatus, type Detail, type Diagnostic, type RuntimeInfo
 import { Badge, DetailView, SupportView, Icon, date, time } from './views';
 import {InsightsView,OrderFeedback} from './insights';
 import {ProductExplorerView} from './products';
+import {CommerceView} from './commerce';
+import type {CommerceWorkspace} from './client';
 import type {CheckTrigger} from './client';
 import { ThemeToggle } from './theme';
 import { TrackingView } from './tracking';
@@ -11,7 +13,7 @@ import { PresenterTools } from './presenter';
 import { JourneyCards,JourneyGuide,observeJourney,journeys,type JourneyId,type JourneyState } from './journeys';
 import './styles.css';
 
-type View = {kind:'orders'; orders:Summary[]} | {kind:'detail'; detail:Detail} | {kind:'support'; support:Support} | {kind:'tracking'; tracking:Tracking} | {kind:'products'; products:ProductExplorer; openedAt:number} | {kind:'scenarios'} | {kind:'insights'} | {kind:'loading'} | {kind:'notice'; message:string};
+type View = {kind:'commerce';commerce:CommerceWorkspace;quoteId?:string} | {kind:'orders'; orders:Summary[]} | {kind:'detail'; detail:Detail} | {kind:'support'; support:Support} | {kind:'tracking'; tracking:Tracking} | {kind:'products'; products:ProductExplorer; openedAt:number} | {kind:'scenarios'} | {kind:'insights'} | {kind:'loading'} | {kind:'notice'; message:string};
 function App() {
   const [runtime,setRuntime] = useState<RuntimeInfo>();
   const [demo,setDemo] = useState<DemoStatus>();
@@ -36,7 +38,9 @@ function App() {
   const filters = useRef({search:'',status:'all'});
   const ready = useRef(false);
   const orderId = route.match(/^#\/orders\/([^/]+)$/)?.[1];
-  const productId = route.match(/^#\/orders\/([^/]+)\/products$/)?.[1];
+  const productId = route.match(/^#\/orders\/([^/]+)\/products(?:\/quote)?$/)?.[1];
+  const quoteMode=route.endsWith('/products/quote');
+  const isCommerce=/^#\/quotes(?:\/[^/]+)?$/.test(route);
   const trackingReady = view.kind==='tracking' && !!view.tracking.shipment;
   const trackingId = route.match(/^#\/orders\/([^/]+)\/tracking$/)?.[1];
   const supportReference = route.match(/^#\/support\/requests\/([^/]+)$/)?.[1];
@@ -51,9 +55,11 @@ function App() {
       let next: View;
       const order = target.match(/^#\/orders\/([^/]+)$/)?.[1];
       const tracking = target.match(/^#\/orders\/([^/]+)\/tracking$/)?.[1];
-      const product = target.match(/^#\/orders\/([^/]+)\/products$/)?.[1];
+      const product = target.match(/^#\/orders\/([^/]+)\/products(?:\/quote)?$/)?.[1];
+      const quote = target.match(/^#\/quotes(?:\/([^/]+))?$/);
       const reference = target.match(/^#\/support\/requests\/([^/]+)$/)?.[1];
-      if (product) next = {kind:'products',products:await client.getProductExplorer(decodeURIComponent(product),trigger),openedAt:lookupStarted};
+      if(quote) next={kind:'commerce',commerce:await client.getCommerce(),quoteId:quote[1]};
+      else if (product) next = {kind:'products',products:await client.getProductExplorer(decodeURIComponent(product),trigger),openedAt:lookupStarted};
       else if (tracking) next = {kind:'tracking',tracking:await client.getTracking(decodeURIComponent(tracking),trigger)};
       else if (order) next = {kind:'detail', detail:await client.getOrder(decodeURIComponent(order),trigger)};
       else if (reference) next = {kind:'support',support:await client.getSupportRequest(decodeURIComponent(reference))};
@@ -172,7 +178,7 @@ function App() {
       <div className="brand"><span className="brand-icon"><Icon name="box"/></span><div><strong>Dealer Order Desk</strong><span>Independent demo · fictional data</span></div></div>
       <div className="header-actions"><div className="identity"><span className="avatar">{demo?.persona.role==='SupportAgent'?'DS':demo?.persona.id==='dealer-b'?'LD':'ND'}</span><div><strong>{demo?.persona.name || 'Demo session'}</strong><span>{demo?.persona.role==='SupportAgent'?'Support workspace':demo?.persona.accounts[0] || 'Starting…'}</span></div></div><ThemeToggle/></div>
     </header>
-    <nav className="nav-bar" aria-label="Main navigation"><a className={isOrders || orderId || trackingId || productId?'active':''} href="#/orders"><Icon name="box"/>Orders</a><a className={isScenarios?'active':''} href="#/scenarios">Explore scenarios</a><a className={isInsights?'active':''} href="#/insights">Portal insights</a>{supportReference && <span className="active"><Icon name="support"/>Support investigation</span>}<span className="nav-note">A clearer view of every order.</span></nav>
+    <nav className="nav-bar" aria-label="Main navigation"><a className={isOrders || orderId || trackingId || (productId&&!quoteMode)?'active':''} href="#/orders"><Icon name="box"/>Orders</a><a className={isCommerce||quoteMode?'active':''} href="#/quotes">Design & quote</a><a className={isScenarios?'active':''} href="#/scenarios">Explore scenarios</a><a className={isInsights?'active':''} href="#/insights">Portal insights</a>{supportReference && <span className="active"><Icon name="support"/>Support investigation</span>}<span className="nav-note">A clearer view of every order.</span></nav>
     <main id="main-content" tabIndex={-1}>
       {startupError ? <section className="startup panel"><Icon name="warning"/><h1>We couldn’t start the application</h1><p>The website’s C# runtime could not load. Check your internet connection, then reload to try again.</p><button className="primary" onClick={()=>location.reload()}>Reload application</button><details><summary>Startup details</summary><pre>{startupError}</pre></details></section>
       : !runtime || !demo ? <section className="startup panel" role="status"><span className="spinner"/><h1>Opening your order desk</h1><p>Starting the application runtime. This may take a moment on the first visit.</p></section>
@@ -185,12 +191,14 @@ function App() {
           trackingScenario={action=>void change(()=>client.setTrackingScenario(decodeURIComponent(trackingId!),action),activeRoute.current)}
           reset={()=>{setMetricsNotice('');setJourney(undefined);setAutoRefresh(true);void change(()=>client.resetDemo(),'#/orders',true);}}/>
         <div className="announcement" role="status">{notice}</div>
-        {!isOrders && !isInsights && <a className="back-link" href={trackingId||productId?`#/orders/${trackingId||productId}`:'#/orders'}>← {trackingId||productId?'Back to order':'Back to orders'}</a>}
-        <div className="page-heading"><div><p className="eyebrow">{isOrders?'YOUR ORDER DESK':isScenarios?'CUSTOMER JOURNEYS':isInsights?'MEASURE & IMPROVE':productId?'PRODUCT VISUALIZATION':trackingId?'SHIPMENT VISIBILITY':supportReference?'DEMO SUPPORT':'ORDER DETAILS'}</p><h1>{isOrders?'Orders':isScenarios?'Explore scenarios':isInsights?'Portal insights':productId?'3D product explorer':trackingId?'Shipment tracking':supportReference?'Support investigation':orderId || 'Page not found'}</h1><p>{isOrders?`${demo.persona.name} · ${demo.persona.accounts.join(' / ')}`:isScenarios?'Choose a customer need and follow the working application.':isInsights?'Explore dealer experience, source reliability and the decisions they inform.':productId?`${productId} · Diamond Kote product context · simulated order`:trackingId?`${trackingId} · Fictional delivery example`:detail?.directory?`${detail.directory.purchaseOrder} · ${detail.directory.dealerName} · ${detail.directory.accountId}`:supportReference?'Trace a failed refresh to its recorded source attempt.':'Order status and shipment information'}</p></div><div className="heading-actions">{detail?.order?.orderId==='DEMO-1042' && <a className="button" href={`#/orders/${orderId}/products`}>View products in 3D</a>}{detail?.hasTrackingExample && <a className="button" href={`#/orders/${orderId}/tracking`}>Track shipment<Icon name="arrow"/></a>}{(orderId || trackingId || productId) && <button className="primary" disabled={readBusy || controlBusy} onClick={()=>void load(activeRoute.current,true,'manual')}><Icon name="refresh"/>{readBusy?'Refreshing…':trackingId?'Check location':'Refresh status'}</button>}</div></div>
+        {!isOrders && !isInsights && <a className="back-link" href={quoteMode||isCommerce?'#/quotes':trackingId||productId?`#/orders/${trackingId||productId}`:'#/orders'}>← {quoteMode||isCommerce?'Back to Design & quote':trackingId||productId?'Back to order':'Back to orders'}</a>}
+        <div className="page-heading"><div><p className="eyebrow">{isCommerce||quoteMode?'DESIGN · QUOTE · ORDER':isOrders?'YOUR ORDER DESK':isScenarios?'CUSTOMER JOURNEYS':isInsights?'MEASURE & IMPROVE':productId?'PRODUCT VISUALIZATION':trackingId?'SHIPMENT VISIBILITY':supportReference?'DEMO SUPPORT':'ORDER DETAILS'}</p><h1>{isCommerce?'Design & quote':quoteMode?'Configure & price':isOrders?'Orders':isScenarios?'Explore scenarios':isInsights?'Portal insights':productId?'3D product explorer':trackingId?'Shipment tracking':supportReference?'Support investigation':orderId || 'Page not found'}</h1><p>{isCommerce||quoteMode?'Product choices, sample pricing and order creation in one demo workflow.':isOrders?`${demo.persona.name} · ${demo.persona.accounts.join(' / ')}`:isScenarios?'Choose a customer need and follow the working application.':isInsights?'Explore dealer experience, source reliability and the decisions they inform.':productId?`${productId} · Diamond Kote product context · simulated order`:trackingId?`${trackingId} · Fictional delivery example`:detail?.directory?`${detail.directory.purchaseOrder} · ${detail.directory.dealerName} · ${detail.directory.accountId}`:supportReference?'Trace a failed refresh to its recorded source attempt.':'Order status and shipment information'}</p></div><div className="heading-actions">{detail?.order?.orderId==='DEMO-1042' && <a className="button" href={`#/orders/${orderId}/products`}>View products in 3D</a>}{detail?.hasTrackingExample && <a className="button" href={`#/orders/${orderId}/tracking`}>Track shipment<Icon name="arrow"/></a>}{(orderId || trackingId || productId) && <button className="primary" disabled={readBusy || controlBusy} onClick={()=>void load(activeRoute.current,true,'manual')}><Icon name="refresh"/>{readBusy?'Refreshing…':trackingId?'Check location':'Refresh status'}</button>}</div></div>
         {journey && showGuide && <JourneyGuide journey={journey} dismiss={()=>setJourney(undefined)}/>}
         {isInsights && metricsNotice && <p role="status">{metricsNotice}</p>}
         {view.kind==='insights' && <InsightsView startExample={()=>void startJourney('saved')}/>}
         {view.kind==='scenarios' && <JourneyCards busy={controlBusy} start={id=>void startJourney(id)}/>}
+        {view.kind==='commerce'&&<CommerceView key={`${view.commerce.runId}:${view.quoteId||'list'}`} data={view.commerce} quoteId={view.quoteId}/>}
+        {isOrders&&<section className="commerce-orders-prompt"><div><strong>Planning your next project?</strong><p>Configure a product in 3D, compare sample pricing and create a simulated order.</p></div><a className="button" href="#/quotes">Start designing & quoting →</a></section>}
         {isOrders && <section className="panel orders-panel">
           <form className="filters" onSubmit={e=>e.preventDefault()}><label className="search-label">Search orders<div className="search-field"><Icon name="search"/><input type="search" placeholder="Order number or purchase order" maxLength={100} value={search} onChange={e=>filter(e.target.value,status)}/></div></label><label>Last verified status<select value={status} onChange={e=>filter(search,e.target.value)}><option value="all">All statuses</option><option>Not checked</option><option>Processing</option><option>Partially shipped</option><option>Shipped</option></select></label><button type="button" onClick={()=>filter('','all')}>Clear filters</button></form>
           <div className="table-intro"><strong>{view.kind==='orders'?`${view.orders.length} ${view.orders.length===1?'order':'orders'}`:'Loading orders…'}</strong><span>Statuses reflect saved verifications. Open an order to check its source.</span></div>
@@ -198,8 +206,9 @@ function App() {
         </section>}
         {view.kind==='loading' && <div className="loading-line" role="status"><span className="spinner"/> {isOrders?'Loading order list…':supportReference?'Looking up this reference…':'Checking order information…'}</div>}
         {view.kind==='notice' && <section className="panel empty" role="status"><h2>Unable to show this page</h2><p>{view.message}</p><a className="button" href="#/orders">Return to orders</a></section>}
-        {view.kind==='products' && (view.products.components.length>0?<ProductExplorerView key={`${view.products.detail.runId}:${view.products.detail.observationId}`} data={view.products} openedAt={view.openedAt}/>:<><DetailView detail={view.products.detail} busy={controlBusy} investigate={investigate}/>{view.products.detail.order&&<p>No 3D product example is assigned to this sample order.</p>}</>)}
+        {view.kind==='products' && (view.products.components.length>0?<ProductExplorerView key={`${view.products.detail.runId}:${view.products.detail.observationId}`} data={view.products} openedAt={view.openedAt} quoteMode={quoteMode}/>:<><DetailView detail={view.products.detail} busy={controlBusy} investigate={investigate}/>{view.products.detail.order&&<p>No 3D product example is assigned to this sample order.</p>}</>)}
         {view.kind==='tracking' && <TrackingView tracking={view.tracking} busy={readBusy || controlBusy} autoRefresh={autoRefresh} setAutoRefresh={setAutoRefresh} investigate={investigate}/>}
+        {detail?.directory?.purchaseOrder.startsWith('QUOTE-')&&<section className="commerce-orders-prompt"><div><strong>Created from {detail.directory.purchaseOrder}</strong><p>Simulated order · no shipment assigned. Your saved quote retains the sample pricing and selected configuration.</p></div><a className="button" href={`#/quotes/${detail.directory.purchaseOrder}`}>Review quote & pricing →</a></section>}
         {detail && <><DetailView detail={detail} busy={controlBusy} investigate={investigate}/><OrderFeedback key={`${detail.runId}:${detail.directory?.orderId}`} detail={detail}/></>}
         {view.kind==='support' && <SupportView support={view.support} reference={supportReference!} busy={controlBusy} investigate={investigate} returnToOrder={returnToOrder}/>}
       </>}

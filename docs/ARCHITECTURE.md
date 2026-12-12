@@ -68,6 +68,8 @@ Guide state is React memory tied to the C# run ID, expected order and relevant r
 
 ## Product visualization extension
 
+The [Design, quote and order extension](DESIGN_QUOTE_ORDER.md) adds `CommerceService` and run-scoped quote records to the existing runtime. Accepted configurations feed decimal price calculations. Quote saves retain immutable price snapshots; conversion adds a separate Processing order to the in-memory simulated source and directory, and a verified snapshot of that accepted local write. No existing seeded order is changed. Normal source reads, failures and account rules continue to apply. Request IDs, per-quote order IDs and run/revision checks prevent duplicate or obsolete mutations. No backend or external commerce platform was added.
+
 `ProductExplorerService` reuses `OrderDeskService` for accepted order results, then provides explicit catalog mappings and an independent session draft. C# validates proposed configurations and records scoped rendering/submission/feedback observations. `ProductInsights` calculates separate metrics included in the existing report and JSON export. Drafts and product records use the shared run/revision/account boundaries and clear on reset.
 
 The lightweight React product interface uses a dynamically imported React Three Fiber scene. Procedural geometry, on-demand rendering and a static SVG fallback support the presentation workflow without an external model service. The model and accepted specification consume the same C# configuration. [Full design and sources](PRODUCT_EXPLORER.md).

@@ -1,5 +1,7 @@
 # Two-minute demonstration
 
+For the visual interview workflow, start with **Design & quote → Start a quote in 3D**. Apply Lap Siding / Graphite / Wide demo width, set siding quantity to 40, switch to pickup and show the **$1,100.10 fictional total before tax**. Save the quote, review its price breakdown, create a simulated order and open it in Orders. Show the quote conversion counter, then use the existing delivery/support examples. [Complete pricing walkthrough and recovery variant](DESIGN_QUOTE_ORDER.md).
+
 Open [Dealer Order Desk](https://northwoodscode.github.io/dealer-order-desk/) in a normal browser with internet access. No local server, SDK, login or installation is required on the presentation device. Wait for Orders, then open **Presenter tools → Reset demo**. Close the controls for a clear dealer view.
 
 1. **Open DEMO-1042.** Show the partial shipment: 20 siding panels ordered, 12 shipped, 8 remaining. Explain the separate source-update and verification times.

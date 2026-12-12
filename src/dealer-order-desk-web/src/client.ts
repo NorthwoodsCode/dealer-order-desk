@@ -29,9 +29,14 @@ export interface ProductComponent { id:string; productName:string; description:s
 export interface ProductExplorer { detail:Detail; components:ProductComponent[]; baseConfiguration:ProductConfiguration; draft:ProductConfiguration|null; profiles:ProductOption[]; finishes:ProductOption[]; trims:ProductOption[]; catalogVersion:string }
 export interface PreviewAttempt { id:string; accountId:string; orderId:string; productId:string; catalogVersion:string; revision:number; openedAt:string; outcome:string; readyMs:number|null; reason:string; contextLost:boolean }
 export interface ConfigurationResult { accepted:boolean; message:string; configuration:ProductConfiguration|null }
+export interface QuoteQuantities { siding:number; trim:number; fasteners:number }
+export interface QuotePricing {configuration:ProductConfiguration;quantities:QuoteQuantities;fulfillment:'delivery'|'pickup';lines:{sku:string;description:string;unit:string;quantity:number;unitPrice:number;lineTotal:number}[];subtotal:number;discount:number;freight:number;total:number;priceBook:string}
+export interface DemoQuote {id:string;requestId:string;accountId:string;project:string;createdAt:string;pricing:QuotePricing;orderId:string|null;orderedAt:string|null}
+export interface CommerceResult {success:boolean;message:string;pricing:QuotePricing|null;quote:DemoQuote|null}
+export interface CommerceWorkspace {runId:string;revision:number;canCreate:boolean;quotes:DemoQuote[];quoteCount:number;orderCount:number;quotedValue:number;conversionPercent:number|null}
 export interface ProductInsights { attempts:PreviewAttempt[]; submissions:{id:string;attemptId:string;accountId:string;orderId:string;at:string;proposed:ProductConfiguration;accepted:boolean;reason:string}[]; feedback:{attemptId:string;accountId:string;helpful:boolean}[]; metrics:InsightMetric[] }
 export interface InsightsReport {productExperience:ProductInsights;source:'session'|'example';runId:string;from:string;to:string;scope:string;feed:string;orderAgeMinutes:number;capped:boolean;metrics:InsightMetric[];checks:InsightCheck[];searches:{id:string;accountId:string;at:string;results:number}[];feedback:{checkId:string;accountId:string;orderId:string;answered:boolean}[];investigations:{reference:string;accountId:string;orderId:string;at:string}[];journeys:{id:string;accountId:string}[];dealers:{id:string;visits:string[]}[];orders:{id:string;partial:boolean}[];tickets:{id:string;orderId:string;openedAt:string;resolvedAt:string|null}[];deliveries:{id:string;estimateRecordedAt:string;windowStart:string;windowEnd:string;deliveredAt:string|null}[]}
-type Envelope = { products?:ProductExplorer; attempt?:PreviewAttempt; configuration?:ConfigurationResult; insights?:InsightsReport; recorded?:boolean; runtime?: RuntimeInfo; session?: Persona; demo?: DemoStatus; orders?: Summary[]; detail?: Detail; support?: Support; tracking?: Tracking; error?: string };
+type Envelope = {commerce?:CommerceWorkspace;quoteResult?:CommerceResult;products?:ProductExplorer; attempt?:PreviewAttempt; configuration?:ConfigurationResult; insights?:InsightsReport; recorded?:boolean; runtime?: RuntimeInfo; session?: Persona; demo?: DemoStatus; orders?: Summary[]; detail?: Detail; support?: Support; tracking?: Tracking; error?: string };
 type Dispatcher = (operation: string, input: string) => Promise<string>;
 let initialized: Promise<Dispatcher> | undefined;
 function initialize(): Promise<Dispatcher> {
@@ -62,6 +67,12 @@ export class WasmOrderDeskClient implements OrderDeskClient {
     return this.call('getInsights','insights',{source,feed,orderAgeMinutes});
   }
   getProductExplorer = (orderId:string,trigger:CheckTrigger='navigation') => this.call('getProductExplorer','products',{orderId,trigger});
+  getCommerce = () => this.call('getCommerce','commerce');
+  priceQuote = (runId:string,revision:number,configuration:ProductConfiguration,quantities:QuoteQuantities,fulfillment:string) =>
+    this.call('priceQuote','quoteResult',{runId,revision,...configuration,sidingQuantity:quantities.siding,trimQuantity:quantities.trim,fastenerQuantity:quantities.fasteners,fulfillment});
+  saveQuote = (runId:string,revision:number,submissionId:string,project:string,configuration:ProductConfiguration,quantities:QuoteQuantities,fulfillment:string) =>
+    this.call('saveQuote','quoteResult',{runId,revision,submissionId,project,...configuration,sidingQuantity:quantities.siding,trimQuantity:quantities.trim,fastenerQuantity:quantities.fasteners,fulfillment});
+  submitQuote = (runId:string,revision:number,quoteId:string) => this.call('submitQuote','quoteResult',{runId,revision,quoteId});
   beginPreview = (runId:string,revision:number,orderId:string,attemptId:string) => this.call('beginPreview','attempt',{runId,revision,orderId,attemptId});
   recordPreview(runId:string,revision:number,attemptId:string,action:string,durationMs=0,reason='',answered=false) {
     const result=this.observations.then(()=>this.call('recordPreview','recorded',{runId,revision,attemptId,action,durationMs,reason,answered}));

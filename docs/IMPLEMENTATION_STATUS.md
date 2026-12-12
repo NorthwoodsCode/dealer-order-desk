@@ -1,8 +1,18 @@
 # Implementation and verification status
 
-The follow-up [specification re-review](REVIEW.md) records the corrected clipboard feedback, expanded push-trigger coverage, clean setup verification, and additional browser cases. The delivery-map revision is recorded first; previous extension records and original gates remain below.
+The follow-up [specification re-review](REVIEW.md) records the corrected clipboard feedback, expanded push-trigger coverage, clean setup verification, and additional browser cases. The design/quote/order revision is recorded first; previous extension records and original gates remain below.
 
 This record distinguishes the compiled application, hosted deployment, browser emulation and physical device testing.
+
+## Design, quote and order
+
+The new **Design & quote** workspace connects the existing 3D product configuration to C#-calculated sample pricing, saved quote review/printing and separate simulated orders. Accepted designs, quantities, a sample volume discount and delivery/pickup update the visible price. Saved quotes retain their original prices; duplicate submissions return the same order. A source outage preserves the quote and blocks the order until a successful retry. Scoped quote counts, quoted value and conversion show actual session activity. [Worked example and role alignment](DESIGN_QUOTE_ORDER.md).
+
+This presents the Customer Solutions Developer role's design, quote and order workflow with executable configuration and pricing rules. Prices, compatibility constraints and new orders are fictional demo data. No production ERP, commerce platform, payment, tax, inventory reservation or external order submission is claimed.
+
+Final local Release build `local-4c0b9b201095` passed strict TypeScript, compilation, **60 C# tests, six formatting tests and all 42 browser cases** in one complete browser run. No cases failed, skipped or were flaky. The browser suite took 174.1 seconds. [Verification summary](verification/commerce-browser-summary.json).
+
+The complete workflow was captured in both themes, including the **$1,100.10 before-tax** pickup example, retained quote during a source outage and the new order with zero shipped units. Desktop 1180×820, portrait tablet 768×1024 and phone 390×844 layouts had no page errors or horizontal overflow. [Local visual record](verification/commerce-local-visual-check.json). Browser emulation does not establish physical-tablet sign-off.
 
 ## Delivery progress map
 

@@ -18,9 +18,9 @@ Rotate, tilt, zoom and reset controls supplement drag and pinch interactions. Th
 
 The separate **Explore configuration** mode offers Panel/Lap profiles, Sand/Graphite/White color names with approximate swatches, and Standard/Wide demo trim widths. Selecting options prepares a proposal. **Validate & preview** asks C# to validate it; only an accepted proposal changes the draft preview and its specification. Rejected choices leave the last accepted preview visible.
 
-**Fictional scene constraint:** the lap preview requires Wide demo width. This rule demonstrates validation and is not a Diamond Kote compatibility or installation requirement. C# also rejects unlisted options. There is no price, quote, stock check, order submission or enterprise configurator integration.
+**Fictional scene constraint:** the lap preview requires Wide demo width. This rule demonstrates validation and is not a Diamond Kote compatibility or installation requirement. C# also rejects unlisted options. **Build a quote** now prices the accepted configuration using an explicitly fictional USD price book, saves a quote and can create a separate simulated order. No real stock check, payment, external order submission or enterprise configurator integration is present. [Pricing and order walkthrough](DESIGN_QUOTE_ORDER.md).
 
-Returning to **Explore order products** shows the base illustration. Drafts remain in the current browser session across navigation and persona changes, visible only to permitted accounts. Reset and reload clear drafts and observations. Neither mode changes the placed order or its shipment quantities.
+Returning to **Explore order products** shows the base illustration. Drafts remain in the current browser session across navigation and persona changes, visible only to permitted accounts. Reset and reload clear drafts, quotes and observations. The original placed order and its shipment quantities remain unchanged; quote conversion creates a new simulated order.
 
 ## Two-minute walkthrough
 

@@ -32,7 +32,7 @@ public sealed record ProductInsights(ImmutableArray<PreviewAttempt> Attempts, Im
             new("preview-speed", InsightsService.Percentile(ready.Select(a => a.ReadyMs!.Value), .5), "ms", null, ready.Length,
                 $"Opening the explorer to its first rendered frame and available controls, including the order read and scene download. Nearest-rank p95: {(p95.HasValue ? Math.Round(p95.Value).ToString(System.Globalization.CultureInfo.InvariantCulture) : "not measured")} ms. Successful attempts only; not human task time."),
             new("preview-validation", Rate(accepted, Submissions.Length), "%", accepted, Submissions.Length,
-                $"{accepted} accepted; {Submissions.Length - accepted} rejected. Each explicit Validate & preview submission counts once. This measures demo-rule acceptance, not purchases or customer understanding. Reasons are in the source records."),
+                $"{accepted} accepted; {Submissions.Length - accepted} rejected. Each explicit configuration validation counts once, including Apply design & update price. This measures demo-rule acceptance, not purchases or customer understanding. Reasons are in the source records."),
             new("preview-helpfulness", Rate(Feedback.Count(f => f.Helpful), Feedback.Length), "%", Feedback.Count(f => f.Helpful), Feedback.Length,
                 $"{Feedback.Length} responses / {ready.Length} rendered previews. One optional response per attempt; later answers replace earlier ones. Nonrespondents are excluded from the positive-response rate.")
         ] };
@@ -157,14 +157,16 @@ public sealed class ProductExplorerService(OrderDeskService desk, ISessionStore 
                 return new(existing.Accepted,Message(existing.Reason),existing.Accepted?existing.Proposed:previous);
             }
             if(s.Products.Submissions.Count>=InsightState.Limit){s.Products.Capped=true;return new(false,"The demo observation limit was reached. Reset to begin again.",previous);}
-            var reason=!Profiles.Any(o=>o.Id==proposed.Profile) || !Finishes.Any(o=>o.Id==proposed.Finish) || !Trims.Any(o=>o.Id==proposed.Trim)
-                ? "unknown_option" : proposed.Profile=="lap" && proposed.Trim=="standard" ? "demo_trim_constraint" : "accepted";
+            var reason=ConfigurationReason(proposed);
             var accepted=reason=="accepted";
             s.Products.Submissions.Add(new(submissionId,a.Id,a.AccountId,a.OrderId,clock.GetUtcNow(),proposed,accepted,reason));
             if(accepted)s.Products.Drafts[(a.AccountId,a.OrderId)]=proposed;
             return new(accepted,Message(reason),accepted?proposed:previous);
         }
     }
+    public static string ConfigurationReason(ProductConfiguration proposed)=>
+        !Profiles.Any(o=>o.Id==proposed.Profile) || !Finishes.Any(o=>o.Id==proposed.Finish) || !Trims.Any(o=>o.Id==proposed.Trim)
+            ? "unknown_option" : proposed.Profile=="lap" && proposed.Trim=="standard" ? "demo_trim_constraint" : "accepted";
     private static string Message(string reason)=>reason switch {
         "accepted"=>"Draft accepted. The preview and specification now use this configuration.",
         "demo_trim_constraint"=>"Choose Wide demo width for this lap preview. This is a demo scene constraint, not a Diamond Kote compatibility or installation rule.",

@@ -41,7 +41,8 @@ public sealed class SessionState
 {
     public InsightState Insights { get; } = new();
     public ProductState Products { get; } = new();
-    public required SeedData Seed { get; init; }
+    public CommerceState Commerce { get; } = new();
+    public required SeedData Seed { get; set; }
     public required DateTimeOffset SeedBaseAt { get; init; }
     public string RunId { get; } = Guid.NewGuid().ToString("N");
     public long Revision { get; set; }
