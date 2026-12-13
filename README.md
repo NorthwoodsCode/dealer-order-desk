@@ -1,5 +1,7 @@
 # Dealer Order Desk
 
+**Visual review branch:** `feat/visual-experience-review` adds house exterior previews, saved-design comparisons, a visual Insights overview, shipment/receiving quantity bars and interactive price breakdowns. These changes await review before merging; the public demo remains on the approved main-branch release. [Open the review guide and local preview instructions](docs/VISUAL_REVIEW.md).
+
 A dealer design-to-order proof of concept: configure a product in 3D, calculate fictional USD pricing, save a quote and create a simulated order. Quote approvals, shipment receiving reports, an exception inbox, order visibility, geographic delivery tracking, source-outage recovery, support diagnostics and Insights complete the customer story.
 
 [Open the demo](https://northwoodscode.github.io/dealer-order-desk/) · [Technology stack](#technology-stack) · [Role alignment](#alignment-with-the-customer-solutions-developer-role) · [Build and run](#build-and-run) · [Build/deployment runs](https://github.com/NorthwoodsCode/dealer-order-desk/actions/workflows/pages.yml) · [Two-minute demo guide](docs/DEMO_GUIDE.md) · [Verification record](docs/IMPLEMENTATION_STATUS.md)

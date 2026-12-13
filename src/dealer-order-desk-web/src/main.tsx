@@ -87,7 +87,7 @@ function App() {
       const receiving=target.match(/^#\/orders\/([^/]+)\/receiving$/)?.[1];
       if(target==='#/attention') next={kind:'attention'};
       else if(receiving) next={kind:'receiving',receiving:await client.getReceiving(decodeURIComponent(receiving))};
-      else if(quote) next={kind:'commerce',commerce:await client.getCommerce(),quoteId:quote[1]};
+      else if(quote) next={kind:'commerce',commerce:await client.getCommerce(),quoteId:quote[1]==='compare'?undefined:quote[1]};
       else if (product) next = {kind:'products',products:await client.getProductExplorer(decodeURIComponent(product),trigger),openedAt:lookupStarted};
       else if (tracking) next = {kind:'tracking',tracking:await client.getTracking(decodeURIComponent(tracking),trigger)};
       else if (order) next = {kind:'detail', detail:await client.getOrder(decodeURIComponent(order),trigger)};
@@ -261,7 +261,7 @@ function App() {
         {view.kind==='receiving'&&<ReceivingView key={`${view.receiving.runId}:${demo.revision}:${receivingId}`} data={view.receiving}/>}
         {view.kind==='insights'  && <InsightsView startExample={()=>void startJourney('saved')}/>}
         {view.kind==='scenarios' && <JourneyCards busy={controlBusy} start={id=>void startJourney(id)}/>}
-        {view.kind==='commerce'&&<CommerceView key={`${view.commerce.runId}:${demo.revision}:${view.quoteId||'list'}`} data={view.commerce} quoteId={view.quoteId}/>}
+        {view.kind==='commerce'&&<CommerceView key={`${view.commerce.runId}:${demo.revision}:${view.quoteId||'list'}`} data={view.commerce} quoteId={view.quoteId} compareOnly={route==='#/quotes/compare'}/>}
         {isOrders&&<section className="commerce-orders-prompt"><div><strong>Planning your next project?</strong><p>Configure a product in 3D, compare sample pricing and create a simulated order.</p></div><a className="button" href="#/quotes">Start designing & quoting →</a></section>}
         {isOrders && <section className="panel orders-panel">
           <form className="filters" onSubmit={e=>e.preventDefault()}><label className="search-label">Search orders<div className="search-field"><Icon name="search"/><input type="search" placeholder="Order number or purchase order" maxLength={100} value={search} onChange={e=>filter(e.target.value,status)}/></div></label><label>Last verified status<select value={status} onChange={e=>filter(search,e.target.value)}><option value="all">All statuses</option><option>Not checked</option><option>Processing</option><option>Partially shipped</option><option>Shipped</option></select></label><button type="button" onClick={()=>filter('','all')}>Clear filters</button></form>

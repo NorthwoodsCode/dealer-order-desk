@@ -1,3 +1,4 @@
+import {ShipmentQuantityVisual} from './quantity-visuals';
 import type {Tracking} from './client';
 import {CopyReference,Icon,time} from './views';
 import {age,arrivalWindow} from './time';
@@ -21,6 +22,7 @@ export function TrackingView({tracking:t,busy,autoRefresh,setAutoRefresh,investi
       <Icon name={t.outcome==='fresh'&&!late?'check':'warning'}/><div><h2>{label}</h2><p>{t.outcome!=='fresh'?t.message:late?'This is a saved position. Check location for a new verification.':complete?'The simulated route has reached its endpoint. Delivery has not been confirmed.':'Accelerated playback advances along a fictional route. This is not a delivery promise.'}</p>{p && (saved || t.outcome!=='fresh') && <p>The marker and arrival estimate are from the last verified update.</p>}</div>
     </section>
     {t.supportReference && <section className="panel tracking-reference"><CopyReference reference={t.supportReference} key={t.supportReference}/><button disabled={busy} onClick={()=>investigate(t.supportReference!)}><Icon name="support"/>Investigate as demo support</button></section>}
+    <ShipmentQuantityVisual shipment={s}/>
     <div className="shipment-overview">
       <section className="panel shipment-summary"><div className="section-heading"><div><div className="talking-point-heading"><h2>On this shipment</h2><TalkingPoint compact label="shipment contents" text={talkingPoints.shipment}/></div><p>{s.shipmentId} · {s.vehicleLabel}</p></div></div>
         <ul>{s.lines.map(l=><li key={l.sku}><strong>{l.quantity}</strong><span>{l.description}</span></li>)}</ul>

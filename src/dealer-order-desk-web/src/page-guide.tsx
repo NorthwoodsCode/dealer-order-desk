@@ -19,7 +19,7 @@ const guides = {
   },
   receiving: {
     title:'Receiving report',audience:'Dealers receiving a shipment and support staff investigating reported shortages.',
-    steps:['Enter an explicit received quantity for every assigned product.','Review discrepancies and submit a dealer report. Source order quantities stay separate.','Support records a response or simulated resolution; corrections preserve history.'],
+    steps:['Enter an explicit received quantity for every assigned product.','Review discrepancies and submit a dealer report. The receiving chart reflects submitted quantities; source order quantities stay separate.','Support records a response or simulated resolution; corrections preserve history.'],
     value:'Gives support the order, shipment and per-product discrepancy without requiring the dealer to repeat the details.',
     example:'DEMO-1042 has twelve siding units on this vehicle. Reporting ten received creates a two-unit shortage report.',
     say:'The received count belongs to this shipment. A reported shortage is different from items that have not shipped yet.'
@@ -35,7 +35,7 @@ const guides = {
   workspace: {
     title: 'Follow a project from design to order',
     audience: 'Dealer sales staff preparing quotes and customer-success teams assessing use of the quoting workflow.',
-    steps: ['Choose Start a quote in 3D to configure and price a design.', 'Return here to review saved projects, quoted value and quote-to-order activity.'],
+    steps: ['Choose Start a quote in 3D to configure and price a design.', 'Save two options, then Compare saved designs. Match the appearance, quantities and fulfillment before comparing totals.'],
     value: 'Keeping the project and its commercial history together could simplify dealer follow-up. Conversion gives Wausau a way to assess use of the workflow.',
     example: 'One converted order from one saved quote shows 100% conversion for this small session. Quoted value is not revenue.',
     say: 'The same project moves from product selection to a saved quote and a separate order.'
@@ -43,7 +43,7 @@ const guides = {
   configure: {
     title: 'See the design and understand its price',
     audience: 'Dealer sales staff explaining product choices and a sample estimate to a customer.',
-    steps: ['Load showroom example, then inspect Front, Angled or Detail views and select components.', 'Choose a color or profile, apply the design, and compare quantities, discount, fulfillment and the updated total.', 'Save the demo quote when the accepted design and price are ready for review.'],
+    steps: ['Load showroom example, inspect the house exterior in Front, Angled or Detail view, or switch to Product assembly.', 'Choose a color or profile, apply the design, then select price-chart steps to inspect materials, discount and fulfillment.', 'Save the demo quote when the accepted design and price are ready for review.'],
     value: 'Connecting visual choices to an itemized price could make dealer conversations clearer and help Wausau identify configuration friction.',
     example: 'The Graphite showroom preset is $1,100.10 before tax. Apply White to see $1,024.10, a $76 decrease. Diamond Kote names are used with a custom illustration, approximate colors and fictional prices and rules.',
     say: 'The dealer can see the selected appearance and understand the price impact before saving.'
@@ -75,7 +75,7 @@ const guides = {
   products: {
     title: 'Explain the products behind an order',
     audience: 'Dealer sales and service staff discussing the materials on a placed order or exploring a new design.',
-    steps: ['Select siding, trim or fasteners to connect the illustration with order quantities and sample SKUs.', 'Use the camera presets to inspect the assembly. Explore configuration starts a separate draft; Build a quote opens pricing.'],
+    steps: ['Select siding, trim or fasteners to connect the illustration with order quantities and sample SKUs.', 'Use the camera presets to inspect the illustrative house or product assembly. Explore configuration starts a separate draft; Build a quote opens pricing.'],
     value: 'Visual context could make product conversations easier for Wausau’s dealers. A separate draft lets them explore another option while retaining the placed order’s record.',
     example: 'The Diamond Kote scene is a custom 3D illustration, not manufacturer CAD or a scale model. A static preview and component controls remain available if 3D rendering is unavailable.',
     say: 'The illustration makes the order’s product information easier to explain.'
@@ -83,7 +83,7 @@ const guides = {
   tracking: {
     title: 'Connect delivery progress to the right materials',
     audience: 'Dealer receiving and service teams preparing for a delivery or answering an arrival question.',
-    steps: ['Read On this shipment before the map; materials still awaiting shipment are listed separately.', 'Inspect the route, checkpoints, arrival estimate and last verified position. Use Check location for a new check.'],
+    steps: ['Read the quantity bars before the map: assigned materials and items still unshipped are shown separately for each product.', 'Inspect the route, checkpoints, arrival estimate and last verified position. Use Check location for a new check.'],
     value: 'Shipment contents plus location and freshness could help Wausau’s dealers plan receiving and avoid assigning one vehicle’s arrival estimate to every item on an order.',
     example: 'The 12 shipped siding units belong to this example; the eight remaining units do not share its arrival estimate. Vehicle, route and estimates are simulated. Reaching the endpoint does not confirm delivery.',
     say: 'The useful answer is which materials are on the vehicle, where it was last verified and how current that information is.'
@@ -107,7 +107,7 @@ const guides = {
   insights: {
     title: 'Use each metric to guide an improvement',
     audience: 'Wausau customer-success, operations and portal development teams assessing dealer experience and service reliability.',
-    steps: ['Choose This demo session for observed interactions or Fictional business example for the larger illustrative dataset.', 'Open Calculation, example & next action on a metric. Inspect source records or download JSON to see what supports the result.', 'Compare dealer adoption, answers found, search failures, freshness, support demand, delivery accuracy and 3D experience. Follow design-to-order activity for quote metrics.'],
+    steps: ['Choose This demo session for observed interactions or Fictional business example for the larger illustrative dataset.', 'Select an outcome in the verification chart to inspect recent checks. Expand operational or 3D metrics for their calculations and next actions.', 'The session overview includes scoped quote activity and exception categories. The fictional week uses its own delivery and support records. Download evidence to inspect the source snapshots.'],
     value: 'These measures could help Wausau prioritize onboarding, clearer partial-shipment information, slow or failing feeds, and configuration improvements.',
     example: 'In the fictional dataset, 12 of 20 eligible dealers gives 60% adoption: a prompt to investigate onboarding. These are not Wausau results; positive feedback alone does not prove avoided calls.',
     say: 'Every number should point to a decision about the dealer experience.'
@@ -116,7 +116,7 @@ const guides = {
 
 export function guideForPage(route: string, createdOrder = false): Guide | undefined {
   if (route === '#/orders') return guides.orders;
-  if (route === '#/quotes') return guides.workspace;
+  if (route === '#/quotes' || route === '#/quotes/compare') return guides.workspace;
   if (/^#\/quotes\/[^/]+$/.test(route)) return guides.quote;
   if (route === '#/attention') return guides.attention;
   if (/^#\/orders\/[^/]+\/receiving$/.test(route)) return guides.receiving;
