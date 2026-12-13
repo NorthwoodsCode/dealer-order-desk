@@ -1,8 +1,14 @@
 # Implementation and verification status
 
-The follow-up [specification re-review](REVIEW.md) records the corrected clipboard feedback, expanded push-trigger coverage, clean setup verification, and additional browser cases. The latest tracking navigation refinement is recorded first; previous published extension records and original gates remain below.
+The follow-up [specification re-review](REVIEW.md) records the corrected clipboard feedback, expanded push-trigger coverage, clean setup verification, and additional browser cases. The latest visual experience release is recorded first; previous published extension records and original gates remain below.
 
 This record distinguishes the compiled application, hosted deployment, browser emulation and physical device testing.
+
+## Visual experience
+
+The five reviewed enhancements are merged and published: illustrative house exterior, saved-design comparison, visual Insights, shipment/receiving breakdowns and interactive pricing. Build `0d95df3763b5e358f8f11be6f5edd7380354edc5` passed **68 C# tests, six formatting tests and all 63 browser cases**, strict TypeScript and Release compilation. GitHub's live checks and all six independent public visual cases passed; responsive coverage included light/dark tablet and phone layouts.
+
+The previous release is retained as `rollback/pre-visual-experience`. Reverting merge `a571fac03e85f0650c9395f57c5315989b3e42a1` was rehearsed without conflicts in an isolated checkout. [Release, artifact and verification details](VISUAL_RELEASE.md) · [Feature walkthrough](VISUAL_REVIEW.md) · [Exact rollback procedure](ROLLBACK.md).
 
 ## Tracking discovery
 

@@ -1,0 +1,116 @@
+{
+  "status": "Published and verified",
+  "approvedByOwner": true,
+  "releaseCommit": "0d95df3763b5e358f8f11be6f5edd7380354edc5",
+  "mergeCommit": "a571fac03e85f0650c9395f57c5315989b3e42a1",
+  "reviewedApplicationCommit": "d293bb12b96f3db6f3ceb05b51cb698f40e22cd2",
+  "applicationMatchesReviewedBranch": true,
+  "workflow": {
+    "runId": 49067574242,
+    "url": "https://github.com/NorthwoodsCode/dealer-order-desk/actions/runs/49067574242",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "name": "build",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-12-13T04:38:05Z",
+        "completedAt": "2026-12-13T04:44:07Z"
+      },
+      {
+        "name": "deploy",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-12-13T04:44:10Z",
+        "completedAt": "2026-12-13T04:45:21Z"
+      }
+    ]
+  },
+  "rollback": {
+    "status": "Passed",
+    "checkedAt": "2026-12-13T04:38:00.376659+00:00",
+    "testedHead": "0d95df3763b5e358f8f11be6f5edd7380354edc5",
+    "mergeToRevert": "a571fac03e85f0650c9395f57c5315989b3e42a1",
+    "baselineTag": "rollback/pre-visual-experience",
+    "baselineCommit": "61621cecbae347df2d1c0ff665921d08bc642ed1",
+    "command": "git revert --no-commit -m 1 a571fac03e85f0650c9395f57c5315989b3e42a1",
+    "conflicts": false,
+    "matchesBaselineExcept": [
+      "docs/ROLLBACK.md",
+      "docs/VISUAL_RELEASE.md"
+    ],
+    "mainModifiedByRehearsal": false,
+    "previousArtifact": {
+      "path": "artifacts/rollback-pre-visual-experience.zip",
+      "files": 27,
+      "buildId": "46ae8ced19446db819bc7b1fe14dee9e6ae8cfe6",
+      "sha256": "405e89a558260cd49621c2eb7a4f1228657461c152af44e7d6dacb4a0be6ed9f",
+      "contentsComparedByteForByte": true
+    }
+  },
+  "provenance": "Branch review captures and verification records retain their original build identifiers. Live-release evidence is recorded separately.",
+  "recordedAt": "2026-12-13T04:48:49.299182+00:00",
+  "publicUrl": "https://northwoodscode.github.io/dealer-order-desk/",
+  "build": {
+    "buildId": "0d95df3763b5e358f8f11be6f5edd7380354edc5",
+    "builtAt": "2026-12-13T04:39:43.210Z"
+  },
+  "verification": {
+    "core": {
+      "total": 68,
+      "passed": 68,
+      "failed": 0,
+      "notExecuted": 0
+    },
+    "formattingCases": 6,
+    "typeScript": "Passed",
+    "releaseBuild": "Passed",
+    "browserSuite": {
+      "startTime": "2026-12-13T04:39:43.893Z",
+      "duration": 201987.24599999998,
+      "expected": 63,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "liveWorkflow": {
+      "status": "Passed",
+      "checkedAt": "2026-12-13T04:45:17.461Z",
+      "errors": [],
+      "evidence": "docs/verification/visual-actions-live-smoke.json"
+    },
+    "independentLiveVisualSuite": {
+      "startTime": "2026-12-13T04:46:15.407Z",
+      "duration": 52085.949,
+      "expected": 6,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "responsiveCombinations": 20,
+    "viewports": [
+      "1180x820",
+      "768x1024",
+      "390x844"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "horizontalOverflow": false,
+    "pageErrors": [],
+    "liveScreenshotCount": 32,
+    "liveScreenshotDirectory": "artifacts/visual-live-check/docs/screenshots/visual-review",
+    "visuallyInspectedLiveCaptures": [
+      "house-panel.png",
+      "insights-panel.png"
+    ]
+  },
+  "deployedArtifact": {
+    "directory": "artifacts/visual-deployed-pages",
+    "files": 27,
+    "archive": "artifacts/dealer-order-desk-visual-deployed.zip",
+    "sha256": "8910a1fe1ee65f0e644a463580937ec2b5c07d4a454a30850f32efe895fe54b7",
+    "contentsComparedByteForByte": true
+  }
+}
