@@ -1,6 +1,6 @@
 # Implementation and verification status
 
-The follow-up [specification re-review](REVIEW.md) records the corrected clipboard feedback, expanded push-trigger coverage, clean setup verification, and additional browser cases. The published exception inbox extension is recorded first; previous published extension records and original gates remain below.
+The follow-up [specification re-review](REVIEW.md) records the corrected clipboard feedback, expanded push-trigger coverage, clean setup verification, and additional browser cases. The latest tracking navigation refinement is recorded first; previous published extension records and original gates remain below.
 
 This record distinguishes the compiled application, hosted deployment, browser emulation and physical device testing.
 
@@ -8,7 +8,13 @@ This record distinguishes the compiled application, hosted deployment, browser e
 
 Order pages now provide a consistent **Shipment tracking** section. DEMO-1042 exposes its assigned map through **Track shipment**. DEMO-1045 and other untracked orders explain the missing route, even when their last verified status is Shipped. Eligible accounts can choose **View DEMO-1042 map example**, explicitly labeled as a different order; navigation preserves the current session. Unsupported accounts and inaccessible-order responses do not expose the shortcut. Direct untracked routes provide the same next step. **Order quantities** now names the separate quantities table.
 
-Local Release build `local-c5aabe4b229b` passed strict TypeScript and the six existing tracking browser cases. Both new navigation/layout cases passed after correcting an exact-text test selector. Light/dark desktop, tablet and phone layouts had no horizontal overflow or page errors; selected captures were visually inspected. [Local verification](verification/tracking-discovery-local.json) · [Desktop](screenshots/tracking-discovery-light-desktop.png) · [Phone](screenshots/tracking-discovery-dark-phone.png). Publication is being completed through the main-branch release workflow.
+Local Release build `local-c5aabe4b229b` passed strict TypeScript and the six existing tracking browser cases. Both new navigation/layout cases passed after correcting an exact-text test selector. Light/dark desktop, tablet and phone layouts had no horizontal overflow or page errors; selected captures were visually inspected. [Local verification](verification/tracking-discovery-local.json) · [Desktop](screenshots/tracking-discovery-light-desktop.png) · [Phone](screenshots/tracking-discovery-dark-phone.png).
+
+[Workflow 49046128668](https://github.com/NorthwoodsCode/dealer-order-desk/actions/runs/49046128668) built commit `46ae8ced19446db819bc7b1fe14dee9e6ae8cfe6` and passed **68 C# tests, six formatting tests and all 57 browser cases**, strict TypeScript and Release compilation. The hosted browser suite took 172.4 seconds with no failed, skipped or flaky cases.
+
+The tested 27-file Pages artifact is retained in `artifacts/tracking-discovery-deployed-pages/`; the refreshed ZIP was compared byte for byte. Generated screenshots and the WebM were refreshed from Actions. The 197.07-second H.264 backup plays at 4× slower speed and decoded fully without errors. The preceding release's ZIP and recordings remain under the `attention-` backup names. The six local tracking captures remain in `artifacts/tracking-discovery-local-screenshots/`. [Release evidence](verification/tracking-discovery-release.json).
+
+**Publication pending:** the build completed successfully, but GitHub has queued the deployment job without assigning a runner. No environment approval is pending. The public build still identifies `2400a55dfc9b3609f511d31fc4d126bcc1fc9aac`; the new UI and public-site verification await deployment. The workflow link above provides the current status. A documentation-only follow-up records the verified artifact without starting another build.
 
 ## Exception inbox
 

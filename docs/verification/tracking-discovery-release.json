@@ -1,0 +1,469 @@
+{
+  "status": "Build verified; deployment queued",
+  "recordedAt": "2026-12-13T00:49:38.341359+00:00",
+  "build": {
+    "buildId": "46ae8ced19446db819bc7b1fe14dee9e6ae8cfe6",
+    "builtAt": "2026-12-13T00:33:12.170Z"
+  },
+  "url": "https://northwoodscode.github.io/dealer-order-desk/",
+  "workflow": {
+    "id": 49046128668,
+    "url": "https://github.com/NorthwoodsCode/dealer-order-desk/actions/runs/49046128668",
+    "conclusion": null,
+    "attempt": 1
+  },
+  "hostedVerification": {
+    "core": {
+      "total": 68,
+      "executed": 68,
+      "passed": 68,
+      "failed": 0,
+      "notExecuted": 0
+    },
+    "formattingCases": 6,
+    "strictTypeScript": "Passed",
+    "releaseBuild": "Passed",
+    "browser": {
+      "startTime": "2026-12-13T00:33:12.847Z",
+      "duration": 172373.08,
+      "expected": 57,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "artifacts": "artifacts/tracking-discovery-actions/verification-evidence"
+  },
+  "artifact": {
+    "directory": "artifacts/tracking-discovery-deployed-pages",
+    "fileCount": 27,
+    "zip": "artifacts/dealer-order-desk-deployed.zip",
+    "zipSha256": "405e89a558260cd49621c2eb7a4f1228657461c152af44e7d6dacb4a0be6ed9f",
+    "zipContentsMatchDownloadedArtifact": true,
+    "previousZip": "artifacts/attention-deployed-backup.zip"
+  },
+  "screenshots": {
+    "source": "Actions browser tests and workflow recording for this build; these are not public-site captures.",
+    "count": 90,
+    "files": [
+      {
+        "file": "docs/screenshots/attention-approval.png",
+        "sha256": "d169c2d07e2d424d5c372f5af072dac3b4efc20fff0db28604aaf00829508876"
+      },
+      {
+        "file": "docs/screenshots/attention-approved-quote.png",
+        "sha256": "997ee450c148e10592fb192c59feaa8ceb1b8be33961f6fb4b4c4eb40b501757"
+      },
+      {
+        "file": "docs/screenshots/attention-dark-desktop.png",
+        "sha256": "113b1d6374a3a0d1fd3ec1dc4aabd6b9c0ae78634512d36831a23f77e5978d59"
+      },
+      {
+        "file": "docs/screenshots/attention-dark-phone.png",
+        "sha256": "a32b09b9101c2566ac4fa0ab2b7f3689ed73f50b0034e54f3401693e42ea6c9d"
+      },
+      {
+        "file": "docs/screenshots/attention-dark-tablet.png",
+        "sha256": "6817b1d2fff893ec6966b8d3c1987bbf0b22beaf0899a73940eab7d4d45a8117"
+      },
+      {
+        "file": "docs/screenshots/attention-light-desktop.png",
+        "sha256": "08e5c73376190d144b6c25c307580a0b4f0233136624a143d9fa5228c5a15d72"
+      },
+      {
+        "file": "docs/screenshots/attention-light-phone.png",
+        "sha256": "1dee5cb4bf64327ecf1aed98b9c78ed635ebb35fa682aad62567f232b7c1ada4"
+      },
+      {
+        "file": "docs/screenshots/attention-light-tablet.png",
+        "sha256": "b758be6adb7c903bd8b38d91989772da091367df591e21a3d934a1bf205990c2"
+      },
+      {
+        "file": "docs/screenshots/attention-receiving-report.png",
+        "sha256": "c289182441856951276706e8d12fc3755c6ba6d65366542b71d9f0b60c64db6a"
+      },
+      {
+        "file": "docs/screenshots/attention-shortage-resolved.png",
+        "sha256": "e91e77d3dcc75a0259c857f22c2676c0ff996666fff4a6a87d7a4dfa80cd0eb3"
+      },
+      {
+        "file": "docs/screenshots/attention-shortage.png",
+        "sha256": "2dd377ad6f801de0e7f8ee178267e2a78e7d11704b7e1de81a69f7644f08a47a"
+      },
+      {
+        "file": "docs/screenshots/cached-order.png",
+        "sha256": "33023bbe9a8288cb7439cb98ef39ce4402a9177c9d039fe5c101cd2d4f8ed779"
+      },
+      {
+        "file": "docs/screenshots/commerce-configure-price.png",
+        "sha256": "f3ba0f708792c2cad13cda3fd0bda6c8ffd8afabf7a01483a130113a6a95548a"
+      },
+      {
+        "file": "docs/screenshots/commerce-created-order.png",
+        "sha256": "969ff015f41f68c284c9cad4447842052abc51e4d235ef31aa6772b0b2c6ec22"
+      },
+      {
+        "file": "docs/screenshots/commerce-handoff-outage.png",
+        "sha256": "497d2b3c6f1a22af3972f39f72797200e91407bd9d0ed035852b1812e6d3ceda"
+      },
+      {
+        "file": "docs/screenshots/commerce-order-confirmation.png",
+        "sha256": "7ea7526f6a87a96732314d12eac38a3e2fe9d1584e477b9777c27f489364e231"
+      },
+      {
+        "file": "docs/screenshots/commerce-quote-review.png",
+        "sha256": "7da47bdbbeaf1f4a24c8c2f32b51cd6781ec026556b8a7c190405170e84309fb"
+      },
+      {
+        "file": "docs/screenshots/commerce-showroom-example.png",
+        "sha256": "feb42216eb60b40993f4dcfda121c9d09f0a5836dd91480be73a0171d74e59f7"
+      },
+      {
+        "file": "docs/screenshots/commerce-workspace.png",
+        "sha256": "2f0f5a9dfd8371a36adae24f2bdc57f68811f196af4582f4d1237e0a37456aa3"
+      },
+      {
+        "file": "docs/screenshots/dark-cached-order.png",
+        "sha256": "3e5a6579f5dca30c39e8d4ef3626273a71e94399fc016334ad2d0f1f329f5168"
+      },
+      {
+        "file": "docs/screenshots/dark-commerce-configure-price.png",
+        "sha256": "94d0fc516db311fd78ee01c3f203551a4ea28af76a5bf990998107fd32e1f637"
+      },
+      {
+        "file": "docs/screenshots/dark-commerce-created-order.png",
+        "sha256": "6b228c02882e86ec47cd92c03151ee28a7a795128f29014a5e6cbdbd1de34b66"
+      },
+      {
+        "file": "docs/screenshots/dark-commerce-handoff-outage.png",
+        "sha256": "2922ae5aa03e3706708b1cc6b310818924f5f7be289bc616743087460e1aeb68"
+      },
+      {
+        "file": "docs/screenshots/dark-commerce-order-confirmation.png",
+        "sha256": "0adfe059dc56d0d58079bb281713f450828365aea222921b67623389cf3e6758"
+      },
+      {
+        "file": "docs/screenshots/dark-commerce-quote-review.png",
+        "sha256": "29d157063626b5e6083d1e9087d2c3b24b5b7d8e78cd36df6c7a05937270d277"
+      },
+      {
+        "file": "docs/screenshots/dark-commerce-showroom-example.png",
+        "sha256": "1b587804e52b7b70d678dce25890b4dccd561084ab667b3b8c235e832b7634a2"
+      },
+      {
+        "file": "docs/screenshots/dark-commerce-workspace.png",
+        "sha256": "2084cfe689fa2f291ba51437efe7f6f01e91032000adf1ffada85d3c8385ca0b"
+      },
+      {
+        "file": "docs/screenshots/dark-fresh-order.png",
+        "sha256": "d2b9fc572b19fe0489acb9852e764feac96f4bd2cb97ce4315177383fafd57cc"
+      },
+      {
+        "file": "docs/screenshots/dark-insights-example.png",
+        "sha256": "2c1256d142ca1007055f3fdfdc2a32eb4eb9206bd84fe77661c86aa816792c6d"
+      },
+      {
+        "file": "docs/screenshots/dark-insights-session.png",
+        "sha256": "ec59f77d774de9293595fd5ce879290f048d57827ce8863bf74f1abce13959ca"
+      },
+      {
+        "file": "docs/screenshots/dark-journey-delivery-complete.png",
+        "sha256": "b747c903ec26f1f14296c28c1be0432d328d43543814c1a02bb9d9bc93471ca1"
+      },
+      {
+        "file": "docs/screenshots/dark-journey-delivery.png",
+        "sha256": "5aaa36e6b88658a7ca8edec5239921414b48c4ff2c6483c33b8bf909607afb1d"
+      },
+      {
+        "file": "docs/screenshots/dark-orders.png",
+        "sha256": "a285dbb6898a58c82b2d6599066f0f8b03571d70f45f773bd9d452e39e688e2d"
+      },
+      {
+        "file": "docs/screenshots/dark-presenter-tools.png",
+        "sha256": "67122d86c84ba2719ac3c7d02e7250dbfe2d7bfd1a2e7f0b95239cc6e76093e6"
+      },
+      {
+        "file": "docs/screenshots/dark-product-configuration.png",
+        "sha256": "876b946a067536a35fd8af5f84977bfc472dabf2a7d830e2c5801e899be8ec7f"
+      },
+      {
+        "file": "docs/screenshots/dark-product-explorer.png",
+        "sha256": "4ee360e3edf6a47e2e0b7e32c5fa0b2054dd49724d04ede58bcf2049624e0026"
+      },
+      {
+        "file": "docs/screenshots/dark-product-insights.png",
+        "sha256": "7691c4bc612679cbb79b217019fec49bbe9dec8caf9811d0987487bce8bb0c3e"
+      },
+      {
+        "file": "docs/screenshots/dark-scenarios.png",
+        "sha256": "85f53422cf2c92ba46d68b208e1d035ba6312edc770bd930841d1579c2ae65df"
+      },
+      {
+        "file": "docs/screenshots/dark-support-investigation.png",
+        "sha256": "c50d24ee636d9cb697200f743ed45b66e5c3278e2df69f00b32e3acc1a3b6253"
+      },
+      {
+        "file": "docs/screenshots/dark-tracking-outage.png",
+        "sha256": "0384414c84d9ec4645da104f88940423462603c26decf3e3a1021d4ecc8fce99"
+      },
+      {
+        "file": "docs/screenshots/dark-tracking-recovered.png",
+        "sha256": "aee6b3a62208aa309014e008012ea1cbd0383b66b9a61ec969843424898ee8fc"
+      },
+      {
+        "file": "docs/screenshots/dark-tracking-support.png",
+        "sha256": "bde65dfe7dbe4203f717b0161325e1a2f7fd741d1c1debc01bd6e96a87226c4d"
+      },
+      {
+        "file": "docs/screenshots/dark-tracking.png",
+        "sha256": "2f76bcedacae551fd44384bcae12a189224c2150b903acd77e9b9f504843698d"
+      },
+      {
+        "file": "docs/screenshots/dark-unavailable-order.png",
+        "sha256": "4cd33fd2c4191e3b08391a6d44fda35e2bdbbe9cec66f2d4564aa5a5d617b753"
+      },
+      {
+        "file": "docs/screenshots/fresh-order.png",
+        "sha256": "fc0a38a683d3c42afe85d983cf8c2ad4ed52d64d88fa17b70faeb9ed46fff7da"
+      },
+      {
+        "file": "docs/screenshots/insights-example.png",
+        "sha256": "7609d0538fb808dd592d1f2d482ab799ff08b88a025e13abfd6120e7261f4694"
+      },
+      {
+        "file": "docs/screenshots/insights-session.png",
+        "sha256": "728b88c956a0fb1bd043241d26f6109c5d4b60b306f3caeb888907d4c73224f3"
+      },
+      {
+        "file": "docs/screenshots/journey-delivery-complete.png",
+        "sha256": "689035335a984d9b550d64a0805d77529d9195daf69c2527342da51a6e3244e2"
+      },
+      {
+        "file": "docs/screenshots/journey-delivery.png",
+        "sha256": "a2ec6cd4fedfb6240414b0feae072651b8bbdf5efa1d948a652b677088edc6a6"
+      },
+      {
+        "file": "docs/screenshots/journey-partial.png",
+        "sha256": "ffdee3b1ecf950347d98136cf076003b52e62f38470d3a0340e30a1b71b8144d"
+      },
+      {
+        "file": "docs/screenshots/journey-saved-complete.png",
+        "sha256": "e6af97306f642cb579a792762c61c7fbee12e8b942a69467904dec8ffff6b30f"
+      },
+      {
+        "file": "docs/screenshots/journey-saved.png",
+        "sha256": "7430457d8e7d12e182a5c7a363e0abc9a87029823de2e3e672e632fc3c4ce920"
+      },
+      {
+        "file": "docs/screenshots/journey-unavailable-complete.png",
+        "sha256": "16a9ee07c7a20a0977111a6f63adb6e98ce8c706c8620956c4c52883dce1df86"
+      },
+      {
+        "file": "docs/screenshots/journey-unavailable.png",
+        "sha256": "a6104b96131ae726013fc48096afc95940a5ba4e3b4d9c17b6a3b11029cf4c5c"
+      },
+      {
+        "file": "docs/screenshots/orders.png",
+        "sha256": "620501dc43cd50574d3cd7f3e4175f3133d62af6965bf72cd8fcb610bd3f5182"
+      },
+      {
+        "file": "docs/screenshots/page-guide-configure.png",
+        "sha256": "b5025bb68c0bbfd49f4df1908d2d1bc1d41e0501d01a26aec97238c4009427b3"
+      },
+      {
+        "file": "docs/screenshots/page-guide-dark-desktop.png",
+        "sha256": "7385be4210fba8e719407440f7a6c4ffa98d2b329df9ce4369ffeff3f177e85e"
+      },
+      {
+        "file": "docs/screenshots/page-guide-dark-phone.png",
+        "sha256": "321f9744a55de7e8ac64db6369180673a52b5d278ddf88b9bb64ed58b812d68a"
+      },
+      {
+        "file": "docs/screenshots/page-guide-dark-tablet.png",
+        "sha256": "d597079a93924ffdf2f9d5c8dbe82f8cc00e03c29632e0e6eb1180854b0dbfce"
+      },
+      {
+        "file": "docs/screenshots/page-guide-insights.png",
+        "sha256": "8aee480f54fde6e902b0a30f6c5656b3aa11b1d9f5dc983f04d27daad3c7688d"
+      },
+      {
+        "file": "docs/screenshots/page-guide-light-desktop.png",
+        "sha256": "0d0273d02fcd7f0b2ba6b86f1b60d97dd7fcd5fb1f783aeffaec233856dbbc6f"
+      },
+      {
+        "file": "docs/screenshots/page-guide-light-phone.png",
+        "sha256": "0f0389da6512adc8886702eeb74509119fb95ad03f92e9c273b1ff95eb252b9f"
+      },
+      {
+        "file": "docs/screenshots/page-guide-light-tablet.png",
+        "sha256": "565569876d1e53b8115c3492bddc468193a02f6ae0f2468de8420aa6b5b5ef1a"
+      },
+      {
+        "file": "docs/screenshots/presenter-tools.png",
+        "sha256": "452ade22ba30f82874812f9da84cafae3bde8bbb92664db85f7ec55b1d0f92e6"
+      },
+      {
+        "file": "docs/screenshots/product-configuration.png",
+        "sha256": "91a412d16aae380d1c2343062bdd0da631e9668a0c0446a97ad3dc6b1f475e48"
+      },
+      {
+        "file": "docs/screenshots/product-explorer.png",
+        "sha256": "ec46ab510ec55f1db76380635144e8e31100565a2e417061f02a008092a3f384"
+      },
+      {
+        "file": "docs/screenshots/product-insights.png",
+        "sha256": "b1594c47e0e2d8097180f0bce0e878947ed3325595ee35543cd21e4c147551c8"
+      },
+      {
+        "file": "docs/screenshots/receiving-dark-desktop.png",
+        "sha256": "0de8a3367119ebe630b66f721ef5f0be470a14b6dc8e1736b947cbd4585d1259"
+      },
+      {
+        "file": "docs/screenshots/receiving-dark-phone.png",
+        "sha256": "2ec84f0d1e0eb38b3b672d4fc8ad2e4bb14baece8014bdeb7edf0823e717703d"
+      },
+      {
+        "file": "docs/screenshots/receiving-dark-tablet.png",
+        "sha256": "3d04ac98a7dbb816f5eb1de8981b07d572a24da6f966e525dc14f2a0575b14a1"
+      },
+      {
+        "file": "docs/screenshots/receiving-light-desktop.png",
+        "sha256": "7874697ef8c4b7d6f2178fe1ef9fb8060abbfb77143cd427b8be84f95b6258e8"
+      },
+      {
+        "file": "docs/screenshots/receiving-light-phone.png",
+        "sha256": "f05445e3dcdec3e996a1ccb76e0dbea7729e2f8d68fddb8464bfba76a3f2d0df"
+      },
+      {
+        "file": "docs/screenshots/receiving-light-tablet.png",
+        "sha256": "4324d4052f5d5b51424055c748a47dbc4a6e2c218b610f6123e272ff23596a7d"
+      },
+      {
+        "file": "docs/screenshots/scenarios.png",
+        "sha256": "c9c12b61b682c75f3b1cfb1910b5da3835e3374df77a665b1f9220d5cb39625c"
+      },
+      {
+        "file": "docs/screenshots/support-investigation.png",
+        "sha256": "3ac5c5be3574958b29c22881bbf4233e000054827fd1f45529c4d65da1d27480"
+      },
+      {
+        "file": "docs/screenshots/talking-point-3d.png",
+        "sha256": "cca15f0ebbb1029a48b1b84677a095fd5eaca15323b3689c831670be926bda2c"
+      },
+      {
+        "file": "docs/screenshots/talking-point-delivery.png",
+        "sha256": "39a3b911a92704f112c3ae4178d417faa361d0c40fa2ca4d9f5d39d13274f07a"
+      },
+      {
+        "file": "docs/screenshots/talking-point-metric.png",
+        "sha256": "850117a4185af1a399cbee293983d7b4683f093cd11a12ab9d2e73cf97f809c8"
+      },
+      {
+        "file": "docs/screenshots/talking-point-pricing.png",
+        "sha256": "30d7f709081272f5cd62fb58790e2c76c423ea22eaea688aceb7e2bd6a57f9f8"
+      },
+      {
+        "file": "docs/screenshots/tracking-discovery-dark-desktop.png",
+        "sha256": "d93f9545abacb04fe5783cf2847e7704b586d7e59ceb872a40074ae7ce4fb99c"
+      },
+      {
+        "file": "docs/screenshots/tracking-discovery-dark-phone.png",
+        "sha256": "8f185f21cca14c2977c42bf92fafe5824ca4876ca08d49508379157f18f0f846"
+      },
+      {
+        "file": "docs/screenshots/tracking-discovery-dark-tablet.png",
+        "sha256": "d82c7eb8f71928f80bfd95f49937f058a77966b3f51d7cd8d6893b46fe03d45b"
+      },
+      {
+        "file": "docs/screenshots/tracking-discovery-light-desktop.png",
+        "sha256": "4b30d4783666add930d9d0eebf9a0179fac62e47daee69139f5f0127d880b6f0"
+      },
+      {
+        "file": "docs/screenshots/tracking-discovery-light-phone.png",
+        "sha256": "92723ab25d06624b71e0bd240ef00ba100d68e5e8409b70a04cee5bef3051275"
+      },
+      {
+        "file": "docs/screenshots/tracking-discovery-light-tablet.png",
+        "sha256": "c37e9b635cddf450dcfc8f0922d6a1e0439f42ea96ace08a983598c5da6b4a5c"
+      },
+      {
+        "file": "docs/screenshots/tracking-outage.png",
+        "sha256": "2dbfc66208cd55193e297d732bbb403023858cb5733f756d0d4b18ccc3e02e34"
+      },
+      {
+        "file": "docs/screenshots/tracking-recovered.png",
+        "sha256": "9c9640338a874fb6776411f820e32f9b34b5b66fcfb76af1a4d3a8896d68b6e2"
+      },
+      {
+        "file": "docs/screenshots/tracking-support.png",
+        "sha256": "b3d6d12d7442f0d49c99fcefe45ccb293782fed7d926f1229daea265ae363c4b"
+      },
+      {
+        "file": "docs/screenshots/tracking.png",
+        "sha256": "99ef4cf939993c73dc93cafd5c0c247a96a3ae68eed30582a59d5214ddbaf199"
+      },
+      {
+        "file": "docs/screenshots/unavailable-order.png",
+        "sha256": "bfa57ca910512f8542e6af2a8d36def0e9b4467846a58ff43093954ac42aa53f"
+      }
+    ],
+    "localPreReleaseCopies": "artifacts/tracking-discovery-local-screenshots/",
+    "visualInspection": [
+      "light desktop",
+      "dark phone"
+    ]
+  },
+  "limitations": [
+    "Browser emulation is not physical-device verification.",
+    "Dedicated older captures not regenerated by this release and the slide deck retain prior provenance.",
+    "A documentation-only follow-up records release evidence with CI skipped; the deployed application build remains the commit above."
+  ],
+  "media": [
+    {
+      "file": "artifacts/dealer-order-desk-walkthrough.webm",
+      "sha256": "30a37f80953bbfd9246c626a64182b8401a971cfc8a3f9718408121b5eeb11c3",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "vp9",
+            "width": 1180,
+            "height": 820,
+            "r_frame_rate": "25/1"
+          }
+        ],
+        "format": {
+          "duration": "49.280000",
+          "size": "17705720"
+        }
+      },
+      "source": "Actions recording"
+    },
+    {
+      "file": "artifacts/dealer-order-desk-walkthrough.mp4",
+      "sha256": "2e46a5bc08023134219f51621195e8d62ecf35d83f9b550eecb2da19116163b6",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1180,
+            "height": 820,
+            "r_frame_rate": "15/1"
+          }
+        ],
+        "format": {
+          "duration": "197.066667",
+          "size": "14021611"
+        }
+      },
+      "source": "Local H.264 conversion of Actions recording; 4x slower, 15 fps; complete decode passed"
+    }
+  ],
+  "deployment": {
+    "status": "queued",
+    "runnerAssigned": false,
+    "pendingEnvironmentApprovals": [],
+    "observedPublicBuildId": "2400a55dfc9b3609f511d31fc4d126bcc1fc9aac",
+    "liveVerification": "Not yet run; waiting for deployment"
+  }
+}

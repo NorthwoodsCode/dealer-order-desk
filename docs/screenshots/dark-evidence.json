@@ -1,33 +1,33 @@
 {
-  "buildId": "2400a55dfc9b3609f511d31fc4d126bcc1fc9aac",
-  "builtAt": "2026-12-12T23:21:16.609Z",
+  "buildId": "46ae8ced19446db819bc7b1fe14dee9e6ae8cfe6",
+  "builtAt": "2026-12-13T00:33:12.170Z",
   "viewport": {
     "width": 1180,
     "height": 820
   },
-  "capturedAt": "2026-12-12T23:24:50.487Z",
-  "reference": "DOD-D8F24AA4D5AF44D7936C95984B9EB62F",
-  "verified": "Dec 12, 5:24:13 PM CST",
-  "recoveredAt": "Dec 12, 5:24:15 PM CST",
-  "sourceUpdated": "Dec 12, 3:24:13 PM CST",
+  "capturedAt": "2026-12-13T00:36:54.288Z",
+  "reference": "DOD-E9DB20FA40AC444AA62F9D27592874C7",
+  "verified": "Dec 12, 6:36:17 PM CST",
+  "recoveredAt": "Dec 12, 6:36:19 PM CST",
+  "sourceUpdated": "Dec 12, 4:36:17 PM CST",
   "tracking": {
     "initial": "44.62,-89.83",
     "position": "44.66,-89.78",
-    "reported": "2026-12-12T23:24:16.504+00:00",
-    "verified": "2026-12-12T23:24:16.705+00:00",
-    "recovered": "2026-12-12T23:24:18.171+00:00",
-    "reference": "DOD-A714ABA1EF8843D5994A1EA3F99DB581",
-    "orderVerified": "Dec 12, 5:24:16 PM CST",
+    "reported": "2026-12-13T00:36:20.554+00:00",
+    "verified": "2026-12-13T00:36:20.754+00:00",
+    "recovered": "2026-12-13T00:36:22.27+00:00",
+    "reference": "DOD-00FCFDB3FCA04C55A2A1D7025C7155FC",
+    "orderVerified": "Dec 12, 6:36:20 PM CST",
     "shipment": "SHIP-1042-A"
   },
   "darkTracking": {
     "initial": "44.62,-89.83",
     "position": "44.66,-89.78",
-    "reported": "2026-12-12T23:24:16.504+00:00",
-    "verified": "2026-12-12T23:24:16.705+00:00",
-    "recovered": "2026-12-12T23:24:18.171+00:00",
-    "reference": "DOD-A714ABA1EF8843D5994A1EA3F99DB581",
-    "orderVerified": "Dec 12, 5:24:16 PM CST",
+    "reported": "2026-12-13T00:36:20.554+00:00",
+    "verified": "2026-12-13T00:36:20.754+00:00",
+    "recovered": "2026-12-13T00:36:22.27+00:00",
+    "reference": "DOD-00FCFDB3FCA04C55A2A1D7025C7155FC",
+    "orderVerified": "Dec 12, 6:36:20 PM CST",
     "shipment": "SHIP-1042-A"
   },
   "journeys": [
@@ -37,23 +37,23 @@
     },
     {
       "scenario": "saved",
-      "reference": "DOD-51DFC7200A1B476FADB5102DAF72EA83",
+      "reference": "DOD-D20EA960498F42AC9DC99942BA8DFA61",
       "result": "matching diagnostic and recovery verified"
     },
     {
       "scenario": "unavailable",
-      "reference": "DOD-3B4F36AA531341BA9A7698310892DD80",
+      "reference": "DOD-3C153106260E418AA0A3F826A2D05D21",
       "result": "matching diagnostic and recovery verified"
     },
     {
       "scenario": "delivery",
-      "reference": "DOD-88B55519ECFD45B0A428311FE2F44214",
+      "reference": "DOD-FEC7E8140B2040428498BDD091D15EA2",
       "result": "matching diagnostic and recovery verified"
     }
   ],
   "darkJourney": {
     "scenario": "delivery",
-    "reference": "DOD-32B46DC269314AAEB1673B21AAFD9038",
+    "reference": "DOD-ED068A3804024A89BA86C619AE5196B0",
     "result": "matching diagnostic and recovery verified"
   },
   "insights": {
@@ -90,7 +90,7 @@
       "rendering": "100%",
       "configurationAcceptance": "50%",
       "helpfulness": "100%",
-      "timeUntilInteractive": "441.3 ms"
+      "timeUntilInteractive": "431.7 ms"
     },
     "example": {
       "rendering": "90%",
@@ -106,7 +106,7 @@
       "rendering": "100%",
       "configurationAcceptance": "50%",
       "helpfulness": "100%",
-      "timeUntilInteractive": "299.5 ms"
+      "timeUntilInteractive": "294.8 ms"
     },
     "example": {
       "rendering": "90%",
