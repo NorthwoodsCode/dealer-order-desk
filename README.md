@@ -51,7 +51,7 @@ Saved quotes can request approval from a separate demo approver; order creation 
 
 Open **Needs attention → Try an inbox example** for repeatable approval, shortage and verification scenarios. These reset the current session. [Behavior and walkthrough](docs/EXCEPTION_INBOX.md) · [Implementation and publication status](docs/IMPLEMENTATION_STATUS.md#exception-inbox). The extension is published on the demo site, with earlier releases retained separately in the status record.
 
-Published verification passed **68 C# tests, six formatting tests and all 55 browser checks**, strict TypeScript and the Release build. Hosted and independent public-site checks also passed the approval and receiving workflows. [Release results and screenshots](docs/verification/attention-release-summary.json).
+Published verification passed **68 C# tests, six formatting tests and all 57 browser checks**, strict TypeScript and the Release build. Hosted public-site checks passed the portal workflows, including approval and receiving; independent checks verified tracking navigation and responsive layouts. [Release results and screenshots](docs/verification/tracking-discovery-release.json).
 
 ## Contextual page guides
 
@@ -87,7 +87,7 @@ Open [Design & quote](https://northwoodscode.github.io/dealer-order-desk/#/quote
 
 Prices are fictional USD examples, not Wausau or manufacturer prices. Tax, live inventory, payment and external submission are absent. Reset/reload clears quotes and newly created orders. [Worked example, role fit and verification](docs/DESIGN_QUOTE_ORDER.md).
 
-Published and verified: **68 C# tests, six formatting tests and all 55 browser tests** passed in GitHub Actions. Hosted and independent public checks completed design-to-order, quote approval, receiving, presentation shortcuts and existing portal scenarios. [Latest deployment evidence](docs/IMPLEMENTATION_STATUS.md#exception-inbox).
+Published and verified: **68 C# tests, six formatting tests and all 57 browser tests** passed in GitHub Actions. Hosted public checks completed design-to-order, quote approval, receiving, presentation shortcuts and existing portal scenarios; independent public checks passed the tracking navigation and layout cases. [Latest deployment evidence](docs/IMPLEMENTATION_STATUS.md#tracking-discovery).
 
 ## Delivery tracking example
 

@@ -1,6 +1,6 @@
 {
-  "status": "Build verified; deployment queued",
-  "recordedAt": "2026-12-13T00:49:38.341359+00:00",
+  "status": "Published and verified",
+  "recordedAt": "2026-12-13T01:07:48.624680+00:00",
   "build": {
     "buildId": "46ae8ced19446db819bc7b1fe14dee9e6ae8cfe6",
     "builtAt": "2026-12-13T00:33:12.170Z"
@@ -9,7 +9,7 @@
   "workflow": {
     "id": 49046128668,
     "url": "https://github.com/NorthwoodsCode/dealer-order-desk/actions/runs/49046128668",
-    "conclusion": null,
+    "conclusion": "success",
     "attempt": 1
   },
   "hostedVerification": {
@@ -42,7 +42,7 @@
     "previousZip": "artifacts/attention-deployed-backup.zip"
   },
   "screenshots": {
-    "source": "Actions browser tests and workflow recording for this build; these are not public-site captures.",
+    "source": "Actions browser tests and workflow recording; six tracking-discovery images refreshed by independent public-site browser tests after deployment.",
     "count": 90,
     "files": [
       {
@@ -363,27 +363,27 @@
       },
       {
         "file": "docs/screenshots/tracking-discovery-dark-desktop.png",
-        "sha256": "d93f9545abacb04fe5783cf2847e7704b586d7e59ceb872a40074ae7ce4fb99c"
+        "sha256": "fbe5ecdf588378ec455dbc11879075de894f123c35c23017e2e886c788fee009"
       },
       {
         "file": "docs/screenshots/tracking-discovery-dark-phone.png",
-        "sha256": "8f185f21cca14c2977c42bf92fafe5824ca4876ca08d49508379157f18f0f846"
+        "sha256": "de6b412785b6817f3895383160cb09d1244c52b452a459fb2b6d754796177142"
       },
       {
         "file": "docs/screenshots/tracking-discovery-dark-tablet.png",
-        "sha256": "d82c7eb8f71928f80bfd95f49937f058a77966b3f51d7cd8d6893b46fe03d45b"
+        "sha256": "143878e83d11975ead21d7ba52a0dd04a5d0b946e11d35f927223207d6291e2b"
       },
       {
         "file": "docs/screenshots/tracking-discovery-light-desktop.png",
-        "sha256": "4b30d4783666add930d9d0eebf9a0179fac62e47daee69139f5f0127d880b6f0"
+        "sha256": "73d4262ed0e67e25d237b06b808faabcb5395cd313abce9590bf8fc9123d83f4"
       },
       {
         "file": "docs/screenshots/tracking-discovery-light-phone.png",
-        "sha256": "92723ab25d06624b71e0bd240ef00ba100d68e5e8409b70a04cee5bef3051275"
+        "sha256": "6e9ac0e968243c077cf2b45131de58e51fedadf554ec2a8753ad46731a8af897"
       },
       {
         "file": "docs/screenshots/tracking-discovery-light-tablet.png",
-        "sha256": "c37e9b635cddf450dcfc8f0922d6a1e0439f42ea96ace08a983598c5da6b4a5c"
+        "sha256": "b87d9ec6a9f5a06aa8c3af9dca72139dd9af3981f64593041ee1275200d7a572"
       },
       {
         "file": "docs/screenshots/tracking-outage.png",
@@ -460,10 +460,40 @@
     }
   ],
   "deployment": {
-    "status": "queued",
-    "runnerAssigned": false,
+    "status": "success",
+    "buildCompletedAt": "2026-12-13T00:37:00Z",
+    "deploymentStartedAt": "2026-12-13T01:03:44Z",
+    "deploymentCompletedAt": "2026-12-13T01:04:57Z",
+    "queueSeconds": 1604,
+    "deployAndLiveCheckSeconds": 73,
     "pendingEnvironmentApprovals": [],
-    "observedPublicBuildId": "2400a55dfc9b3609f511d31fc4d126bcc1fc9aac",
-    "liveVerification": "Not yet run; waiting for deployment"
-  }
+    "observedPublicBuildId": "46ae8ced19446db819bc7b1fe14dee9e6ae8cfe6"
+  },
+  "liveChecks": [
+    {
+      "evidence": "docs/verification/tracking-discovery-actions-live-smoke.json",
+      "environment": "GitHub Actions",
+      "checkedAt": "2026-12-13T01:04:53.048Z",
+      "readyMs": 1197,
+      "wasmAssets": 28,
+      "errors": []
+    },
+    {
+      "environment": "Independent Chromium against public site",
+      "build": {
+        "buildId": "46ae8ced19446db819bc7b1fe14dee9e6ae8cfe6",
+        "builtAt": "2026-12-13T00:33:12.170Z"
+      },
+      "browser": {
+        "startTime": "2026-12-13T01:07:11.400Z",
+        "duration": 16226.373,
+        "expected": 2,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "artifacts": "artifacts/tracking-discovery-live-browser.json",
+      "coverage": "Tracking availability, keyboard map navigation without reset, independent order-source outage, account scope, light/dark desktop/tablet/phone layouts without horizontal overflow or page errors."
+    }
+  ]
 }

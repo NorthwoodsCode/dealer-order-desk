@@ -251,7 +251,7 @@ Use the answer that matches the question, then pause. These optional answers are
 
 **“How did you verify it?”**
 
-> “The published build passed 68 C# tests, six formatting tests and 55 browser checks, followed by hosted and independent public-site workflow checks. Those include approval permissions, reported shortages, source recovery and both themes at desktop, tablet and phone widths. The actual interview device still needs its own rehearsal.”
+> “The published build passed 68 C# tests, six formatting tests and 57 browser checks, followed by hosted portal checks and independent tracking checks on the public site. Those include approval permissions, reported shortages, source recovery, map navigation and both themes at desktop, tablet and phone widths. The actual interview device still needs its own rehearsal.”
 
 [Verification record](IMPLEMENTATION_STATUS.md#exception-inbox).
 
@@ -278,4 +278,4 @@ Design & quote → showroom preset → camera views → White / $76 decrease →
 
 **Reference material**
 
-[Technology stack](../README.md#technology-stack) · [Page highlights](PAGE_HIGHLIGHTS.md) · [Device rehearsal checklist](DEMO_GUIDE.md) · [Architecture](ARCHITECTURE.md) · [Code walkthrough](CODE_WALKTHROUGH.md) · [Published verification](IMPLEMENTATION_STATUS.md#inline-talking-points).
+[Technology stack](../README.md#technology-stack) · [Page highlights](PAGE_HIGHLIGHTS.md) · [Device rehearsal checklist](DEMO_GUIDE.md) · [Architecture](ARCHITECTURE.md) · [Code walkthrough](CODE_WALKTHROUGH.md) · [Published verification](IMPLEMENTATION_STATUS.md#tracking-discovery).
