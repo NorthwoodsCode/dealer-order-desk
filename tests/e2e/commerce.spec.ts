@@ -2,6 +2,34 @@ import {test,expect} from '@playwright/test';
 import {boot,controls} from './workflow.mjs';
 import {commerceWorkflow,showroomExample} from './commerce-workflow.mjs';
 
+for(const [device,width,height] of [['desktop',1180,820],['phone',390,844]] as const){
+  test(`commerce: saved quote links reveal and focus their destination on ${device}`,async({page})=>{
+    await page.setViewportSize({width,height});await page.emulateMedia({reducedMotion:'reduce'});
+    await boot(page);await page.goto('#/orders/DEMO-1042/products/quote');
+    await expect(page.getByTestId('quote-total')).toHaveText('$1,203.00');
+    await page.getByLabel('Project name',{exact:true}).fill('Visible saved quote');
+    await page.getByRole('button',{name:'Save demo quote',exact:true}).click();
+    await expect(page.locator('.quote-saved')).toContainText('QUOTE-001 saved');
+    expect(await page.evaluate(()=>scrollY)).toBeGreaterThan(600);
+    await page.getByRole('link',{name:'Review quote & create order',exact:false}).click();
+    const heading=page.getByRole('heading',{name:'Visible saved quote',exact:true});
+    await expect(page).toHaveURL(/#\/quotes\/QUOTE-001$/);
+    await expect(heading).toBeInViewport({ratio:1});await expect(heading).toBeFocused();
+    await expect(page.getByTestId('quote-total')).toHaveText('$1,203.00');
+    // A link to the already-open quote must also return from the list to its details.
+    await page.getByRole('link',{name:'QUOTE-001 · Visible saved quote',exact:true}).click();
+    await expect(heading).toBeInViewport({ratio:1});await expect(heading).toBeFocused();
+    await page.getByRole('button',{name:'Create simulated order',exact:true}).click();
+    await page.getByRole('link',{name:'Open simulated order',exact:false}).click();
+    await page.getByRole('link',{name:'Review quote & pricing',exact:false}).click();
+    await expect(heading).toBeInViewport({ratio:1});await expect(heading).toBeFocused();
+    // Reload intentionally starts a new demo session; its explanation must be visible too.
+    await page.reload();
+    const unavailable=page.getByRole('heading',{name:'Quote unavailable',exact:true});
+    await expect(unavailable).toBeInViewport({ratio:1});await expect(unavailable).toBeFocused();
+  });
+}
+
 test('commerce: real 3D, sample pricing, saved quote, outage recovery and new order',async({page})=>{
   test.setTimeout(45000);const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
   await boot(page);await commerceWorkflow(page);expect(errors).toEqual([]);
