@@ -72,7 +72,7 @@ export function TalkingPoint({label,text,compact=false}:{label:string;text:strin
 }
 
 export const talkingPoints={
-  preview:'The dealer can inspect the sample assembly and explain product choices visually. This uses Diamond Kote names with a custom illustration and approximate colors.',
+  preview:'The dealer can inspect an illustrative house exterior or sample assembly and explain product choices visually. This uses Diamond Kote names with a custom illustration and approximate colors.',
   fallback:'The product information remains usable through the static preview and component controls when interactive 3D is unavailable.',
   configuration:'Accepted choices update the preview together. Validation keeps an unsupported demonstration combination from becoming the accepted design.',
   quote:'The saved quote keeps the selected design, quantities and price together. Later edits in the builder do not silently change this saved version.',

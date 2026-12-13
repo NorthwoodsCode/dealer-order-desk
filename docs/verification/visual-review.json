@@ -1,0 +1,241 @@
+{
+  "status": "Implemented on review branch; not merged or publicly deployed",
+  "branch": "feat/visual-experience-review",
+  "recordedAt": "2026-12-13T04:28:46.097363+00:00",
+  "finalLocalBuild": {
+    "buildId": "local-594766517487",
+    "builtAt": "2026-12-13T04:14:51.616Z"
+  },
+  "verification": {
+    "core": {
+      "total": 68,
+      "passed": 68,
+      "failed": 0,
+      "notExecuted": 0
+    },
+    "formattingCases": 6,
+    "typeScript": "Passed",
+    "releaseBuild": "Passed",
+    "fullBrowserBuild": {
+      "buildId": "local-02ced903c20d",
+      "builtAt": "2026-12-13T04:07:51.859Z"
+    },
+    "fullBrowserSuite": {
+      "startTime": "2026-12-13T04:07:52.908Z",
+      "duration": 331615.94299999997,
+      "expected": 63,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "finalFocusedBrowserSuite": {
+      "startTime": "2026-12-13T04:15:14.539Z",
+      "duration": 127699.387,
+      "expected": 12,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "finalChanges": "Focused comparison route and guidance; all 12 commerce, page-guide and new visual cases passed after rebuilding.",
+    "finalRunnerExit": "The shell was terminated with exit 143 after Playwright wrote a complete 12-passed report and printed its passing summary; no browser case failed."
+  },
+  "screenshots": {
+    "source": "Local Chromium against the final Release build",
+    "files": [
+      {
+        "file": "docs/screenshots/visual-review/compare-designs.png",
+        "sha256": "67202aa636be295d4e613778f3eb53c01f551823da9276a3f6b8f82d059e3d54"
+      },
+      {
+        "file": "docs/screenshots/visual-review/comparison-dark-phone.png",
+        "sha256": "7ca04dfd0968cd28aa2847a797f7ce7ec9c442983bcfff37d8a3b479b50d8508"
+      },
+      {
+        "file": "docs/screenshots/visual-review/comparison-dark-tablet.png",
+        "sha256": "1dfdd5939c89d03d1265da745f4b2ab196fa59d68b2d0625eb421752b3b59df0"
+      },
+      {
+        "file": "docs/screenshots/visual-review/comparison-light-phone.png",
+        "sha256": "2125561f5b7594a85380fff408a338bea6ca3e37f93afa79068a8e6bde44bebe"
+      },
+      {
+        "file": "docs/screenshots/visual-review/comparison-light-tablet.png",
+        "sha256": "fcc9c131de9c10e4be9f1dd150b0cf9f120901e509e2bb3455cdf144f4e569de"
+      },
+      {
+        "file": "docs/screenshots/visual-review/comparison-panel.png",
+        "sha256": "fc83a1b989ac4615812aa1058d56bfa044b83533db4b609cedd943a8320dba18"
+      },
+      {
+        "file": "docs/screenshots/visual-review/house-exterior.png",
+        "sha256": "52d8a63abdb9da54039518c5821d602e3e7583f9e3eeb7716459b9f2cd60a1e3"
+      },
+      {
+        "file": "docs/screenshots/visual-review/house-panel.png",
+        "sha256": "ccaf8ec2f82342829223d1b7e11e2f7a044255feacdcc76444523a751be6497f"
+      },
+      {
+        "file": "docs/screenshots/visual-review/house-price-dark-phone.png",
+        "sha256": "a5da2db74465e8633eb1b7a3c4bbef5d3f5d5547b94c0b87030e26ff0e312a9d"
+      },
+      {
+        "file": "docs/screenshots/visual-review/house-price-dark-tablet.png",
+        "sha256": "854d91ebf8f7ff756154a02d05f0eac78c7296fd957dd73a8fa017b14b5e1e84"
+      },
+      {
+        "file": "docs/screenshots/visual-review/house-price-light-phone.png",
+        "sha256": "359016192fad413ecb836acd7430b4ac92f47c0db233af4810606e7ad55022d9"
+      },
+      {
+        "file": "docs/screenshots/visual-review/house-price-light-tablet.png",
+        "sha256": "0c48b9d582c13193d4939c5d71373a3f39cb2ccfc2e8891027f9a73cd6bf6eba"
+      },
+      {
+        "file": "docs/screenshots/visual-review/insights-dark-phone.png",
+        "sha256": "7aa5f6e3074631aa51b9175107170749640e75da74ca7242a3db7cc2e1a4f516"
+      },
+      {
+        "file": "docs/screenshots/visual-review/insights-dark-tablet.png",
+        "sha256": "43953776f5fabcca043c630cdd201129b4eb8ee3579008c0fad77d914aa34079"
+      },
+      {
+        "file": "docs/screenshots/visual-review/insights-light-phone.png",
+        "sha256": "3c561f91ffe992e66fcb3768308a0748868ec9d0f68795a982179de876c038b3"
+      },
+      {
+        "file": "docs/screenshots/visual-review/insights-light-tablet.png",
+        "sha256": "fdafe6206d7181d2ed4c590571d57bdfe222cc3feb3aed50f4fb544e9d6a9283"
+      },
+      {
+        "file": "docs/screenshots/visual-review/insights-overview.png",
+        "sha256": "39408e7c81480f58be7ce16937023b43d7356143eb3fd36bd9ddd3ee034b80e4"
+      },
+      {
+        "file": "docs/screenshots/visual-review/insights-panel.png",
+        "sha256": "9af4af864205c9c5f834f07ed3f87458a70959f341b166e8b113e8e83a53d7ce"
+      },
+      {
+        "file": "docs/screenshots/visual-review/price-breakdown.png",
+        "sha256": "b4f0011c6caec07a39fabf0c171483c14f13b695f8ff10589020c446128e2892"
+      },
+      {
+        "file": "docs/screenshots/visual-review/price-panel.png",
+        "sha256": "552a56371725ec2850f916a998ad175e903bf0269b0c38682c778571c1a7e893"
+      },
+      {
+        "file": "docs/screenshots/visual-review/receiving-breakdown.png",
+        "sha256": "7a6942f1523cdc4e27621b7989bde69f4acb91b7945c036268fe410b7f3b5750"
+      },
+      {
+        "file": "docs/screenshots/visual-review/receiving-dark-phone.png",
+        "sha256": "13331206953f10e0af0b0577202c6ba7c705f370e29d381596f0e4c05ce1a5af"
+      },
+      {
+        "file": "docs/screenshots/visual-review/receiving-dark-tablet.png",
+        "sha256": "8a5fe3c46595a261654a118dfdb07470b4326a2a679627ff058e1b8eac53cc1f"
+      },
+      {
+        "file": "docs/screenshots/visual-review/receiving-light-phone.png",
+        "sha256": "fc0c3c1338895897c881975393b35dbe55653a24f0a350786fbe4aac52a6f7a7"
+      },
+      {
+        "file": "docs/screenshots/visual-review/receiving-light-tablet.png",
+        "sha256": "ee2051bdab7d7650ca8506514f99cdd62cdeee6fba5165ec20ca4530f2e26f63"
+      },
+      {
+        "file": "docs/screenshots/visual-review/receiving-panel.png",
+        "sha256": "e3b1750af841fbb073f1fb8ddae59f38bc2e368d7431444a39689067d98deef6"
+      },
+      {
+        "file": "docs/screenshots/visual-review/shipment-allocation.png",
+        "sha256": "6a7f2b4ee2ea9adac9fe2e8b788d7235f3909eeaa078f5e0650ed4af96562fe1"
+      },
+      {
+        "file": "docs/screenshots/visual-review/shipment-dark-phone.png",
+        "sha256": "60b66ffabe28996202076b0d543736b0bb8b42b5b7beee1ea85f3a9fcfa41d7c"
+      },
+      {
+        "file": "docs/screenshots/visual-review/shipment-dark-tablet.png",
+        "sha256": "e5af83a64a9ef5f589aeee9d0bd11010930d8830d4b66d1e7fd7f45617d23f25"
+      },
+      {
+        "file": "docs/screenshots/visual-review/shipment-light-phone.png",
+        "sha256": "279d2bb103f6454dbabeed1754405e930dc62e20618384b1eeaa28911bb5ea8e"
+      },
+      {
+        "file": "docs/screenshots/visual-review/shipment-light-tablet.png",
+        "sha256": "72b08a22ea3905de9efee4cb2ae73e4ad3a69c336979727e43e37d4668da61ce"
+      },
+      {
+        "file": "docs/screenshots/visual-review/shipment-panel.png",
+        "sha256": "13140d1a06e6d11bb38a5b83e35714ef2a4f0e98a023ce98e24e34ee0c41fd76"
+      }
+    ],
+    "viewports": [
+      "1180x820",
+      "768x1024",
+      "390x844"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "horizontalOverflow": false,
+    "pageErrors": [],
+    "visuallyInspected": [
+      "house exterior",
+      "comparison panel",
+      "price breakdown",
+      "Insights overview",
+      "dark phone comparison"
+    ]
+  },
+  "publication": {
+    "mainUnchanged": true,
+    "publicApplicationBuild": "46ae8ced19446db819bc7b1fe14dee9e6ae8cfe6",
+    "mergeApproval": "Awaiting user review"
+  },
+  "limitations": [
+    "Browser emulation is not physical-device sign-off.",
+    "House geometry, textures, colors and all business data remain illustrative.",
+    "No production authentication, external ordering, database or Fabric connection was added."
+  ],
+  "hostedVerification": {
+    "runId": 49066140594,
+    "url": "https://github.com/NorthwoodsCode/dealer-order-desk/actions/runs/49066140594",
+    "commit": "d293bb12b96f3db6f3ceb05b51cb698f40e22cd2",
+    "conclusion": "success",
+    "core": {
+      "total": 68,
+      "passed": 68,
+      "failed": 0,
+      "notExecuted": 0
+    },
+    "formattingCases": 6,
+    "typeScript": "Passed",
+    "releaseBuild": "Passed",
+    "browserSuite": {
+      "startTime": "2026-12-13T04:22:34.167Z",
+      "duration": 200193.12900000002,
+      "expected": 63,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "artifactBuild": {
+      "buildId": "d293bb12b96f3db6f3ceb05b51cb698f40e22cd2",
+      "builtAt": "2026-12-13T04:22:33.494Z"
+    },
+    "artifacts": [
+      "review-preview",
+      "verification-evidence"
+    ],
+    "deployment": "Skipped"
+  },
+  "reviewPreview": {
+    "url": "http://127.0.0.1:4173/dealer-order-desk/#/quotes",
+    "buildId": "local-594766517487",
+    "portableArchive": "artifacts/dealer-order-desk-visual-review.zip",
+    "archiveChecksumFile": "artifacts/dealer-order-desk-visual-review.zip.sha256"
+  }
+}

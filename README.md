@@ -1,5 +1,7 @@
 # Dealer Order Desk
 
+**Visual experience:** house exterior previews, saved-design comparisons, a visual Insights overview, shipment/receiving quantity bars and interactive price breakdowns. [Feature walkthrough](docs/VISUAL_REVIEW.md) · [Release status](docs/VISUAL_RELEASE.md) · [Restore the previous version](docs/ROLLBACK.md).
+
 A dealer design-to-order proof of concept: configure a product in 3D, calculate fictional USD pricing, save a quote and create a simulated order. Quote approvals, shipment receiving reports, an exception inbox, order visibility, geographic delivery tracking, source-outage recovery, support diagnostics and Insights complete the customer story.
 
 [Open the demo](https://northwoodscode.github.io/dealer-order-desk/) · [Technology stack](#technology-stack) · [Role alignment](#alignment-with-the-customer-solutions-developer-role) · [Build and run](#build-and-run) · [Build/deployment runs](https://github.com/NorthwoodsCode/dealer-order-desk/actions/workflows/pages.yml) · [Two-minute demo guide](docs/DEMO_GUIDE.md) · [Verification record](docs/IMPLEMENTATION_STATUS.md)
@@ -29,7 +31,7 @@ The interface uses red, near-black and white, informed by [Wausau Supply’s pub
 | Interface | React / React DOM **19.3.1**, TypeScript **5.9.3**, HTML and CSS | Typed customer and presenter views, responsive layouts, light/dark themes and accessible controls |
 | Business rules | C# / **.NET 10**, SDK **10.0.405** | Configuration validation, sample pricing, quote/order workflows, tracking, diagnostics and metric calculations |
 | Browser execution | .NET WebAssembly, `JSExport` and JSON interop | Executes the compiled C# services in the visitor's browser through a typed TypeScript client |
-| 3D visualization | React Three Fiber **9.8.2**, Three.js **0.187.0** | Loads the interactive product assembly on demand, with component selection, camera controls and a static fallback |
+| 3D visualization | React Three Fiber **9.8.2**, Three.js **0.187.0** | Loads the illustrative house and product assembly on demand, with component selection, camera controls and a static fallback |
 | Geographic map | Leaflet **1.9.4**, optional OpenStreetMap tiles | Displays simulated delivery checkpoints and positions; a local SVG diagram handles unavailable tiles |
 | Frontend build | Vite **8.4.2** | Bundles the interface and lazy-loaded scenes for the `/dealer-order-desk/` deployment path |
 | Development tooling | Node.js **24.24.0**, npm, .NET `wasm-tools` | Runs setup/build scripts, restores dependencies and assembles the static Release artifact |

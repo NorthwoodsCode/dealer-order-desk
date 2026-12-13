@@ -44,6 +44,17 @@ jobs:
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           path: artifacts/pages
+      - name: Upload branch review preview
+        if: github.ref != 'refs/heads/main'
+        uses: actions/upload-artifact@v6
+        with:
+          name: review-preview
+          path: |
+            artifacts/pages/
+            scripts/preview.mjs
+            scripts/common.mjs
+            docs/VISUAL_REVIEW.md
+            docs/verification/visual-review.json
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build

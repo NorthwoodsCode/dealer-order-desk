@@ -1,6 +1,7 @@
 import {useEffect,useState} from 'react';
 import {TalkingPoint,talkingPoints} from './talking-point';
-import {client,type Detail,type InsightMetric,type InsightsReport} from './client';
+import {client,type CommerceWorkspace,type InboxReport,type Detail,type InsightMetric,type InsightsReport} from './client';
+import {InsightsOverview} from './insights-overview';
 import {time} from './time';
 
 const definitions:Record<string,{title:string;formula:string;value:string;action:string;example:string}>={
@@ -26,8 +27,8 @@ function value(m:InsightMetric){
   if(m.unit==='ms')return `${number(m.value)} ms`;
   return `${number(m.value)} ${m.unit}`;
 }
-function download(report:InsightsReport){
-  const blob=new Blob([JSON.stringify(report,null,2)],{type:'application/json'});
+function download(report:InsightsReport,commerce?:CommerceWorkspace,inbox?:InboxReport){
+  const blob=new Blob([JSON.stringify({...report,visualOverview:report.source==='session'?{commerce:commerce??null,inbox:inbox??null}:null},null,2)],{type:'application/json'});
   const url=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=url;a.download=`dealer-order-desk-insights-${report.source}.json`;a.click();
   window.setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -39,32 +40,43 @@ export function InsightsView({startExample}:{startExample:()=>void}){
   const [age,setAge]=useState(15);
   const [refresh,setRefresh]=useState(0);
   const [report,setReport]=useState<InsightsReport>();
+  const [commerce,setCommerce]=useState<CommerceWorkspace>();
+  const [inbox,setInbox]=useState<InboxReport>();
   const [error,setError]=useState('');
   const [records,setRecords]=useState<'checks'|'searches'|'feedback'|'investigations'|'journeys'|'dealers'|'orders'|'tickets'|'deliveries'|'previewAttempts'|'configurations'|'previewFeedback'>('checks');
   useEffect(()=>{
-    let active=true;setReport(undefined);setError('');
-    void client.getInsights(source,feed,age).then(data=>{if(active)setReport(data);}).catch(()=>{if(active)setError('Insights could not load. Try refreshing the metrics.');});
+    let active=true;setReport(undefined);setCommerce(undefined);setInbox(undefined);setError('');
+    void (async()=>{
+      const [insights,quotes,attention]=await Promise.allSettled([client.getInsights(source,feed,age),source==='session'?client.getCommerce():Promise.resolve(undefined),source==='session'?client.getInbox():Promise.resolve(undefined)]);
+      if(!active)return;
+      if(insights.status!=='fulfilled'){setError('Insights could not load. Try refreshing the metrics.');return;}
+      const data=insights.value;
+      if(quotes.status==='fulfilled'&&quotes.value?.runId===data.runId)setCommerce(quotes.value);
+      if(attention.status==='fulfilled'&&attention.value?.runId===data.runId)setInbox(attention.value);
+      setReport(data);
+    })();
     return ()=>{active=false;};
   },[source,feed,age,refresh]);
   const recordSets=report?{...report,previewAttempts:report.productExperience.attempts,configurations:report.productExperience.submissions,previewFeedback:report.productExperience.feedback}:undefined;
   return <div className="insights-view">
 
-    <div className="insights-modes" role="group" aria-label="Insights data source"><button className={source==='session'?'primary':''} aria-pressed={source==='session'} onClick={()=>setSource('session')}>This demo session</button><button className={source==='example'?'primary':''} aria-pressed={source==='example'} onClick={()=>setSource('example')}>Fictional business example</button><button onClick={()=>document.getElementById('insights-walkthrough')?.scrollIntoView({behavior:'smooth'})}>How to try it</button></div>
+    <div className="insights-modes" role="group" aria-label="Insights data source"><button className={source==='session'?'primary':''} aria-pressed={source==='session'} onClick={()=>setSource('session')}>This demo session</button><button className={source==='example'?'primary':''} aria-pressed={source==='example'} onClick={()=>setSource('example')}>Fictional business example</button><button onClick={()=>document.getElementById('insights-walkthrough')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}>How to try it</button></div>
     <section className={`insights-provenance ${source==='example'?'example-provenance':''}`} aria-live="polite"><strong>{source==='session'?'MEASURED DEMO ACTIVITY':'FICTIONAL EXAMPLE DATA'}</strong><p>{source==='session'?'Actual interactions with simulated sources in this browser. Reset, a fresh guided scenario or reload clears these observations. No analytics are sent to a server.':'A repeatable illustrative week: 20 eligible dealer accounts, 200 orders and fictional support/delivery records. Every headline is calculated from the example records. This is not a Wausau baseline or target.'}</p>{report && <p>{report.scope} · {new Date(report.from).toLocaleDateString('en-US',{timeZone:'UTC'})} – {new Date(report.to).toLocaleDateString('en-US',{timeZone:'UTC'})} (UTC{source==='example'?'; end exclusive':''}){source==='session'?` · Snapshot ${time(report.to)}`:''}</p>}</section>
     <div className="insights-tools"><details className="panel insights-filter-disclosure"><summary>Filter by feed & information age</summary><div className="insights-filters"><label>Feed for check metrics<select value={feed} onChange={e=>setFeed(e.target.value)}><option value="all">Both feeds</option><option value="order">Order source</option><option value="tracking">Location feed</option></select></label><label>Order age threshold for analysis<select value={age} onChange={e=>setAge(Number(e.target.value))}><option value={5}>5 minutes</option><option value={15}>15 minutes</option><option value={30}>30 minutes</option><option value={60}>60 minutes</option></select></label><p>Feed selection affects speed, verification, freshness and recovery only. The order threshold changes this analysis, not the order’s status.</p></div></details>
-    <div className="insights-actions"><button onClick={()=>setRefresh(x=>x+1)}>Refresh metrics</button>{report && <button onClick={()=>download(report)}>Download evidence JSON</button>}<span>Snapshot of completed observations; refresh to include any checks that finished later.</span></div></div>
+    <div className="insights-actions"><button onClick={()=>setRefresh(x=>x+1)}>Refresh metrics</button>{report && <button onClick={()=>download(report,commerce,inbox)}>Download evidence JSON</button>}<span>Snapshot of completed observations; refresh to include any checks that finished later.</span></div></div>
     {error && <p role="alert">{error}</p>}
     {!error&&!report && <p role="status">Calculating insights with C#…</p>}
     {report && <>
       {report.capped && <p role="status" className="insights-boundary">Observation limit reached. These totals are incomplete; reset the demo to begin a new measurement session.</p>}
       {source==='session' && <div className="insights-session-summary"><span><strong>{report.checks.length}</strong> source checks</span><span><strong>{report.investigations.length}</strong> references investigated</span><span><strong>{report.journeys.length}</strong> guided journeys completed</span></div>}
-      <div className="insights-grid">{report.metrics.map(m=><MetricCard key={m.id} metric={m} source={source}/>)}</div>
-      <section className="panel commerce-insights-link"><h2>Design-to-order activity</h2><p>See saved quote counts, sample quoted value, simulated orders and quote conversion calculated from this session’s account-scoped records.</p><a href="#/quotes">Open quote activity →</a></section>
-      <section className="product-metrics" aria-label="3D experience metrics"><h2>3D experience</h2><p>Rendering, configuration and optional feedback. These measures use the selected data source above and are independent of feed/age filters. <a href="#/orders/DEMO-1042/products">Try the product explorer →</a></p><div className="insights-grid">{report.productExperience.metrics.map(m=><MetricCard key={m.id} metric={m} source={source}/>)}</div></section>
-      <details className="panel insights-records"><summary>Inspect the source records</summary><p>The download includes all records in this report’s scope. The preview shows the first 10. Feed filters change the relevant calculations; evidence retains both feeds so totals can be independently checked.</p><label>Record type<select value={records} onChange={e=>setRecords(e.target.value as typeof records)}>{['checks','searches','feedback','investigations','journeys','dealers','orders','tickets','deliveries','previewAttempts','configurations','previewFeedback'].map(k=><option key={k} value={k}>{k}</option>)}</select></label><p>{recordSets![records].length} records</p><pre tabIndex={0} aria-label="Source record preview">{JSON.stringify(recordSets![records].slice(0,10),null,2)}</pre></details>
+      <div className="insights-grid insights-headlines">{['adoption','self-service','reliability','speed'].map(id=>report.metrics.find(m=>m.id===id)!).filter(Boolean).map(m=><MetricCard key={m.id} metric={m} source={source}/>)}</div>
+      <InsightsOverview report={report} commerce={commerce} inbox={inbox}/>
+      <details className="panel insights-details"><summary>Explore all operational metrics<span>Freshness, search, support, arrival and recovery</span></summary><div className="insights-grid">{report.metrics.filter(m=>!['adoption','self-service','reliability','speed'].includes(m.id)).map(m=><MetricCard key={m.id} metric={m} source={source}/>)}</div></details>
+      <details className="panel insights-details"><summary>Explore 3D experience metrics<span>Rendering, configuration and feedback</span></summary><section className="product-metrics" aria-label="3D experience metrics"><h2>3D experience</h2><p>Rendering, configuration and optional feedback. These measures use the selected data source above and are independent of feed/age filters. <a href="#/orders/DEMO-1042/products">Try the product explorer →</a></p><div className="insights-grid">{report.productExperience.metrics.map(m=><MetricCard key={m.id} metric={m} source={source}/>)}</div></section></details>
+      <details className="panel insights-records"><summary>Inspect the source records</summary><p>The download includes all records in this report’s scope, plus the scoped quote and inbox snapshots used by the session overview. The preview shows the first 10. Feed filters change the relevant calculations; evidence retains both feeds so totals can be independently checked.</p><label>Record type<select value={records} onChange={e=>setRecords(e.target.value as typeof records)}>{['checks','searches','feedback','investigations','journeys','dealers','orders','tickets','deliveries','previewAttempts','configurations','previewFeedback'].map(k=><option key={k} value={k}>{k}</option>)}</select></label><p>{recordSets![records].length} records</p><pre tabIndex={0} aria-label="Source record preview">{JSON.stringify(recordSets![records].slice(0,10),null,2)}</pre></details>
     </>}
     <details className="panel insights-purpose"><summary>Who uses these insights, and what value do they add?</summary><div><span className="eyebrow">CUSTOMER EXPERIENCE → OPERATIONAL DECISIONS</span><h2>Understand the value behind the numbers</h2><p>For customer-platform, support and operations teams. These examples explore how Wausau Supply Company could identify dealer friction, investigate failed updates and evaluate improvements.</p></div><p className="insights-boundary">Independent proof of concept for the Customer Solutions Developer role. No Wausau operational data, adoption results or savings claims.</p></details>
-    <section className="panel insights-walkthrough" id="insights-walkthrough"><h2>Try a measurement walkthrough</h2><ol><li>Start the guided saved-information outage scenario below. It begins a new session.</li><li>Verify the order, simulate an outage and refresh. The failed check is recorded with its saved-information outcome.</li><li>Investigate the matching reference, restore the source and return to verify recovery.</li><li>Answer “Did you find the information you needed?” on the order, then return to Portal insights.</li><li>Inspect the results, switch to the fictional business example and download its source records.</li></ol><p>Starting this example clears the current fictional session and its measurements.</p><button className="primary" onClick={startExample}>Start fresh metrics walkthrough</button></section>
+    <section className="panel insights-walkthrough" id="insights-walkthrough"><h2>Try a measurement walkthrough</h2><details className="insights-walkthrough-steps"><summary>See the demonstration steps</summary><ol><li>Start the guided saved-information outage scenario below. It begins a new session.</li><li>Verify the order, simulate an outage and refresh. The failed check is recorded with its saved-information outcome.</li><li>Investigate the matching reference, restore the source and return to verify recovery.</li><li>Answer “Did you find the information you needed?” on the order, then return to Portal insights.</li><li>Inspect the results, switch to the fictional business example and download its source records.</li></ol></details><p>Starting this example clears the current fictional session and its measurements.</p><button className="primary" onClick={startExample}>Start fresh metrics walkthrough</button></section>
     <details className="panel insights-production"><summary>What would production measurement need?</summary><p>A shared event store, authenticated dealer/account context, an eligible-dealer population, order cohorts, support-system records and confirmed delivery events. Agree on reporting windows and freshness expectations with Wausau’s teams. Compare equivalent periods or groups before attributing fewer contacts or faster resolution to the portal.</p><p>Current evidence stays in this browser session. Search text is not recorded. The fictional dataset supplies missing business records solely to demonstrate the calculations.</p></details>
   </div>;
 }
