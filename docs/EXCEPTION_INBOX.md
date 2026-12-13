@@ -18,7 +18,7 @@ Expand **Try an inbox example** for three repeatable scenarios. Each explicitly 
 
 On an unordered saved quote, **Request approval** starts optional review of that exact immutable quote. Its design, price book and total remain fixed. Once requested, C# blocks order creation until approval, including calls made directly through the WASM bridge.
 
-Switch **Presenter tools → Demo persona → Northwoods approver · Dealer A**. Open the quote from Needs attention and choose **Approve quote** or **Request changes**. A changes request requires a comment. The dealer cannot self-approve, and support does not have approval permission. After approval, switch back to Northwoods Demo to create the order; the existing source-availability check and duplicate-order protection still apply.
+Switch **Presenter tools → Demo persona → Northwoods Supply Company · Approver**. Open the quote from Needs attention and choose **Approve quote** or **Request changes**. A changes request requires a comment. The dealer cannot self-approve, and support does not have approval permission. After approval, switch back to Northwoods Supply Company to create the order; the existing source-availability check and duplicate-order protection still apply.
 
 For changes, save a new quote, return to the previous quote and select it as the replacement. **Link replacement & request approval** preserves the earlier decision and requests a separate approval for the replacement. The old quote stays blocked. A pending request can be withdrawn; the withdrawn quote stays blocked and may be replaced. Ordered quotes cannot enter approval. Activity history identifies actors, decisions and times.
 

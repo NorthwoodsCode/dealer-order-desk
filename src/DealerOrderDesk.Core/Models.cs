@@ -20,7 +20,8 @@ public sealed record DetailResult(string Outcome, OrderDetails? Order, OrderDire
     DateTimeOffset? LastVerifiedAt, DateTimeOffset? LastAttemptedAt, string? SupportReference, string Message,
     string RunId, long Revision, bool HasTrackingExample = false, string? ObservationId = null);
 public sealed record SupportResult(string Outcome, DiagnosticRecord? Diagnostic, string Message);
-public sealed record DemoStatus(Persona Persona, bool SourceAvailable, long Revision, string RunId, DateTimeOffset SeedBaseAt, bool TrackingAvailable);
+public sealed record DemoStatus(Persona Persona, bool SourceAvailable, long Revision, string RunId, DateTimeOffset SeedBaseAt,
+    bool TrackingAvailable, ImmutableArray<Persona> Personas);
 public sealed record SeedData(ImmutableArray<OrderDirectoryEntry> Directory, ImmutableDictionary<string, OrderDetails> Orders,
     ImmutableArray<string> InitiallySaved)
 {

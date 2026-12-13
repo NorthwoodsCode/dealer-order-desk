@@ -19,7 +19,7 @@ Allow another two minutes if demonstrating all five additions; this is a rehears
 **Before you begin**
 
 - Rehearse on the actual presentation device and connection. Load the site and wait for Orders before the interview begins.
-- Open **Presenter tools → Reset demo**, close Presenter tools, then open **Design & quote**. Confirm the persona is **Northwoods Demo · Dealer A** and there are no saved quotes.
+- Open **Presenter tools → Reset demo**, close Presenter tools, then open **Design & quote**. Confirm the persona is **Northwoods Supply Company · Dealer A** and there are no saved quotes.
 - Keep the [backup video](../artifacts/dealer-order-desk-walkthrough.mp4) downloaded and tested on your presentation device. This repository-relative link works in the local checkout; the ignored artifact is not a GitHub-hosted download.
 - Reset only before starting. During the presentation, use the app’s navigation. Reload, Reset demo, **Start fresh scenario**, and **Start fresh metrics walkthrough** clear the current session’s quotes, orders and observations. Opening **Portal insights** or choosing **Fictional business example** does not reset it.
 - Keep Presenter tools and Page guide collapsed except when you use them. Scroll to the feature you are discussing before speaking.
@@ -148,7 +148,7 @@ This segment is available on the [public demo](https://northwoodscode.github.io/
 
 > “The inbox brings the next action to the dealer or support team. Each item shows the issue, the supporting evidence and the workflow that can resolve it.”
 
-**Approval:** Open **Needs attention → Try an inbox example → Start fresh approval example**. Explain the pending quote. Switch Presenter tools to **Northwoods approver**, open **Review quote**, and approve. Switch back to **Northwoods Demo** and create the order.
+**Approval:** Open **Needs attention → Try an inbox example → Start fresh approval example**. Explain the pending quote. Switch Presenter tools to **Northwoods Supply Company · Approver**, open **Review quote**, and approve. Switch back to **Northwoods Supply Company** and create the order.
 
 > “Approval belongs to this saved design and price. Once requested, it blocks ordering until the separate approver decides. A revised quote needs its own approval.”
 

@@ -1,0 +1,96 @@
+{
+  "companyName": "Northwoods Supply Company",
+  "buildId": "local-dda9d603a01f",
+  "builtAt": "2026-12-13T23:36:37.764Z",
+  "checkedAt": "2026-12-13T23:37:00.900Z",
+  "fullVerification": {
+    "corePassed": 68,
+    "formattingPassed": 6,
+    "browser": {
+      "startTime": "2026-12-13T23:30:20.406Z",
+      "duration": 321411.43,
+      "expected": 65,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "typecheck": "passed",
+    "releaseBuild": "passed",
+    "note": "Full suite passed before the final CSS-only avatar sizing adjustment."
+  },
+  "finalBuildVerification": {
+    "responsiveBrowser": {
+      "startTime": "2026-12-13T23:40:12.308Z",
+      "duration": 21143.366,
+      "expected": 3,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "layoutChecks": 32,
+    "viewportWidths": [
+      320,
+      390,
+      820,
+      1180
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "pageErrors": [],
+    "horizontalOverflow": false,
+    "avatarsCircular": true,
+    "createdOrderName": "Verified via the quote-to-order workflow",
+    "deliveryMap": [
+      {
+        "name": "delivery-progress",
+        "width": 1180,
+        "height": 820,
+        "overflow": false,
+        "mapState": "ready"
+      },
+      {
+        "name": "dark-delivery-progress",
+        "width": 1180,
+        "height": 820,
+        "overflow": false,
+        "mapState": "ready"
+      },
+      {
+        "name": "delivery-progress-tablet",
+        "width": 768,
+        "height": 1024,
+        "overflow": false,
+        "mapState": "ready"
+      },
+      {
+        "name": "delivery-progress-phone",
+        "width": 390,
+        "height": 844,
+        "overflow": false,
+        "mapState": "ready"
+      },
+      {
+        "name": "delivery-progress-saved",
+        "width": 1180,
+        "height": 820,
+        "overflow": false,
+        "mapState": "ready"
+      },
+      {
+        "name": "delivery-progress-offline",
+        "width": 1180,
+        "height": 820,
+        "overflow": false,
+        "mapState": "unavailable"
+      }
+    ]
+  },
+  "screenshots": "Current application walkthrough and responsive captures refreshed; archived presentation deck retained as its dated record.",
+  "identifiers": [
+    "dealer-a",
+    "dealer-approver",
+    "DEALER-A"
+  ]
+}

@@ -11,7 +11,7 @@ public sealed class DemoSeedFactory : IDemoSeedFactory
         var pos = new[] { "SAMPLE-318", "SAMPLE-319", "SAMPLE-320", "SAMPLE-321", "SAMPLE-418", "SAMPLE-419" };
         var statuses = new[] { "Partially shipped", "Processing", "Processing", "Shipped", "Processing", "Shipped" };
         var directory = ids.Select((id, i) => new OrderDirectoryEntry(id, i < 4 ? "DEALER-A" : "DEALER-B",
-            i < 4 ? "Northwoods Demo" : "Lakeside Demo", pos[i], now.AddDays(-4).AddMinutes(i))).ToImmutableArray();
+            i < 4 ? DemoDealers.NorthwoodsName : "Lakeside Demo", pos[i], now.AddDays(-4).AddMinutes(i))).ToImmutableArray();
         var orders = directory.Select((d, i) => new OrderDetails(d.OrderId, d.AccountId, statuses[i], now.AddHours(-2),
             i == 0 ? [new("SAMPLE-SID-01", "Sample siding panel", 20, 12), new("SAMPLE-TRM-01", "Sample trim board", 10, 10), new("SAMPLE-FST-01", "Sample fastener pack", 4, 4)]
                 : [new("SAMPLE-TRM-02", "Sample exterior trim", 16, statuses[i] == "Shipped" ? 16 : 0)],
@@ -21,7 +21,7 @@ public sealed class DemoSeedFactory : IDemoSeedFactory
             .ToImmutableDictionary(o => o.OrderId);
         var partial = orders["DEMO-1042"];
         var shipment = new Shipment("SHIP-1042-A", partial.OrderId, partial.AccountId, "Demo vehicle 07",
-            "Demo dispatch", "Northwoods Demo", [new(44.62, -89.83), new(44.66, -89.78),
+            "Demo dispatch", DemoDealers.NorthwoodsName, [new(44.62, -89.83), new(44.66, -89.78),
                 new(44.70, -89.76), new(44.72, -89.68), new(44.78, -89.65), new(44.82, -89.59)],
             partial.Lines.Where(l => l.Shipped > 0).Select(l => new ShipmentLine(l.Sku, l.Description, l.Shipped)).ToImmutableArray(),
             partial.Lines.Where(l => l.Remaining > 0).Select(l => new ShipmentLine(l.Sku, l.Description, l.Remaining)).ToImmutableArray());

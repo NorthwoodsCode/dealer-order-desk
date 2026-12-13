@@ -42,7 +42,7 @@ Add an optional **Request approval** action to an immutable saved quote. This is
 
 1. The dealer saves and reviews a quote, then requests approval.
 2. Record the request against that exact quote snapshot, including its price book and total. Block order conversion while that request is pending or changes have been requested.
-3. Add a **Northwoods approver** demo persona with access to Dealer A. The requester cannot approve their own request; the existing support persona does not gain approval permission.
+3. Add a **Northwoods Supply Company · Approver** demo persona with access to Dealer A. The requester cannot approve their own request; the existing support persona does not gain approval permission.
 4. The approver opens the inbox item, sees the saved design and price breakdown, and chooses **Approve** or **Request changes**, with a required comment for changes.
 5. Approval enables conversion of that quote for its authorized dealer requester. The existing source-availability checks and duplicate-order protection still apply.
 6. A changes-requested decision becomes an item for the requester. A revised design is saved as a new quote and linked as the replacement; it requires its own approval request. The old quote and decision remain readable.

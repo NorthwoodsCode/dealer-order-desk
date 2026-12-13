@@ -77,7 +77,7 @@ On the physical presentation device, check drag/pinch, camera buttons, component
 
 The extension is published on the [demo site](https://northwoodscode.github.io/dealer-order-desk/#/attention). [Release verification](IMPLEMENTATION_STATUS.md#exception-inbox). Open **Needs attention → Try an inbox example**. Each launcher clears the existing session, so use it after the main saved-quote demonstration.
 
-1. **Approval:** Start fresh approval example. Switch to Northwoods approver in Presenter tools, open the pending quote, review and approve it. Switch back to Northwoods Demo and create the order.
+1. **Approval:** Start fresh approval example. Switch to Northwoods Supply Company · Approver in Presenter tools, open the pending quote, review and approve it. Switch back to Northwoods Supply Company and create the order.
 2. **Receiving:** Start fresh shortage example. Enter 10, 10 and 4 received units, review and submit. Show two missing siding units separately from eight unshipped. Use the support persona to review the report and record a demo resolution.
 3. **Recovery:** Start fresh verification example. Show the failed-check item, restore the order source, then open the order to verify it. Return to Needs attention and inspect History.
 

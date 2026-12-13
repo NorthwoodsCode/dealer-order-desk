@@ -7,8 +7,8 @@ public sealed class OrderDeskService(IOrderSource source, ISessionStore store, I
     TimeProvider clock, TimeSpan? sourceTimeout = null)
 {
     public static readonly ImmutableArray<Persona> Personas = [
-        new("dealer-a", "Northwoods Demo", "DealerUser", ["DEALER-A"]),
-        new("dealer-approver", "Northwoods approver", "DealerApprover", ["DEALER-A"]),
+        new("dealer-a", DemoDealers.NorthwoodsName, "DealerUser", ["DEALER-A"]),
+        new("dealer-approver", $"{DemoDealers.NorthwoodsName} · Approver", "DealerApprover", ["DEALER-A"]),
         new("dealer-b", "Lakeside Demo", "DealerUser", ["DEALER-B"]),
         new("support-agent", "Demo Support", "SupportAgent", ["DEALER-A", "DEALER-B"])
     ];
@@ -18,7 +18,7 @@ public sealed class OrderDeskService(IOrderSource source, ISessionStore store, I
     }
     public Persona GetSession() => GetDemoStatus().Persona;
     private static Persona Active(SessionState s) => Personas.Single(p => p.Id == s.PersonaId);
-    private static DemoStatus Status(SessionState s) => new(Active(s), s.SourceAvailable, s.Revision, s.RunId, s.SeedBaseAt, s.TrackingAvailable);
+    private static DemoStatus Status(SessionState s) => new(Active(s), s.SourceAvailable, s.Revision, s.RunId, s.SeedBaseAt, s.TrackingAvailable, Personas);
 
     public DemoStatus SelectPersona(string id)
     {
@@ -38,7 +38,7 @@ public sealed class OrderDeskService(IOrderSource source, ISessionStore store, I
         {
             var s = store.State;
             if (action == "uncached" && !Active(s).Accounts.Contains("DEALER-A"))
-                throw new ArgumentException("This example belongs to Northwoods Demo.");
+                throw new ArgumentException($"This example belongs to {DemoDealers.NorthwoodsName}.");
             s.Products.InterruptPending();
             s.SourceAvailable = action == "normal";
             if (action == "uncached") s.Snapshots.Remove(("DEALER-A", "DEMO-1044"));

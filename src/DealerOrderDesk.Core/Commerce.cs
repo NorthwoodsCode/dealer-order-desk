@@ -13,7 +13,8 @@ public sealed record DemoQuote(string Id, string RequestId, string AccountId, st
 }
 public sealed record CommerceResult(bool Success, string Message, QuotePricing? Pricing = null, DemoQuote? Quote = null);
 public sealed record CommerceWorkspace(string RunId, long Revision, bool CanCreate, ImmutableArray<DemoQuote> Quotes,
-    int QuoteCount, int OrderCount, decimal QuotedValue, decimal? ConversionPercent, ImmutableArray<ProductOption> Finishes, string PersonaId = "", string Role = "");
+    int QuoteCount, int OrderCount, decimal QuotedValue, decimal? ConversionPercent, ImmutableArray<ProductOption> Finishes,
+    string PersonaId = "", string Role = "", string DealerName = DemoDealers.NorthwoodsName);
 public sealed class CommerceState { public List<DemoQuote> Quotes { get; } = []; }
 
 // Fictional USD price book for the interview demonstration, not manufacturer or dealer pricing.
@@ -39,7 +40,7 @@ public sealed class CommerceService(ISessionStore store, TimeProvider clock)
     }
     private static CommerceResult Calculate(SessionState s,string run,long revision,ProductConfiguration config,QuoteQuantities quantities,string fulfillment)
     {
-        if(!Current(s,run,revision))return new(false,"This session changed or cannot create quotes. Reopen Design & quote as Northwoods Demo.");
+        if(!Current(s,run,revision))return new(false,$"This session changed or cannot create quotes. Reopen Design & quote as {DemoDealers.NorthwoodsName}.");
         if(!s.Snapshots.ContainsKey(("DEALER-A","DEMO-1042")))return new(false,"Open the product explorer before calculating a quote.");
         var accepted=s.Products.Drafts.GetValueOrDefault(("DEALER-A","DEMO-1042"))??ProductExplorerService.BaseConfiguration;
         if(config!=accepted || ProductExplorerService.ConfigurationReason(config)!="accepted")
@@ -90,7 +91,7 @@ public sealed class CommerceService(ISessionStore store, TimeProvider clock)
         lock(store.Gate)
         {
             var s=store.State;
-            if(!Current(s,run,revision))return new(false,"This session changed or cannot submit orders. Reopen Design & quote as Northwoods Demo.");
+            if(!Current(s,run,revision))return new(false,$"This session changed or cannot submit orders. Reopen Design & quote as {DemoDealers.NorthwoodsName}.");
             var index=s.Commerce.Quotes.FindIndex(q=>q.Id==quoteId && q.AccountId=="DEALER-A");
             if(index<0)return new(false,"This quote is not available in the current demo session.");
             var quote=s.Commerce.Quotes[index];
@@ -103,7 +104,7 @@ public sealed class CommerceService(ISessionStore store, TimeProvider clock)
                 quote.Pricing.Lines.Select(l=>new OrderLine(l.Sku,l.Description,l.Quantity,0)).ToImmutableArray(),
                 [new("Processing",now,$"Created from {quote.Id}. Simulated order received; fulfillment has not started.")]);
             // Add to the session's simulated source. Existing seeded orders are not modified.
-            s.Seed=s.Seed with { Directory=s.Seed.Directory.Add(new(orderId,quote.AccountId,"Northwoods Demo",quote.Id,now)),Orders=s.Seed.Orders.Add(orderId,order) };
+            s.Seed=s.Seed with { Directory=s.Seed.Directory.Add(new(orderId,quote.AccountId,DemoDealers.NorthwoodsName,quote.Id,now)),Orders=s.Seed.Orders.Add(orderId,order) };
             s.Snapshots[(quote.AccountId,orderId)]=new(order,now);
             quote=quote with { OrderId=orderId,OrderedAt=now };s.Commerce.Quotes[index]=quote;
             return new(true,"Simulated order created. No payment, stock reservation or external order was submitted.",quote.Pricing,quote);

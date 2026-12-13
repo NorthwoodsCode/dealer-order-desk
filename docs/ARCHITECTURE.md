@@ -30,7 +30,9 @@ GitHub Actions compiles the application; Pages serves the resulting files. The v
 
 ## State and access
 
-The allowlisted personas are Dealer A, Dealer B, the Northwoods approver for Dealer A, and Support. A reference is not authorization. Dealer access to diagnostics is rejected in C#, and support is scoped to the two seeded accounts. These checks are executable behavior, **not a production security boundary**: the browser receives all fictional data and code.
+The allowlisted personas are Dealer A, Dealer B, the Northwoods Supply Company approver for Dealer A, and Support. A reference is not authorization. Dealer access to diagnostics is rejected in C#, and support is scoped to the two seeded accounts. These checks are executable behavior, **not a production security boundary**: the browser receives all fictional data and code.
+
+`DemoDealers.NorthwoodsName` supplies the company display name for personas, order directory entries, shipment destinations and commerce messages. Demo status includes the allowlisted personas so React can populate the selector from C#; the commerce workspace also supplies its dealer label. Display-name changes do not change persona IDs, account IDs or access rules. [Naming and layout verification](verification/northwoods-company-name.json).
 
 Reset creates a new run, fixture dates and seed snapshots, returns to Dealer A, and clears diagnostics. Persona/scenario changes advance revision while preserving history. An obsolete request cannot commit snapshots or diagnostics; older same-order reads cannot overwrite newer ones. React also discards results from obsolete navigation generations and clears protected content on persona switches.
 
