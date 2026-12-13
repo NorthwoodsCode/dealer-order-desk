@@ -1,7 +1,7 @@
 {
   "status": "Implemented on review branch; not merged or publicly deployed",
   "branch": "feat/visual-experience-review",
-  "recordedAt": "2026-12-13T04:17:43.716981+00:00",
+  "recordedAt": "2026-12-13T04:28:46.097363+00:00",
   "finalLocalBuild": {
     "buildId": "local-594766517487",
     "builtAt": "2026-12-13T04:14:51.616Z"
@@ -199,5 +199,43 @@
     "Browser emulation is not physical-device sign-off.",
     "House geometry, textures, colors and all business data remain illustrative.",
     "No production authentication, external ordering, database or Fabric connection was added."
-  ]
+  ],
+  "hostedVerification": {
+    "runId": 49066140594,
+    "url": "https://github.com/NorthwoodsCode/dealer-order-desk/actions/runs/49066140594",
+    "commit": "d293bb12b96f3db6f3ceb05b51cb698f40e22cd2",
+    "conclusion": "success",
+    "core": {
+      "total": 68,
+      "passed": 68,
+      "failed": 0,
+      "notExecuted": 0
+    },
+    "formattingCases": 6,
+    "typeScript": "Passed",
+    "releaseBuild": "Passed",
+    "browserSuite": {
+      "startTime": "2026-12-13T04:22:34.167Z",
+      "duration": 200193.12900000002,
+      "expected": 63,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "artifactBuild": {
+      "buildId": "d293bb12b96f3db6f3ceb05b51cb698f40e22cd2",
+      "builtAt": "2026-12-13T04:22:33.494Z"
+    },
+    "artifacts": [
+      "review-preview",
+      "verification-evidence"
+    ],
+    "deployment": "Skipped"
+  },
+  "reviewPreview": {
+    "url": "http://127.0.0.1:4173/dealer-order-desk/#/quotes",
+    "buildId": "local-594766517487",
+    "portableArchive": "artifacts/dealer-order-desk-visual-review.zip",
+    "archiveChecksumFile": "artifacts/dealer-order-desk-visual-review.zip.sha256"
+  }
 }

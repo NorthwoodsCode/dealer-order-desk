@@ -6,7 +6,9 @@ Branch: `feat/visual-experience-review`. These five additions are for review bef
 
 From this branch, run `npm run build`, then `npm run preview`. Open <http://127.0.0.1:4173/dealer-order-desk/>. See the repository README for Node/.NET prerequisites.
 
-The branch workflow also produces a **review-preview** artifact after successful verification. Extract the complete archive into an empty directory and run `node scripts/preview.mjs` from its root with Node 24. It contains the compiled application, so .NET and npm install are not needed to serve it. Keep the `artifacts/pages/` directory structure intact. Open the same local URL above. The branch workflow does not deploy to GitHub Pages.
+The [successful branch verification run](https://github.com/NorthwoodsCode/dealer-order-desk/actions/runs/49066140594) provides a **review-preview** artifact. Extract the complete archive into an empty directory and run `node scripts/preview.mjs` from its root with Node 24. It contains the compiled application, so .NET and npm install are not needed to serve it. Keep the `artifacts/pages/` directory structure intact. Open the same local URL above. Screenshots are available in the separate **verification-evidence** artifact and in this branch below. The branch workflow does not deploy to GitHub Pages.
+
+The prepared local preview is available at <http://127.0.0.1:4173/dealer-order-desk/#/quotes> while its server is running. The local `artifacts/dealer-order-desk-visual-review.zip` contains that tested build, this guide and the screenshot gallery; it starts with the same Node command after extraction.
 
 ## Review the five additions
 
@@ -35,6 +37,8 @@ The branch workflow also produces a **review-preview** artifact after successful
 - No database, production identity, new external service or Fabric connection is added. This branch is not merged or deployed to the public demo.
 
 Local verification passed **68 C# tests, six formatting tests and all 63 browser cases**. After adding the focused comparison route and updated guidance, the final Release build `local-594766517487` passed all **12 affected commerce, page-guide and visual cases**. Both themes and desktop/tablet/phone layouts were checked; the layout cases found no horizontal overflow or page errors. [Verification record](verification/visual-review.json).
+
+GitHub independently passed the complete **68 C# / six formatting / 63 browser** suite, strict TypeScript and Release build for application commit `d293bb1`. The run completed successfully, uploaded both review artifacts and **skipped deployment**. The hosted preview artifact identifies its build as that full commit; the local preview and screenshots retain their local build identifier.
 
 [House exterior](screenshots/visual-review/house-panel.png) · [Design comparison](screenshots/visual-review/comparison-panel.png) · [Price breakdown](screenshots/visual-review/price-panel.png) · [Insights](screenshots/visual-review/insights-panel.png) · [Shipment split](screenshots/visual-review/shipment-panel.png) · [Receiving](screenshots/visual-review/receiving-panel.png) · [Dark phone comparison](screenshots/visual-review/comparison-dark-phone.png).
 
