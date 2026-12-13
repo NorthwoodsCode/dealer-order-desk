@@ -1,8 +1,16 @@
 # Implementation and verification status
 
-The follow-up [specification re-review](REVIEW.md) records the corrected clipboard feedback, expanded push-trigger coverage, clean setup verification, and additional browser cases. The latest visual experience release is recorded first; previous published extension records and original gates remain below.
+The follow-up [specification re-review](REVIEW.md) records the corrected clipboard feedback, expanded push-trigger coverage, clean setup verification, and additional browser cases. The latest saved-quote navigation fix is recorded first; previous published extension records and original gates remain below.
 
 This record distinguishes the compiled application, hosted deployment, browser emulation and physical device testing.
+
+## Saved-quote navigation
+
+Published build `7ef854b7f2c13fca562c56702429a9ed9d4ba4b6` fixes a same-tab navigation bug: opening a saved quote retained the configurator's scroll position, leaving the quote heading above the viewport. Quote links now reveal the selected panel and focus its heading, including reselecting the current quote and returning from a created order. Unavailable-quote explanations are also brought into view. Quote persistence remains session-only.
+
+All six local commerce cases passed. [Workflow 49069406298](https://github.com/NorthwoodsCode/dealer-order-desk/actions/runs/49069406298) passed **68 C# tests, six formatting tests, strict TypeScript, Release compilation and all 65 browser cases**, then deployed and passed public-site checks. Both new desktop/phone regressions independently passed on the public site, asserting viewport visibility and keyboard focus. A live capture showed the heading approximately 73 pixels below the viewport top, compared with 724 pixels above it before the fix. [Verification and reproduction record](verification/quote-navigation.json).
+
+The [rollback procedure](ROLLBACK.md) now reverses this follow-up before the visual merge. That complete sequence was rehearsed successfully in an isolated checkout and restored the prior source, tests and workflow without conflicts. Reverting only the merge now conflicts because both changes edit the quote component.
 
 ## Visual experience
 

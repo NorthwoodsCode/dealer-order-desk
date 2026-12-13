@@ -1,0 +1,137 @@
+{
+  "status": "Published and verified",
+  "releaseCommit": "7ef854b7f2c13fca562c56702429a9ed9d4ba4b6",
+  "workflowUrl": "https://github.com/NorthwoodsCode/dealer-order-desk/actions/runs/49069406298",
+  "reportedBehavior": "Clicking a saved quote in the same tab retained the old scroll position and made navigation appear ineffective.",
+  "reproduction": {
+    "build": {
+      "buildId": "0d95df3763b5e358f8f11be6f5edd7380354edc5",
+      "builtAt": "2026-12-13T04:39:43.210Z"
+    },
+    "fresh": {
+      "url": "https://northwoodscode.github.io/dealer-order-desk/#/quotes/QUOTE-001",
+      "message": "Quote unavailable\n\nThis quote is not available to this account in the current session. Reset or reload clears saved quotes.\n\nReturn to Design & quote",
+      "scrollY": 0
+    },
+    "before": {
+      "scrollY": 1637,
+      "innerHeight": 820
+    },
+    "sameTab": {
+      "url": "https://northwoodscode.github.io/dealer-order-desk/#/quotes/QUOTE-001",
+      "quotePresent": true,
+      "headingBox": {
+        "x": 55,
+        "y": -724.3125,
+        "width": 265.109375,
+        "height": 36
+      },
+      "scrollY": 1399,
+      "total": "$1,203.00"
+    },
+    "newTab": "Quote unavailable",
+    "errors": []
+  },
+  "fix": "Reveal the selected quote panel and focus its heading on navigation, including reselecting the current quote; show unavailable-quote explanations in view.",
+  "localBuild": {
+    "buildId": "local-3fb4b4221a1f",
+    "builtAt": "2026-12-13T04:57:13.577Z"
+  },
+  "localBrowserSuite": {
+    "startTime": "2026-12-13T04:59:18.890Z",
+    "duration": 32150.41,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "rollback": {
+    "checkedAt": "2026-12-13T05:02:41.858487+00:00",
+    "status": "Passed using both reverts in an isolated checkout",
+    "mergeOnlyRevert": "Conflicts in commerce.tsx after the navigation follow-up",
+    "commands": [
+      "git revert --no-edit 7ef854b7f2c13fca562c56702429a9ed9d4ba4b6",
+      "git revert --no-edit -m 1 a571fac03e85f0650c9395f57c5315989b3e42a1"
+    ],
+    "baselineTag": "rollback/pre-visual-experience",
+    "previousSourceTestsAndWorkflowRestored": true,
+    "releaseDocumentationRetained": true,
+    "mainModifiedByRehearsal": false
+  },
+  "persistence": "Unchanged: reload/reset/new runtime does not retain demo quotes.",
+  "recordedAt": "2026-12-13T05:09:15.165962+00:00",
+  "hostedVerification": {
+    "conclusion": "success",
+    "core": {
+      "total": 68,
+      "passed": 68,
+      "failed": 0,
+      "notExecuted": 0
+    },
+    "formattingCases": 6,
+    "typeScript": "Passed",
+    "releaseBuild": "Passed",
+    "browserSuite": {
+      "startTime": "2026-12-13T05:01:41.665Z",
+      "duration": 186077.081,
+      "expected": 65,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "jobs": [
+      {
+        "name": "build",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-12-13T05:00:20Z",
+        "completedAt": "2026-12-13T05:05:42Z"
+      },
+      {
+        "name": "deploy",
+        "status": "completed",
+        "conclusion": "success",
+        "startedAt": "2026-12-13T05:05:46Z",
+        "completedAt": "2026-12-13T05:07:25Z"
+      }
+    ]
+  },
+  "hostedLiveVerification": {
+    "status": "Passed",
+    "buildId": "7ef854b7f2c13fca562c56702429a9ed9d4ba4b6",
+    "builtAt": "2026-12-13T05:01:41.112Z",
+    "checkedAt": "2026-12-13T05:07:20.074Z",
+    "errors": []
+  },
+  "independentLiveBrowserSuite": {
+    "startTime": "2026-12-13T05:07:02.437Z",
+    "duration": 14579.189,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "independentLiveReproduction": {
+    "status": "Passed",
+    "build": {
+      "buildId": "7ef854b7f2c13fca562c56702429a9ed9d4ba4b6",
+      "builtAt": "2026-12-13T05:01:41.112Z"
+    },
+    "url": "https://northwoodscode.github.io/dealer-order-desk/#/quotes/QUOTE-001",
+    "checkedAt": "2026-12-13T05:07:14.382Z",
+    "beforeScrollY": 1637,
+    "afterScrollY": 602,
+    "headingBox": {
+      "x": 55,
+      "y": 72.6875,
+      "width": 252.09375,
+      "height": 36
+    },
+    "headingFocused": true,
+    "errors": []
+  },
+  "visuallyInspectedScreenshot": {
+    "path": "artifacts/quote-navigation-live/quote-visible.png",
+    "sha256": "6a9847ab895f3e6449382dd413aed32e51957b34358a0d86eccfe79da7c31e7e"
+  }
+}

@@ -2,7 +2,9 @@
 
 The owner approved merging and deploying all five visual additions after branch review. They are combined in merge commit `a571fac03e85f0650c9395f57c5315989b3e42a1`; the application, tests and workflow match the branch build that passed [verification run 49066140594](https://github.com/NorthwoodsCode/dealer-order-desk/actions/runs/49066140594).
 
-**Published and verified:** [open Design & quote](https://northwoodscode.github.io/dealer-order-desk/#/quotes). The public application identifies build `0d95df3763b5e358f8f11be6f5edd7380354edc5`, built at 04:39:43 UTC on December 13, 2026. [Workflow 49067574242](https://github.com/NorthwoodsCode/dealer-order-desk/actions/runs/49067574242) completed successfully at 04:45:21 UTC. The build took six minutes two seconds; deployment and live checks took one minute eleven seconds.
+**Current follow-up:** [open Design & quote](https://northwoodscode.github.io/dealer-order-desk/#/quotes). Build `7ef854b7f2c13fca562c56702429a9ed9d4ba4b6` adds the verified saved-quote navigation fix: opening a quote brings its details into view and focuses its heading. The complete suite now has 65 browser cases, and both new desktop/phone regressions passed against the live site. [Current verification record](verification/quote-navigation.json). The [rollback sequence](ROLLBACK.md) includes this follow-up.
+
+**Initial visual publication:** build `0d95df3763b5e358f8f11be6f5edd7380354edc5` was built at 04:39:43 UTC on December 13, 2026. [Workflow 49067574242](https://github.com/NorthwoodsCode/dealer-order-desk/actions/runs/49067574242) completed successfully at 04:45:21 UTC. The build took six minutes two seconds; deployment and live checks took one minute eleven seconds. The remaining evidence below describes that initial release.
 
 [Feature walkthrough and comparison example](VISUAL_REVIEW.md) · [Interview script](INTERVIEW_SCRIPT.md) · [Revert and redeploy the previous version](ROLLBACK.md).
 
