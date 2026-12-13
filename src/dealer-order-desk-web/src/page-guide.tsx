@@ -59,7 +59,7 @@ const guides = {
   detail: {
     title: 'Answer what shipped and what remains',
     audience: 'Dealer service staff and receiving teams responding to order and partial-shipment questions.',
-    steps: ['Compare ordered, shipped and remaining quantities, then review the order history.', 'Check last verified and source-updated times. Refresh status to request a new verification.', 'Use the support reference if a check fails, and give feedback on whether the page answered your question.'],
+    steps: ['Use Shipment tracking to open this order’s map, or read why no tracking is assigned. A separate example is labeled with its own order number.', 'Compare ordered, shipped and remaining quantities, then review the order history.', 'Check last verified and source-updated times. Refresh status to request a new verification.', 'Use the support reference if a check fails, and give feedback on whether the page answered your question.'],
     value: 'Clear quantities and freshness could reduce repeat questions for Wausau and help dealers give customers a more accurate answer.',
     example: 'DEMO-1042 has 20 siding units ordered, 12 shipped and eight remaining. During an outage, previously verified information keeps its timestamp.',
     say: 'This answers the customer’s quantity question and shows how current that answer is.'

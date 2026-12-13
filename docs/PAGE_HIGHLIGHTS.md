@@ -64,7 +64,8 @@ Open a saved quote from Design & quote, or choose Review quote & create order af
 | Section | Highlight | Why it matters |
 |---|---|---|
 | Verification and status | Last verified, source last updated and latest refresh attempt are separate | Helps the dealer distinguish a business change from a successful check or a failed attempt. |
-| Shipment details | Ordered, shipped and remaining quantities for each product | Answers the specific customer question without hiding a partial shipment inside a single status label. |
+| Order quantities | Ordered, shipped and remaining quantities for each product | Answers the specific customer question without hiding a partial shipment inside a single status label. |
+| Shipment tracking | Available map action, or an explicit explanation and scoped link to a separate example | Avoids leaving dealers guessing when a shipped order has no tracking route. |
 | Order history | The recorded sequence of business events | Adds context when a customer asks what has happened to the order. |
 | Outage state | Previously verified data remains clearly labeled; no saved data produces an explicit unavailable state | Keeps useful information available while making uncertainty visible. |
 | Feedback | “Did you find the information you needed?” | Measures whether the page answered the dealer's question, beyond whether it loaded. |

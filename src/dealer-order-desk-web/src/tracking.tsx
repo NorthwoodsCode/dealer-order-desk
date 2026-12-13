@@ -4,12 +4,13 @@ import {age,arrivalWindow} from './time';
 import {ShipmentMap} from './shipment-map';
 import {TalkingPoint,talkingPoints} from './talking-point';
 
-export function TrackingView({tracking:t,busy,autoRefresh,setAutoRefresh,investigate}:{
+export function TrackingView({tracking:t,busy,autoRefresh,setAutoRefresh,investigate,canViewTrackingExample=false}:{
   tracking:Tracking;busy:boolean;autoRefresh:boolean;setAutoRefresh:(value:boolean)=>void;
   investigate:(reference:string)=>void;
+  canViewTrackingExample?:boolean;
 }) {
   const s=t.shipment,p=t.location;
-  if(!s) return <section className="panel empty"><Icon name="box"/><h2>Tracking unavailable</h2><p>{t.message}</p><a className="button" href="#/orders">Return to orders</a></section>;
+  if(!s) return <section className="panel empty"><Icon name="box"/><h2>Tracking unavailable</h2><p>{t.outcome==='not_tracked'?'This demo order has no assigned tracking route or arrival estimate.':t.message}</p>{t.outcome==='not_tracked'&&canViewTrackingExample&&<a className="button" href="#/orders/DEMO-1042/tracking">View DEMO-1042 map example<Icon name="arrow"/></a>}<a className="button" href="#/orders">Return to orders</a></section>;
   const late=!!t.locationFreshUntil && Date.now()>Date.parse(t.locationFreshUntil);
   const saved=t.outcome==='cached' || late;
   const complete=!!p && p.routeIndex===s.route.length-1;

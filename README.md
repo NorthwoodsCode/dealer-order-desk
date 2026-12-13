@@ -91,6 +91,8 @@ Published and verified: **68 C# tests, six formatting tests and all 55 browser t
 
 ## Delivery tracking example
 
+Order pages now include a **Shipment tracking** section. DEMO-1045 explicitly explains why its Shipped status has no map, and eligible accounts can open the clearly labeled DEMO-1042 map example without resetting their session. **Order quantities** is a separate section.
+
 Open **DEMO-1042 → Track shipment**. Follow a fictional vehicle on an illustrative map, advance its location, simulate a tracking outage, investigate its reference, then restore the tracking feed. The 12 shipped siding panels are assigned to SHIP-1042-A; the eight unshipped panels have no vehicle position or arrival estimate. C# produces the playback, timestamps and estimated arrival window. React displays the results, with automatic checks every 15 seconds while the tracking page is visible.
 
 The **Delivery progress** panel pairs a pannable OpenStreetMap background with current/saved position, checkpoint progress, origin/destination, arrival estimate and verification age. Zoom, fit-route and center-on-vehicle controls support keyboard use. If geographic tiles fail, a local diagram preserves the route and shipment context; retrying the map does not change tracking data.

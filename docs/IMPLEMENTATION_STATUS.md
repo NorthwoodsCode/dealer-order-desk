@@ -4,6 +4,12 @@ The follow-up [specification re-review](REVIEW.md) records the corrected clipboa
 
 This record distinguishes the compiled application, hosted deployment, browser emulation and physical device testing.
 
+## Tracking discovery
+
+Order pages now provide a consistent **Shipment tracking** section. DEMO-1042 exposes its assigned map through **Track shipment**. DEMO-1045 and other untracked orders explain the missing route, even when their last verified status is Shipped. Eligible accounts can choose **View DEMO-1042 map example**, explicitly labeled as a different order; navigation preserves the current session. Unsupported accounts and inaccessible-order responses do not expose the shortcut. Direct untracked routes provide the same next step. **Order quantities** now names the separate quantities table.
+
+Local Release build `local-c5aabe4b229b` passed strict TypeScript and the six existing tracking browser cases. Both new navigation/layout cases passed after correcting an exact-text test selector. Light/dark desktop, tablet and phone layouts had no horizontal overflow or page errors; selected captures were visually inspected. [Local verification](verification/tracking-discovery-local.json) · [Desktop](screenshots/tracking-discovery-light-desktop.png) · [Phone](screenshots/tracking-discovery-dark-phone.png). Publication is being completed through the main-branch release workflow.
+
 ## Exception inbox
 
 Implemented and published: **Needs attention** combines observed order/tracking failures, stale locations, changed arrival windows, quote approvals and dealer-reported shortages. Items link to the relevant action and retain history. C# enforces account scope, roles, exact versions and duplicate-request handling. A separate approver decides requested quote approvals; support reviews receiving discrepancies. Twelve siding units assigned to a shipment and ten reported received produce two missing, independently of eight still unshipped. [Behavior and rehearsal guide](EXCEPTION_INBOX.md) · [Interview script](INTERVIEW_SCRIPT.md).

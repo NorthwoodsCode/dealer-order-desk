@@ -4,6 +4,12 @@ Open **DEMO-1042 → Track shipment** in [Dealer Order Desk](https://northwoodsc
 
 This is **not live GPS, a real WSC vehicle, a carrier integration, a road-navigation map or proof of delivery**. Coordinates, vehicle, route and arrival estimates are fictional. Real geography provides context, while the route connects C# checkpoints directly and does not follow verified roads. REST, SQL persistence, production authentication and actual enterprise integrations remain unimplemented.
 
+## Finding tracking from an order
+
+Every accessible order detail page has a **Shipment tracking** section above **Order quantities**. DEMO-1042 shows **Map example available** with **Track shipment**. Other sample orders show **No tracking assigned** with an explanation; a Shipped status alone does not establish that a vehicle location or arrival estimate is available.
+
+For an account that can access Dealer A, **View DEMO-1042 map example** opens that explicitly identified, different order without resetting the session. It does not assign a map to the current order. The same shortcut appears on an untracked order's direct tracking page. It is hidden for accounts without access to the example and on inaccessible-order responses. Order-source outages do not hide an assigned tracking link because the feeds are independent.
+
 ## Delivery progress view
 
 The map pairs an interactive geographic background with a shipment status panel. It shows dispatch and destination, the current or saved position, checkpoint progress, a simulated arrival window and verification age. **Fit route**, zoom and center-on-vehicle controls support keyboard use; the map supports pan and touch zoom. Scrolling over it does not unexpectedly zoom the map. No driver identity, traffic, stops, driving distance or proof of delivery is invented.

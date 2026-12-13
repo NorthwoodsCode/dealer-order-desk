@@ -106,7 +106,7 @@ test('tracking: uncached outage, separate order feed, reset, direct reload and a
   await expect(page.getByTestId('vehicle-marker')).toHaveCount(0);
   await expect(page.locator('.shipment-summary')).toHaveCount(0);
   await page.evaluate(()=>{location.hash='#/orders/DEMO-2042/tracking';});
-  await expect(page.getByText('This fictional order has no tracking example. Open DEMO-1042 to explore shipment tracking.')).toBeVisible();
+  await expect(page.getByText('This demo order has no assigned tracking route or arrival estimate.')).toBeVisible();
 });
 
 test('tracking: automatic polling advances real C# playback and stops on navigation',async({page})=>{

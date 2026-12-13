@@ -1,0 +1,70 @@
+{
+  "status": "Passed locally",
+  "build": {
+    "buildId": "local-c5aabe4b229b",
+    "builtAt": "2026-12-13T00:27:36.337Z"
+  },
+  "typeScript": "Passed",
+  "releaseBuild": "Passed",
+  "existingTrackingCasesPassed": 6,
+  "newCases": {
+    "startTime": "2026-12-13T00:29:39.729Z",
+    "duration": 9203.554,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "initialRun": {
+    "startTime": "2026-12-13T00:27:49.198Z",
+    "duration": 84175.84199999999,
+    "expected": 7,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  },
+  "correction": "The new test matched Back to order exactly but omitted the decorative arrow from its accessible name. Corrected the test selector; both new cases then passed against the same artifact.",
+  "layouts": {
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "viewports": [
+      "1180x820",
+      "768x1024",
+      "390x844"
+    ],
+    "horizontalOverflow": false,
+    "pageErrors": [],
+    "visualInspection": [
+      "light desktop",
+      "dark phone"
+    ]
+  },
+  "screenshots": [
+    {
+      "file": "docs/screenshots/tracking-discovery-dark-desktop.png",
+      "sha256": "abfd4f7201b66296e00fd65defe42ef826c2bcfa6fbb6bc84c7c13562b2f9a47"
+    },
+    {
+      "file": "docs/screenshots/tracking-discovery-dark-phone.png",
+      "sha256": "06927476b363307d83a8b32a02f08d520509798254c2ec6287a86ed2cc1aaa78"
+    },
+    {
+      "file": "docs/screenshots/tracking-discovery-dark-tablet.png",
+      "sha256": "77d596b01c8597ed8ea4d7d7c6c8982de4f5cb4102f6c6a7860cec7c4310d446"
+    },
+    {
+      "file": "docs/screenshots/tracking-discovery-light-desktop.png",
+      "sha256": "39882ccc5596f6d1f984757fe8fa31cc83e8998f8c5392c4f266a4f9e6c5b6f6"
+    },
+    {
+      "file": "docs/screenshots/tracking-discovery-light-phone.png",
+      "sha256": "de1d6ecc34b119a1f3fa7091b7b5eb88dffd8173e90af8625fdea0269ad3f8f2"
+    },
+    {
+      "file": "docs/screenshots/tracking-discovery-light-tablet.png",
+      "sha256": "d2f94901a6a031744e10a665d5d2d12e44adcd1a24e52950343ab28aa7c57106"
+    }
+  ]
+}
