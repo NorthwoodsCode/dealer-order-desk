@@ -1,10 +1,10 @@
 # Visual experience review
 
-Branch: `feat/visual-experience-review`. These five additions are for review before merging into `main`. The published GitHub Pages site continues to show the previously approved release.
+These five additions were implemented and verified on `feat/visual-experience-review`, then approved by the owner for merging and deployment. [Release status](VISUAL_RELEASE.md) records publication and live checks. [Rollback instructions](ROLLBACK.md) preserve the previous version.
 
 ## Open the branch preview
 
-From this branch, run `npm run build`, then `npm run preview`. Open <http://127.0.0.1:4173/dealer-order-desk/>. See the repository README for Node/.NET prerequisites.
+From the checkout, run `npm run build`, then `npm run preview`. Open <http://127.0.0.1:4173/dealer-order-desk/>. See the repository README for Node/.NET prerequisites.
 
 The [successful branch verification run](https://github.com/NorthwoodsCode/dealer-order-desk/actions/runs/49066140594) provides a **review-preview** artifact. Extract the complete archive into an empty directory and run `node scripts/preview.mjs` from its root with Node 24. It contains the compiled application, so .NET and npm install are not needed to serve it. Keep the `artifacts/pages/` directory structure intact. Open the same local URL above. Screenshots are available in the separate **verification-evidence** artifact and in this branch below. The branch workflow does not deploy to GitHub Pages.
 
@@ -34,7 +34,7 @@ The prepared local preview is available at <http://127.0.0.1:4173/dealer-order-d
 - The price chart visualizes the existing C# pricing response. It does not maintain a second pricing engine. Prices remain fictional, before tax.
 - Session quote/exception charts use their own scoped snapshots, independent of the feed filter. The fictional week uses its own delivery/support records; session data is never substituted into those charts. Downloads include the session overview snapshots when available.
 - Shipping, shipment allocation, reported receipt and carrier delivery confirmation remain separate concepts. Bars retain exact text labels and do not combine different product units into a single total.
-- No database, production identity, new external service or Fabric connection is added. This branch is not merged or deployed to the public demo.
+- No database, production identity, new external service or Fabric connection is added. The earlier release remains recoverable through the documented rollback.
 
 Local verification passed **68 C# tests, six formatting tests and all 63 browser cases**. After adding the focused comparison route and updated guidance, the final Release build `local-594766517487` passed all **12 affected commerce, page-guide and visual cases**. Both themes and desktop/tablet/phone layouts were checked; the layout cases found no horizontal overflow or page errors. [Verification record](verification/visual-review.json).
 

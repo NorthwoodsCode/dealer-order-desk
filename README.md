@@ -1,6 +1,6 @@
 # Dealer Order Desk
 
-**Visual review branch:** `feat/visual-experience-review` adds house exterior previews, saved-design comparisons, a visual Insights overview, shipment/receiving quantity bars and interactive price breakdowns. These changes await review before merging; the public demo remains on the approved main-branch release. [Open the review guide and local preview instructions](docs/VISUAL_REVIEW.md).
+**Visual experience:** house exterior previews, saved-design comparisons, a visual Insights overview, shipment/receiving quantity bars and interactive price breakdowns. [Feature walkthrough](docs/VISUAL_REVIEW.md) · [Release status](docs/VISUAL_RELEASE.md) · [Restore the previous version](docs/ROLLBACK.md).
 
 A dealer design-to-order proof of concept: configure a product in 3D, calculate fictional USD pricing, save a quote and create a simulated order. Quote approvals, shipment receiving reports, an exception inbox, order visibility, geographic delivery tracking, source-outage recovery, support diagnostics and Insights complete the customer story.
 
@@ -31,7 +31,7 @@ The interface uses red, near-black and white, informed by [Wausau Supply’s pub
 | Interface | React / React DOM **19.3.1**, TypeScript **5.9.3**, HTML and CSS | Typed customer and presenter views, responsive layouts, light/dark themes and accessible controls |
 | Business rules | C# / **.NET 10**, SDK **10.0.405** | Configuration validation, sample pricing, quote/order workflows, tracking, diagnostics and metric calculations |
 | Browser execution | .NET WebAssembly, `JSExport` and JSON interop | Executes the compiled C# services in the visitor's browser through a typed TypeScript client |
-| 3D visualization | React Three Fiber **9.8.2**, Three.js **0.187.0** | Loads the interactive product assembly on demand, with component selection, camera controls and a static fallback |
+| 3D visualization | React Three Fiber **9.8.2**, Three.js **0.187.0** | Loads the illustrative house and product assembly on demand, with component selection, camera controls and a static fallback |
 | Geographic map | Leaflet **1.9.4**, optional OpenStreetMap tiles | Displays simulated delivery checkpoints and positions; a local SVG diagram handles unavailable tiles |
 | Frontend build | Vite **8.4.2** | Bundles the interface and lazy-loaded scenes for the `/dealer-order-desk/` deployment path |
 | Development tooling | Node.js **24.24.0**, npm, .NET `wasm-tools` | Runs setup/build scripts, restores dependencies and assembles the static Release artifact |

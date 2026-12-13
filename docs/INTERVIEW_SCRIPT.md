@@ -1,14 +1,14 @@
 **Dealer Order Desk — interview demonstration script**
 
-[Open the demo](https://northwoodscode.github.io/dealer-order-desk/#/quotes). The approved public application build is `46ae8ced19446db819bc7b1fe14dee9e6ae8cfe6`. The five visual additions on `feat/visual-experience-review` are available only in the [branch preview](VISUAL_REVIEW.md) until reviewed and merged.
+[Open the demo](https://northwoodscode.github.io/dealer-order-desk/#/quotes). Check the [release status and verified build](VISUAL_RELEASE.md) before rehearsing. The five visual additions have a [feature walkthrough](VISUAL_REVIEW.md), and the [previous version can be restored](ROLLBACK.md).
 
 Key speaking lines also appear directly in the demo: hover over **Talking point** beside a page title or the speech-bubble icon beside a section heading. Keyboard focus and touch are supported. Pricing and metric cues follow the current displayed values and data source.
 
 Allow approximately **six minutes**, including clicks and brief pauses. The times are rehearsal targets, not a measured presentation duration. Read the quoted lines aloud; the action notes are for you. Use your own voice and stop for interviewer questions.
 
-**Optional visual segment · review branch only**
+**Optional visual segment**
 
-Use the branch preview for these additions. Allow another two minutes if demonstrating all of them; this is a rehearsal allowance, not a timed result.
+Allow another two minutes if demonstrating all five additions; this is a rehearsal allowance, not a timed result.
 
 - **House exterior:** show the front and angled views, then switch to Product assembly. Say: “The same accepted siding and trim choices can be explored in an illustrative house context or a focused product view.”
 - **Price breakdown:** select Discount and Before tax after loading the showroom example. Say: “Each step is backed by the C# quote calculation. The dealer can see how materials, the sample discount and fulfillment produce the total.”
