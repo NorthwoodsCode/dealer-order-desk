@@ -1,6 +1,6 @@
 # Architecture
 
-The [Portal insights extension](PORTAL_INSIGHTS.md) adds a C# observation store and calculation service in the existing browser session. Accepted order/tracking reads create scoped observations after revision checks; React reports result-ready timing and optional feedback. Example business metrics are calculated from an independent deterministic record set. No telemetry backend, external analytics calls or persistent business storage is introduced.
+The [Portal insights extension](PORTAL_INSIGHTS.md) adds a C# observation store and calculation service in the existing browser session. Accepted order/tracking reads create scoped observations after revision checks; React reports result-ready timing and optional feedback. Example business metrics are calculated from an independent deterministic record set. Portal insights keeps these observations in memory. The separate [public site analytics](../README.md#public-site-analytics) send only pageviews and successful quote save events to Umami, without the observations or quote details.
 
 ```mermaid
 flowchart LR

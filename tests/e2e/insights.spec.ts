@@ -23,6 +23,8 @@ test('insights: measured workflow, reproducible examples, filters and complete e
   await page.getByLabel('Order age threshold for analysis').selectOption('30');
   await expect(page.getByTestId('value-freshness')).toHaveText('9.5%');
   await page.getByRole('button',{name:'This demo session',exact:true}).click();
+  await expect(page.locator('.insights-provenance')).toContainText('These demo metrics stay in this browser');
+  await expect(page.locator('.insights-provenance')).toContainText('Umami separately counts pageviews and quote saves');
   await expect(page.getByTestId('value-reliability')).toHaveText('66.7%');
   const session=await evidence(page);
   expect(session.checks).toHaveLength(3);expect(session.feedback).toHaveLength(1);
