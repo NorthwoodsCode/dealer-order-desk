@@ -65,6 +65,7 @@ export function QuoteBuilder({configuration,runId,unapplied,selected,loadShowroo
       const current=await client.getCommerce();
       if(current.runId!==runId)throw new Error('Session changed');
       const result=await client.saveQuote(runId,current.revision,requestId.current,project,configuration,quantities,fulfillment);
+      if(result.success && result.quote) window.dispatchEvent(new Event('northwoods:quote-saved'));
       if(mounted.current){setMessage(result.message);if(result.success)setSaved(result.quote);}
     }catch{if(mounted.current)setMessage('The quote could not be saved. Reopen Design & quote and try again.');}
     finally{if(mounted.current)setBusy(null);}

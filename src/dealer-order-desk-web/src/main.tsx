@@ -276,7 +276,7 @@ function App() {
         {detail && <><DetailView detail={detail} busy={controlBusy} investigate={investigate} canViewTrackingExample={demo.persona.accounts.includes('DEALER-A')}/><OrderFeedback key={`${detail.runId}:${detail.directory?.orderId}`} detail={detail}/></>}
         {view.kind==='support' && <SupportView support={view.support} reference={supportReference!} busy={controlBusy} investigate={investigate} returnToOrder={returnToOrder}/>}
       </>}
-    </main><footer><span>Dealer Order Desk</span><span>Independent proof of concept · Simulated orders and activity</span></footer>
+    </main><footer><span>Dealer Order Desk · Simulated orders</span><span>Umami counts views and quote saves without cookies. Quote details stay in your browser.</span></footer>
   </>;
 }
 createRoot(document.getElementById('root')!).render(<App/>);

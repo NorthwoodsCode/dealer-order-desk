@@ -189,7 +189,7 @@ Open `http://127.0.0.1:4173/dealer-order-desk/`. `setup` runs from Node built-in
 
 Lockfiles are committed. SDK patch changes that alter runtime dependencies require a deliberate lockfile update; do not bypass locked restore. The local build ID is a source-content hash; Actions uses the full commit SHA. See `build.json` in the artifact/live site and **Presenter tools → Runtime & build information**.
 
-The uncompressed static artifact is approximately 9.4 MB. The 3D scene is a separate lazy-loaded JavaScript chunk (about 942 KB uncompressed / 246 KB gzip in the local verification build); it is not fetched on the Orders page. Actual runtime readiness is measured in the presenter panel; there is no guaranteed connection/device timing. The application code and .NET runtime load from the same deployment origin. The optional OpenStreetMap tile background is the only third-party runtime service; a local diagram takes over when tiles are unavailable.
+The uncompressed static artifact is approximately 9.4 MB. The 3D scene is a separate lazy-loaded JavaScript chunk (about 942 KB uncompressed / 246 KB gzip in the local verification build); it is not fetched on the Orders page. Actual runtime readiness is measured in the presenter panel; there is no guaranteed connection/device timing. The application code and .NET runtime load from the same deployment origin. The optional OpenStreetMap background falls back to a local diagram. Public site analytics are separate from simulated Portal insights and can be blocked without affecting the demo.
 
 ## Delivery and boundaries
 
@@ -200,3 +200,11 @@ Each browser session owns its C# memory. Hash navigation keeps that state; reloa
 Physical-tablet and locally saved backup checks remain separate from browser emulation. Use the [device checklist](docs/DEMO_GUIDE.md) before declaring presentation readiness.
 
 Read the [architecture](docs/ARCHITECTURE.md) and [code walkthrough](docs/CODE_WALKTHROUGH.md) for the actual classes, tests and limitations. The implementation is AI-assisted. Orders and activity are simulated; product context is attributed to linked manufacturer sources.
+
+## Public site analytics
+
+The GitHub Pages site uses [Umami Cloud](https://umami.is/) for aggregate traffic. The shared portfolio dashboard groups this project under `order-desk`. On the live site, each eligible page load sends a pageview and a successful quote save sends `quote-saved`. The reports include browser, device and approximate location. No analytics cookies, replay, form data, query strings, URL fragments, or user identifiers supplied by the app. The browser sends normal connection metadata to Umami. The application does not require analytics to start or work.
+
+Local builds, automated browsers, offline sessions and browsers signaling Global Privacy Control or Do Not Track are excluded. To opt out on this browser across the portfolio, set `localStorage.setItem('umami.disabled', '1')` on the Pages origin and reload. Remove that key to opt back in.
+
+The locally served [Umami tracker](https://cloud.umami.is/script.js) is an unmodified MIT-licensed copy in `src/dealer-order-desk-web/public/umami/script.js` (SHA-256 `417a0b92f86899cb94acadcfabc431f1dbff2cb8d2b131f029580e3fd26713dd`). Review changes and rerun privacy checks before replacing it. Clear the public website ID in `src/dealer-order-desk-web/public/analytics.js` and redeploy to stop collection.
