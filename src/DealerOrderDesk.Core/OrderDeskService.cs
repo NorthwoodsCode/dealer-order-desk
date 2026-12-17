@@ -10,6 +10,7 @@ public sealed class OrderDeskService(IOrderSource source, ISessionStore store, I
         new("dealer-a", DemoDealers.NorthwoodsName, "DealerUser", ["DEALER-A"]),
         new("dealer-approver", $"{DemoDealers.NorthwoodsName} · Approver", "DealerApprover", ["DEALER-A"]),
         new("dealer-b", "Lakeside Demo", "DealerUser", ["DEALER-B"]),
+        new("sales-rep", "Sales Representative", "SalesRepresentative", ["DEALER-A"]),
         new("support-agent", "Demo Support", "SupportAgent", ["DEALER-A", "DEALER-B"])
     ];
     public DemoStatus GetDemoStatus()
@@ -18,13 +19,16 @@ public sealed class OrderDeskService(IOrderSource source, ISessionStore store, I
     }
     public Persona GetSession() => GetDemoStatus().Persona;
     private static Persona Active(SessionState s) => Personas.Single(p => p.Id == s.PersonaId);
-    private static DemoStatus Status(SessionState s) => new(Active(s), s.SourceAvailable, s.Revision, s.RunId, s.SeedBaseAt, s.TrackingAvailable, Personas);
+    private static DemoStatus Status(SessionState s) => new(Active(s), s.SourceAvailable, s.Revision, s.RunId, s.SeedBaseAt, s.TrackingAvailable, Personas,
+        s.Sales is { } sales && SalesState.Assigned(s, sales.Opportunity.AccountId) is not null ? sales.Opportunity.AccountId : null);
 
-    public DemoStatus SelectPersona(string id)
+    public DemoStatus SelectPersona(string id, string? runId = null, long revision = 0)
     {
         if (!Personas.Any(p => p.Id == id)) throw new ArgumentException("Choose a listed demo persona.");
         lock (store.Gate)
         {
+            if (runId is not null && !WorkflowRules.Current(store.State, runId, revision))
+                throw new ArgumentException("The session changed.");
             store.State.Products.InterruptPending();
             store.State.PersonaId = id;
             store.State.Revision++;

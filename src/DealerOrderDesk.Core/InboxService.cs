@@ -64,7 +64,7 @@ public sealed class InboxService(ISessionStore store, TimeProvider clock)
         var saved = source?.Outcome != "fresh";
         return new($"ARRIVAL-{order}", "tracking", a.Current.AccountId, order, "Arrival window changed",
             saved ? "Saved estimate; verify tracking before relying on it." : "Verified simulated estimate. Changes of at least 15 minutes require review (demo rule).",
-            $"#/orders/{order}/tracking", "active", a.Version, a.FirstSeen, a.UpdatedAt, Action: "review_arrival", LastVerifiedAt:source?.VerifiedAt, LastAttemptedAt:source?.AttemptedAt,
+            $"#/orders/{order}/tracking", "active", a.Version, a.FirstSeen, a.UpdatedAt, Action: WorkflowRules.Actor(s).Role == "SalesRepresentative" ? null : "review_arrival", LastVerifiedAt:source?.VerifiedAt, LastAttemptedAt:source?.AttemptedAt,
             PriorWindowStart:baseline.ArrivalWindowStart, PriorWindowEnd:baseline.ArrivalWindowEnd, CurrentWindowStart:a.Current.ArrivalWindowStart, CurrentWindowEnd:a.Current.ArrivalWindowEnd);
     }
     public WorkflowResult ReviewArrival(string run, long revision, string requestId, string order, int version)
@@ -74,7 +74,7 @@ public sealed class InboxService(ISessionStore store, TimeProvider clock)
             var s = store.State;
             return WorkflowRules.Apply(s, run, revision, requestId, $"arrival:{order}:{version}", () =>
             {
-                if (!s.Workflows.Arrivals.TryGetValue(order, out var a) || !WorkflowRules.Allowed(s, a.Current.AccountId)) return new(false, "This arrival is unavailable for this account.");
+                if (WorkflowRules.Actor(s).Role == "SalesRepresentative" || !s.Workflows.Arrivals.TryGetValue(order, out var a) || !WorkflowRules.Allowed(s, a.Current.AccountId)) return new(false, "This arrival is unavailable for this account.");
                 if (a.Version != version) return new(false, "The arrival information changed. Review the latest window.");
                 if (!Changed(a.Reviewed.GetValueOrDefault(s.PersonaId) ?? a.Initial, a.Current)) return new(false, "There is no material arrival change to review.");
                 s.Workflows.ArrivalHistory.Add((s.PersonaId, ArrivalItem(s, order, a) with { Id = $"ARRIVAL-{order}-{version}", State = "reviewed", UpdatedAt = clock.GetUtcNow(), Action = null }));

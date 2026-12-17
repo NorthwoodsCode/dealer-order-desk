@@ -2,9 +2,9 @@ import type {Order,ReceivingReport,Shipment} from './client';
 import './visual-experience.css';
 
 type Segment={label:string;quantity:number;kind:'assigned'|'remaining'|'received'|'missing'};
-function QuantityBar({description,sku,total,segments}:{description:string;sku:string;total:number;segments:Segment[]}){
+export function QuantityBar({description,sku,total,segments,totalLabel}:{description:string;sku:string;total:number;segments:Segment[];totalLabel?:string}){
   return <div className="quantity-visual-row" data-testid={`quantity-visual-${sku}`}>
-    <div className="quantity-visual-label"><strong>{description}</strong><span>{total} {segments.some(s=>s.kind==='received')?'expected':'total'}</span></div>
+    <div className="quantity-visual-label"><strong>{description}</strong><span>{total} {totalLabel??(segments.some(s=>s.kind==='received')?'expected':'total')}</span></div>
     <div className="quantity-segments" role="img" aria-label={`${description}: ${segments.map(s=>`${s.quantity} ${s.label}`).join(', ')}`}>
       {segments.filter(s=>s.quantity>0).map(s=><span key={s.kind} className={`quantity-segment ${s.kind}`} style={{width:`${total>0?100*s.quantity/total:0}%`}} aria-hidden="true"/>)}
     </div>

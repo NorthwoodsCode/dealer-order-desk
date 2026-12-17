@@ -96,10 +96,18 @@ const guides = {
     example: 'The reference records an actual failed attempt within this demo session. It does not create a ticket in an external support system.',
     say: 'The customer-visible failure leads to the evidence needed to investigate it.'
   },
+  sales: {
+    title: 'Prepare for a dealer call',
+    audience: 'Sales representatives reviewing an assigned dealer before a visit.',
+    steps: ['Check the reported count and Support’s last check. Ask if the crew can start.', 'Set the callback and read the dealer update. Only the callback time is a commitment.', 'Use Presenter tools to correct the receipt or interrupt the case check. Review the separate quote after the service issue.'],
+    value: 'A rep can explain the shortfall, agree on follow-up and avoid promising an unconfirmed delivery.',
+    example: 'Two panels were reported missing from a shipment of twelve. Eight additional panels have yet to ship.',
+    say: 'I would start with the crew’s immediate needs, agree on a callback and then discuss the open quote.'
+  },
   scenarios: {
     title: 'Start with a customer need',
     audience: 'Interviewers, customer-success teams and stakeholders reviewing who the portal helps and when.',
-    steps: ['Choose a partial shipment, saved-information outage, no-saved-information outage or delivery scenario.', 'Follow the guide through the working application; progress reflects the results you actually reach.'],
+    steps: ['Choose a sales call, partial shipment, saved-information outage, no-saved-information outage or delivery scenario.', 'Follow the guide through the working application; progress reflects the results you actually reach.'],
     value: 'Repeatable customer stories could help Wausau align requirements, discuss expected behavior and review whether the portal answers a real dealer need.',
     example: 'Starting a fresh scenario resets quotes, new orders, references and measurements. Present saved projects first. Dismiss guide only hides the guidance.',
     say: 'Each scenario connects a customer need to a visible outcome in the portal.'
@@ -115,6 +123,8 @@ const guides = {
 } satisfies Record<string, Guide>;
 
 export function guideForPage(route: string, createdOrder = false): Guide | undefined {
+  if (route.startsWith('#/sales/brief/')) return guides.sales;
+  if (route === '#/insights/support') return guides.insights;
   if (route === '#/orders') return guides.orders;
   if (route === '#/quotes' || route === '#/quotes/compare') return guides.workspace;
   if (/^#\/quotes\/[^/]+$/.test(route)) return guides.quote;

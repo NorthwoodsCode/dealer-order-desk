@@ -72,7 +72,7 @@ public sealed class ProductExplorerService(OrderDeskService desk, ISessionStore 
         new("lap", "Diamond Kote Lap Siding", SourceUrl:"https://diamondkotesiding.com/siding/lap-siding/")];
     public static readonly ImmutableArray<ProductOption> Finishes = [new("sand","Sand", "#b5a28a"),new("graphite","Graphite", "#52595c"),new("white","White", "#e8e6de")];
     public static readonly ImmutableArray<ProductOption> Trims = [new("standard","Standard demo width"),new("wide","Wide demo width")];
-    private static bool Allowed(SessionState s, string account) => OrderDeskService.Personas.Single(p=>p.Id==s.PersonaId).Accounts.Contains(account);
+    private static bool Allowed(SessionState s, string account) => WorkflowRules.Actor(s).Role != "SalesRepresentative" && WorkflowRules.Allowed(s, account);
     public async Task<ProductExplorerResult> GetAsync(string orderId, CancellationToken token = default, string trigger = "navigation")
     {
         var detail=await desk.GetOrderAsync(orderId,token,trigger);

@@ -45,7 +45,8 @@ public sealed class SimulatedOrderSource(ISessionStore store) : IOrderSource
         return details;
     }
 }
-public sealed record DemoSession(OrderDeskService Desk, TrackingService Tracking, InsightsService Insights, ProductExplorerService Products, CommerceService Commerce, ApprovalService Approvals, ReceivingService Receiving, InboxService Inbox)
+public sealed record DemoSession(OrderDeskService Desk, TrackingService Tracking, InsightsService Insights, ProductExplorerService Products, CommerceService Commerce, ApprovalService Approvals, ReceivingService Receiving, InboxService Inbox,
+    SalesBriefService Briefs, SalesWorkflow Sales, SalesScenario Scenario)
 {
     public void Deconstruct(out OrderDeskService desk, out TrackingService tracking, out InsightsService insights)
         => (desk,tracking,insights)=(Desk,Tracking,Insights);
@@ -57,9 +58,13 @@ public static class DemoComposition
     {
         var clock = TimeProvider.System;
         var seeds = new DemoSeedFactory();
-        var store = new InMemorySessionStore(seeds, clock);
+        return Compose(new InMemorySessionStore(seeds, clock), seeds, clock);
+    }
+    internal static DemoSession Compose(ISessionStore store, IDemoSeedFactory seeds, TimeProvider clock)
+    {
         var service = new OrderDeskService(new SimulatedOrderSource(store), store, seeds, clock);
         service.ResetDemo();
-        return new(service, new TrackingService(new SimulatedTrackingSource(store, clock), store, clock), new InsightsService(store, clock), new ProductExplorerService(service, store, clock), new CommerceService(store,clock), new ApprovalService(store,clock), new ReceivingService(store,clock), new InboxService(store,clock));
+        return new(service, new TrackingService(new SimulatedTrackingSource(store, clock), store, clock), new InsightsService(store, clock), new ProductExplorerService(service, store, clock), new CommerceService(store,clock), new ApprovalService(store,clock), new ReceivingService(store,clock), new InboxService(store,clock),
+            new SalesBriefService(store, clock), new SalesWorkflow(store, clock), new SalesScenario(store, seeds, clock));
     }
 }

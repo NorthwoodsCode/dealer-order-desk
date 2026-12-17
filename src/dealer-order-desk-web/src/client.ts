@@ -1,5 +1,5 @@
-export interface Persona { id: string; name: string; role: 'DealerUser' | 'SupportAgent' | 'DealerApprover'; accounts: string[] }
-export interface DemoStatus { persona: Persona; personas: Persona[]; sourceAvailable: boolean; revision: number; runId: string; seedBaseAt: string; trackingAvailable: boolean }
+export interface Persona { id: string; name: string; role: 'DealerUser' | 'SupportAgent' | 'DealerApprover' | 'SalesRepresentative'; accounts: string[] }
+export interface DemoStatus { salesAccountId:string|null; persona: Persona; personas: Persona[]; sourceAvailable: boolean; revision: number; runId: string; seedBaseAt: string; trackingAvailable: boolean }
 export interface RuntimeInfo { dotnetVersion: string; applicationVersion: string; buildId: string; runId: string }
 export interface DirectoryEntry { orderId: string; accountId: string; dealerName: string; purchaseOrder: string; placedAt: string }
 export interface Summary { directory: DirectoryEntry; status: string; lastVerifiedAt: string | null }
@@ -35,7 +35,17 @@ export interface DemoQuote {approval:ApprovalRequest|null;id:string;requestId:st
 export interface CommerceResult {success:boolean;message:string;pricing:QuotePricing|null;quote:DemoQuote|null}
 export interface CommerceWorkspace {personaId:string;role:Persona['role'];dealerName:string;runId:string;revision:number;canCreate:boolean;quotes:DemoQuote[];quoteCount:number;orderCount:number;quotedValue:number;conversionPercent:number|null;finishes:ProductOption[]}
 export interface ProductInsights { attempts:PreviewAttempt[]; submissions:{id:string;attemptId:string;accountId:string;orderId:string;at:string;proposed:ProductConfiguration;accepted:boolean;reason:string}[]; feedback:{attemptId:string;accountId:string;helpful:boolean}[]; metrics:InsightMetric[] }
-export interface InsightsReport {productExperience:ProductInsights;source:'session'|'example';runId:string;from:string;to:string;scope:string;feed:string;orderAgeMinutes:number;capped:boolean;metrics:InsightMetric[];checks:InsightCheck[];searches:{id:string;accountId:string;at:string;results:number}[];feedback:{checkId:string;accountId:string;orderId:string;answered:boolean}[];investigations:{reference:string;accountId:string;orderId:string;at:string}[];journeys:{id:string;accountId:string}[];dealers:{id:string;visits:string[]}[];orders:{id:string;partial:boolean}[];tickets:{id:string;orderId:string;openedAt:string;resolvedAt:string|null}[];deliveries:{id:string;estimateRecordedAt:string;windowStart:string;windowEnd:string;deliveredAt:string|null}[]}
+export type FeedbackCode = ''|'ship-date'|'stock'|'location'|'shortage'|'invoice'|'warranty'|'other';
+export interface SupportGroup {
+  orders:number; contacts:number; repeatContacts:number; open:number; resolved:number;
+  perHundred:number|null; medianMinutes:number|null;
+}
+export interface SupportComparison {
+  partial:SupportGroup; other:SupportGroup; rateRatio:number|null; unmatched:number;
+  eligibleViews:number; responses:number; freshPartial:number; freshPartialNegative:number; unanswered:number;
+  withReason:number; reasons:{code:Exclude<FeedbackCode,''>;count:number}[];
+}
+export interface InsightsReport {comparison:SupportComparison;productExperience:ProductInsights;source:'session'|'example';runId:string;from:string;to:string;scope:string;feed:string;orderAgeMinutes:number;capped:boolean;metrics:InsightMetric[];checks:InsightCheck[];searches:{id:string;accountId:string;at:string;results:number}[];feedback:{checkId:string;accountId:string;orderId:string;answered:boolean;reason:FeedbackCode}[];investigations:{reference:string;accountId:string;orderId:string;at:string}[];journeys:{id:string;accountId:string}[];dealers:{id:string;visits:string[]}[];orders:{id:string;partial:boolean}[];tickets:{id:string;orderId:string;openedAt:string;resolvedAt:string|null}[];deliveries:{id:string;estimateRecordedAt:string;windowStart:string;windowEnd:string;deliveredAt:string|null}[]}
 export interface WorkflowEvent {at:string;actor:string;action:string;note:string}
 export interface ApprovalRequest {quoteId:string;accountId:string;requester:string;status:'pending'|'approved'|'changes_requested'|'withdrawn';version:number;requestedAt:string;updatedAt:string;replacementId:string|null;history:WorkflowEvent[]}
 export interface WorkflowResult {success:boolean;message:string}
@@ -44,7 +54,23 @@ export interface ReceivingReport {orderId:string;shipmentId:string;accountId:str
 export interface ReceivingWorkspace {runId:string;revision:number;shipment:Shipment;report:ReceivingReport|null;canReport:boolean;canResolve:boolean}
 export interface InboxItem {id:string;category:'orders'|'tracking'|'approvals'|'receiving';accountId:string;entityId:string;title:string;evidence:string;path:string;state:string;version:number;firstSeen:string;updatedAt:string;reference:string|null;action:string|null;lastVerifiedAt:string|null;lastAttemptedAt:string|null;priorWindowStart:string|null;priorWindowEnd:string|null;currentWindowStart:string|null;currentWindowEnd:string|null}
 export interface InboxReport {runId:string;revision:number;items:InboxItem[];activeCount:number;ordersChecked:number;ordersInScope:number;shipmentsChecked:number;historyTruncated:boolean}
-type Envelope = {inbox?:InboxReport;workflow?:WorkflowResult;receiving?:ReceivingWorkspace;commerce?:CommerceWorkspace;quoteResult?:CommerceResult;products?:ProductExplorer; attempt?:PreviewAttempt; configuration?:ConfigurationResult; insights?:InsightsReport; recorded?:boolean; runtime?: RuntimeInfo; session?: Persona; demo?: DemoStatus; orders?: Summary[]; detail?: Detail; support?: Support; tracking?: Tracking; error?: string };
+export type SalesAction = 'set'|'undo'|'outage'|'restore'|'check';
+export interface SalesBrief {
+  runId:string; revision:number; accountId:string; repId:string; dealerName:string; asOf:string;
+  lastVisit:string|null; changes:string[]; reasons:{id:string;rank:number;dueAt:string|null;explanation:string}[];
+  sources:{kind:string;id:string;path:string;attemptedAt:string|null;verifiedAt:string|null;available:boolean;
+    freshness:'confirmed'|'unknown'|'empty'|'stale';explanation:string;freshUntil:string|null}[];
+  orderId:string; shipmentId:string; receiptVersion:number;
+  lines:{sku:string;description:string;ordered:number;shipped:number;onShipment:number;received:number|null;missing:number|null;unshipped:number}[];
+  issue:string; counts:string; question:string; caseId:string; caseStatus:string; caseOwner:string|null;
+  checkIn:string|null; caseAvailable:boolean; caseVersion:number;
+  quote:{id:string;accountId:string;quoteId:string;project:string;amount:number;currency:string;status:string;
+    decisionAt:string;owner:string;fulfillment:string};
+  callback:{accountId:string;repId:string;issueId:string;dueAt:string;status:'active'|'canceled';
+    createdAt:string;completedAt:string|null;requestId:string;version:number}|null;
+  callbackAt:string; draft:{counts:string;support:string;callbackAt:string|null};
+}
+type Envelope = {brief?:SalesBrief;inbox?:InboxReport;workflow?:WorkflowResult;receiving?:ReceivingWorkspace;commerce?:CommerceWorkspace;quoteResult?:CommerceResult;products?:ProductExplorer; attempt?:PreviewAttempt; configuration?:ConfigurationResult; insights?:InsightsReport; recorded?:boolean; runtime?: RuntimeInfo; session?: Persona; demo?: DemoStatus; orders?: Summary[]; detail?: Detail; support?: Support; tracking?: Tracking; error?: string };
 type Dispatcher = (operation: string, input: string) => Promise<string>;
 let initialized: Promise<Dispatcher> | undefined;
 function initialize(): Promise<Dispatcher> {
@@ -62,19 +88,35 @@ export class WasmOrderDeskClient implements OrderDeskClient {
     const dispatch = await initialize();
     const response: Envelope = JSON.parse(await dispatch(operation, JSON.stringify(input)));
     if (response.error || response[key] == null) throw new Error(response.error || 'Invalid C# response.');
-    if (['approvalAction','receivingAction','reviewArrival','getOrder','getTracking','getProductExplorer','submitQuote','resetDemo','selectPersona'].includes(operation))
+    if (['approvalAction','receivingAction','reviewArrival','getOrder','getTracking','getProductExplorer','submitQuote','resetDemo','selectPersona','startSalesScenario'].includes(operation))
       window.dispatchEvent(new Event('attention-changed'));
     return response[key]!;
   }
   private observations:Promise<unknown> = Promise.resolve();
-  recordInsight(runId:string, action:'result'|'feedback'|'journey', observationId:string, durationMs=0, answered=false) {
-    const result=this.observations.then(()=>this.call('recordInsight','recorded',{runId,action,observationId,durationMs,answered}));
+  recordInsight(runId:string, action:'result'|'feedback'|'journey', observationId:string, durationMs=0, answered=false,reason:FeedbackCode='',revision?:number) {
+    const result=this.observations.then(()=>this.call('recordInsight','recorded',{runId,action,observationId,durationMs,answered,reason,revision}));
     this.observations=result.catch(()=>undefined);
     return result;
   }
   async getInsights(source:'session'|'example'='session',feed='all',orderAgeMinutes=15) {
     await this.observations;
     return this.call('getInsights','insights',{source,feed,orderAgeMinutes});
+  }
+  startSalesScenario = ({runId,revision}:DemoStatus) => this.call('startSalesScenario','demo',{runId,revision});
+  getSalesBrief = (accountId:string) => this.call('getSalesBrief','brief',{accountId});
+  salesAction = ({runId,revision,accountId,caseVersion,callback}:SalesBrief,action:SalesAction) =>
+    this.call('salesAction','workflow',{runId,revision,accountId,action,submissionId:crypto.randomUUID(),
+      version:action==='set'||action==='undo'?callback?.version??0:caseVersion});
+  // This presenter shortcut explicitly changes actor for the duration of the ordinary dealer operation.
+  async correctAsDealer(brief:SalesBrief) {
+    const dealer=await this.selectPersona('dealer-a',brief);
+    try {
+      const counts=brief.lines.map(line=>({sku:line.sku,quantity:line.onShipment}));
+      const result=await this.receivingAction(dealer.runId,dealer.revision,brief.orderId,brief.receiptVersion,'report',counts);
+      if(!result.success) throw new Error(result.message);
+    } finally {
+      await this.selectPersona(brief.repId,dealer);
+    }
   }
   getInbox = () => this.call('getInbox','inbox');
   getReceiving = (orderId:string) => this.call('getReceiving','receiving',{orderId});
@@ -101,7 +143,7 @@ export class WasmOrderDeskClient implements OrderDeskClient {
   getRuntimeInfo = () => this.call('getRuntimeInfo', 'runtime');
   getSession = () => this.call('getSession', 'session');
   getDemoStatus = () => this.call('getDemoStatus', 'demo');
-  selectPersona = (personaId: string) => this.call('selectPersona', 'demo', {personaId});
+  selectPersona = (personaId: string,current?:Pick<DemoStatus,'runId'|'revision'>) => this.call('selectPersona', 'demo', {personaId,runId:current?.runId,revision:current?.revision});
   setScenario = (action: 'normal'|'outage'|'uncached') => this.call('setScenario', 'demo', {action});
   resetDemo = () => this.call('resetDemo', 'demo');
   listOrders = (search: string, status: string, recordSearch=false) => this.call('listOrders', 'orders', {search, status, recordSearch});

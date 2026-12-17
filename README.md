@@ -1,5 +1,7 @@
 # Dealer Order Desk
 
+Open [Explore scenarios](https://northwoodscode.github.io/dealer-order-desk/#/scenarios) and choose **Before a dealer call → Open sales brief**. Review a reported shortage, set a callback, then correct the receipt and compare support contacts. [Walkthrough, screenshots and offline rehearsal](docs/SALES_BRIEF.md).
+
 **Visual experience:** house exterior previews, saved-design comparisons, a visual Insights overview, shipment/receiving quantity bars and interactive price breakdowns. [Feature walkthrough](docs/VISUAL_REVIEW.md) · [Release status](docs/VISUAL_RELEASE.md) · [Restore the previous version](docs/ROLLBACK.md).
 
 A dealer design-to-order proof of concept: configure a product in 3D, calculate fictional USD pricing, save a quote and create a simulated order. Quote approvals, shipment receiving reports, an exception inbox, order visibility, geographic delivery tracking, source-outage recovery, support diagnostics and Insights complete the customer story.
@@ -63,7 +65,7 @@ Choose **? Page guide** beside a page title for its audience, usage steps, poten
 
 ## Guided customer journeys
 
-Use **Explore scenarios** in the navigation to choose one of four customer situations: a partial shipment, an order-source outage with saved information, an unavailable order without saved information, or an incoming delivery. Each card explains **who, what, when and why**. **Start fresh scenario** resets this browser's fictional session and its references; **Dismiss guide** only hides the instructions. Guide progress follows actual C# results and the matching support record. Orders remains the default landing page.
+Use **Explore scenarios** in the navigation to start the sales brief or choose one of four guided dealer situations: a partial shipment, an order-source outage with saved information, an unavailable order without saved information, or an incoming delivery. Each card explains **who, what, when and why**. **Start fresh scenario** resets this browser's fictional session and its references; **Dismiss guide** only hides the instructions. Guide progress follows actual C# results and the matching support record. Orders remains the default landing page.
 
 **Presenter tools** consolidates persona selection, independent order/location simulation settings, reset and actual runtime evidence. It is collapsed by default. Customer information reports the result of actual reads; a normal simulator setting is not a claim that current data was retrieved. The shipment summary precedes the map, verification ages update without changing their timestamps, and arrival windows use readable Central Time ranges with precise details available on demand.
 

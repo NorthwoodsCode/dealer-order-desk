@@ -81,3 +81,27 @@ test('insights: keyboard disclosures, themes and responsive evidence',async({pag
     await expect(page.getByTestId('value-adoption')).toBeVisible();
   }
 });
+
+test('insights: feedback works after an uncached order recovers in place',async({page})=>{
+  const errors:string[]=[];
+  page.on('pageerror',error=>errors.push(error.message));
+  await boot(page);
+  await controls(page);
+  await page.getByRole('button',{name:'Uncached outage',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Order status temporarily unavailable'})).toBeVisible();
+  await expect(page.locator('.order-feedback')).toHaveCount(0);
+  await page.getByRole('button',{name:'Restore source',exact:true}).click();
+  await page.getByRole('button',{name:'Refresh status',exact:true}).click();
+  await expect(page.getByText('Order information verified just now.',{exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Not yet',exact:true}).click();
+  await page.getByLabel('What was missing?').selectOption('stock');
+  await expect(page.getByLabel('What was missing?')).toHaveValue('stock');
+  await page.getByRole('link',{name:'Portal insights',exact:true}).click();
+  const session=await evidence(page);
+  const recovered=session.checks.find((check:any)=>check.orderId==='DEMO-1044'&&check.outcome==='fresh');
+  expect(recovered).toBeDefined();
+  expect(session.feedback).toEqual([expect.objectContaining({
+    checkId:recovered.id,orderId:'DEMO-1044',answered:false,reason:'stock'
+  })]);
+  expect(errors).toEqual([]);
+});

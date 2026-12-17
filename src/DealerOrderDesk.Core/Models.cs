@@ -21,7 +21,7 @@ public sealed record DetailResult(string Outcome, OrderDetails? Order, OrderDire
     string RunId, long Revision, bool HasTrackingExample = false, string? ObservationId = null);
 public sealed record SupportResult(string Outcome, DiagnosticRecord? Diagnostic, string Message);
 public sealed record DemoStatus(Persona Persona, bool SourceAvailable, long Revision, string RunId, DateTimeOffset SeedBaseAt,
-    bool TrackingAvailable, ImmutableArray<Persona> Personas);
+    bool TrackingAvailable, ImmutableArray<Persona> Personas, string? SalesAccountId = null);
 public sealed record SeedData(ImmutableArray<OrderDirectoryEntry> Directory, ImmutableDictionary<string, OrderDetails> Orders,
     ImmutableArray<string> InitiallySaved)
 {
@@ -40,6 +40,7 @@ public interface ISessionStore
 }
 public sealed class SessionState
 {
+    public SalesState? Sales { get; set; }
     public WorkflowState Workflows { get; } = new();
     public int ArrivalDelayMinutes { get; set; }
     public InsightState Insights { get; } = new();

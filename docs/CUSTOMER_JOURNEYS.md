@@ -4,6 +4,7 @@ Open [Explore scenarios](https://northwoodscode.github.io/dealer-order-desk/#/sc
 
 | Journey | Starting state | Observed outcome |
 |---|---|---|
+| [Before a dealer call](SALES_BRIEF.md) | Prepare an order, dealer report, support review and separate quote in a new session | Record a callback, correct the count and verify case recovery |
 | Understand a partial shipment | New Dealer A session; read DEMO-1042 | Validated quantities: 20 siding panels ordered, 12 shipped, 8 remaining |
 | Continue during an order-source outage | New Dealer A session; verify DEMO-1042 | A later failed refresh preserves that payload and verification, resolves the matching support record, then recovers |
 | Handle an order with no saved information | New session; uncached DEMO-1044 outage | Explicit unavailable result without invented details, matching diagnostic, then successful recovery |

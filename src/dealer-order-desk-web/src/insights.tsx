@@ -2,6 +2,7 @@ import {useEffect,useState} from 'react';
 import {TalkingPoint,talkingPoints} from './talking-point';
 import {client,type CommerceWorkspace,type InboxReport,type Detail,type InsightMetric,type InsightsReport} from './client';
 import {InsightsOverview} from './insights-overview';
+import type {FeedbackCode,SupportGroup} from './client';
 import {time} from './time';
 
 const definitions:Record<string,{title:string;formula:string;value:string;action:string;example:string}>={
@@ -34,8 +35,43 @@ function download(report:InsightsReport,commerce?:CommerceWorkspace,inbox?:Inbox
   window.setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
-export function InsightsView({startExample}:{startExample:()=>void}){
-  const [source,setSource]=useState<'session'|'example'>('session');
+const reasonLabels: Record<FeedbackCode,string> = {
+  '':'Skip this question', 'ship-date':'Remaining ship date', stock:'Stock availability',
+  location:'Shipment location', shortage:'Reported shortage', invoice:'Invoice', warranty:'Warranty', other:'Other'
+};
+function Comparison({report}:{report:InsightsReport}) {
+  const c=report.comparison;
+  const cohorts:[string,SupportGroup][]=[['Partial orders',c.partial],['Other orders',c.other]];
+  return <section className="panel support-comparison" aria-labelledby="comparison-heading">
+    {report.source==='example'&&<>
+      <div className="comparison-heading">
+        <div><span className="eyebrow">Fictional week · Support contacts</span>
+          <h2 id="comparison-heading">Which orders get more support contacts?</h2></div>
+        <div><strong>{c.rateRatio===null?'Not measured':c.rateRatio.toFixed(2)+'×'}</strong> partial vs. other</div>
+      </div>
+      <div className="comparison-cohorts">
+        {cohorts.map(([label,g])=><article key={label}>
+          <h3>{label}</h3>
+          <strong>{g.perHundred===null?'Not measured':g.perHundred.toFixed(1)}</strong> contacts per 100 orders
+          <p>{g.contacts} contacts / {g.orders} orders · {g.repeatContacts} repeat contacts</p>
+          <p>{g.open} open · {g.resolved} resolved · {g.medianMinutes===null?'Not measured':g.medianMinutes+' min median'}</p>
+        </article>)}
+      </div>
+      <p>{c.unmatched} unmatched contacts. Each ticket counts once in the example week. Open counts use the end of the week. Medians use nearest rank among resolved tickets only.</p>
+      <p>Review open cases separately from contact volume. These small samples cannot establish cause.</p>
+    </>}
+    <h3 id={report.source==='session'?'comparison-heading':undefined}>What went unanswered?</h3>
+    {c.eligibleViews>0&&<p>{c.responses} responses across {c.eligibleViews} distinct orders with usable results.</p>}
+    <p>{c.responses?`${c.freshPartial} of ${c.responses} responses followed a fresh partial-order check. ${c.freshPartialNegative} of those were negative.`:'Not measured'}
+      {c.responses>0 && c.responses===c.freshPartial && ' There is no feedback for other orders in this sample.'}</p>
+    <p>Reason coverage · {c.unanswered?`${c.withReason} of ${c.unanswered} negative responses.`:'Not measured'}</p>
+    {c.reasons.length>0&&<ul>{c.reasons.map(reason=><li key={reason.code}>{reasonLabels[reason.code]} <strong>{reason.count}</strong></li>)}</ul>}
+    {report.source==='example'&&<p>Test clearer quantity and ship-date explanations with dealers. The reason codes are illustrative.</p>}
+  </section>;
+}
+
+export function InsightsView({startExample,compare}:{startExample:()=>void;compare:boolean}){
+  const [source,setSource]=useState<'session'|'example'>(compare?'example':'session');
   const [feed,setFeed]=useState('all');
   const [age,setAge]=useState(15);
   const [refresh,setRefresh]=useState(0);
@@ -69,8 +105,10 @@ export function InsightsView({startExample}:{startExample:()=>void}){
     {report && <>
       {report.capped && <p role="status" className="insights-boundary">Observation limit reached. These totals are incomplete; reset the demo to begin a new measurement session.</p>}
       {source==='session' && <div className="insights-session-summary"><span><strong>{report.checks.length}</strong> source checks</span><span><strong>{report.investigations.length}</strong> references investigated</span><span><strong>{report.journeys.length}</strong> guided journeys completed</span></div>}
+      {source==='example'&&<Comparison report={report}/>}
       <div className="insights-grid insights-headlines">{['adoption','self-service','reliability','speed'].map(id=>report.metrics.find(m=>m.id===id)!).filter(Boolean).map(m=><MetricCard key={m.id} metric={m} source={source}/>)}</div>
       <InsightsOverview report={report} commerce={commerce} inbox={inbox}/>
+      {source==='session'&&<Comparison report={report}/>}
       <details className="panel insights-details"><summary>Explore all operational metrics<span>Freshness, search, support, arrival and recovery</span></summary><div className="insights-grid">{report.metrics.filter(m=>!['adoption','self-service','reliability','speed'].includes(m.id)).map(m=><MetricCard key={m.id} metric={m} source={source}/>)}</div></details>
       <details className="panel insights-details"><summary>Explore 3D experience metrics<span>Rendering, configuration and feedback</span></summary><section className="product-metrics" aria-label="3D experience metrics"><h2>3D experience</h2><p>Rendering, configuration and optional feedback. These measures use the selected data source above and are independent of feed/age filters. <a href="#/orders/DEMO-1042/products">Try the product explorer →</a></p><div className="insights-grid">{report.productExperience.metrics.map(m=><MetricCard key={m.id} metric={m} source={source}/>)}</div></section></details>
       <details className="panel insights-records"><summary>Inspect the source records</summary><p>The download includes all records in this report’s scope, plus the scoped quote and inbox snapshots used by the session overview. The preview shows the first 10. Feed filters change the relevant calculations; evidence retains both feeds so totals can be independently checked.</p><label>Record type<select value={records} onChange={e=>setRecords(e.target.value as typeof records)}>{['checks','searches','feedback','investigations','journeys','dealers','orders','tickets','deliveries','previewAttempts','configurations','previewFeedback'].map(k=><option key={k} value={k}>{k}</option>)}</select></label><p>{recordSets![records].length} records</p><pre tabIndex={0} aria-label="Source record preview">{JSON.stringify(recordSets![records].slice(0,10),null,2)}</pre></details>
@@ -91,12 +129,19 @@ export function OrderFeedback({detail}:{detail:Detail}){
   const [answer,setAnswer]=useState<boolean>();
   const [busy,setBusy]=useState(false);
   const [message,setMessage]=useState('');
+  const [reason,setReason]=useState<FeedbackCode>('');
   if(!detail.order||!detail.observationId)return null;
-  async function respond(next:boolean){
+  async function respond(next:boolean,code:FeedbackCode=''){
     setBusy(true);setMessage('');
-    try{const recorded=await client.recordInsight(detail.runId,'feedback',detail.observationId!,0,next);if(recorded){setAnswer(next);setMessage('Response recorded for this order in this demo session.');}else setMessage('This observation is no longer available. Reopen the order to try again.');}
+    try{const recorded=await client.recordInsight(detail.runId,'feedback',detail.observationId!,0,next,code,detail.revision);if(recorded){setAnswer(next);setReason(code);setMessage('Response recorded for this order in this demo session.');}else setMessage('This observation is no longer available. Reopen the order to try again.');}
     catch{setMessage('Your response could not be recorded. You can try again.');}
     finally{setBusy(false);}
   }
-  return <aside className="panel order-feedback" aria-label="Order feedback"><div><div className="talking-point-heading"><strong>Did you find the information you needed?</strong><TalkingPoint compact label="order feedback" text={talkingPoints.feedback}/></div><p>Optional demo feedback · one response per order · reset or reload clears it.</p></div><div><button aria-pressed={answer===true} disabled={busy} onClick={()=>void respond(true)}>Yes, I found it</button><button aria-pressed={answer===false} disabled={busy} onClick={()=>void respond(false)}>Not yet</button></div><p role="status">{message}</p><a href="#/insights">See how feedback informs portal insights</a></aside>;
+  return <aside className="panel order-feedback" aria-label="Order feedback"><div><div className="talking-point-heading"><strong>Did you find the information you needed?</strong><TalkingPoint compact label="order feedback" text={talkingPoints.feedback}/></div><p>Optional demo feedback · one response per order · reset or reload clears it.</p></div><div><button aria-pressed={answer===true} disabled={busy} onClick={()=>void respond(true)}>Yes, I found it</button><button aria-pressed={answer===false} disabled={busy} onClick={()=>void respond(false)}>Not yet</button></div>
+    {answer===false&&<label>What was missing? (optional)
+      <select value={reason} disabled={busy} onChange={event=>void respond(false,event.target.value as FeedbackCode)}>
+        {Object.entries(reasonLabels).map(([code,label])=><option key={code} value={code}>{label}</option>)}
+      </select>
+    </label>}
+    <p role="status">{message}</p><a href="#/insights">See how feedback informs portal insights</a></aside>;
 }

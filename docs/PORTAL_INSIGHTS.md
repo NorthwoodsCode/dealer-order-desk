@@ -29,6 +29,14 @@ Percentiles use the nearest-rank method. Empty denominators produce **Not measur
 
 The fictional dataset intentionally supplies simple arithmetic examples. It is not a before/after experiment or an estimate of savings. Establish a baseline, comparable groups/periods and linked outcomes before claiming production business impact.
 
+## Support contacts and unanswered questions
+
+The [sales brief](SALES_BRIEF.md) links to the comparison at `#/insights/support`. The example uses the 200 eligible orders already in the November 23–30 UTC cohort. Count distinct ticket IDs opened within that week. Additional contacts for the same order count as repeats. Unmatched tickets stay separate. A ticket resolved at or after the exclusive cutoff was open at the end of the period. The comparison uses the same fictional week for all eligible orders. A production follow-up window would require agreement with the owners of the order and support records.
+
+Partial orders have 12 contacts across 60 orders. Other orders have 6 across 140. Dividing the unrounded rates gives 4.67×. Zero partial-order tickets and three other tickets were open. For consistency with the rest of Insights, the 12 resolved partial-order tickets use a **35-minute nearest-rank median**. Averaging the two central observations would yield the plan’s 37.5 minutes. The three resolved other tickets have a 75-minute median under either method.
+
+The response analysis joins on check, account and order. All 32 example responses followed fresh partial-order checks. Eight were negative. Seven have illustrative reason codes and one skipped the question. For a session example, open an order as a dealer, choose **Not yet** and optionally select a reason. The latest answer replaces the previous one, including the reason. The selector accepts predefined categories only. It sends no public analytics event. Raw evidence remains available in the JSON download. Feed filters affect check metrics independently.
+
 ## Demonstrate it in about two minutes
 
 1. Open **Portal insights → This demo session**. Explain why adoption, contacts and confirmed deliveries are not measured in a single simulated browser session.

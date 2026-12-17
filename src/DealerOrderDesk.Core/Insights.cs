@@ -6,7 +6,7 @@ public sealed record InsightCheck(string Id, string AccountId, string OrderId, s
     string Outcome, DateTimeOffset At, DateTimeOffset? VerifiedAt, DateTimeOffset? ReportedAt,
     double DurationMs, string? Reference, bool Partial, double? ResultReadyMs = null);
 public sealed record InsightSearch(string Id, string AccountId, DateTimeOffset At, int Results);
-public sealed record InsightFeedback(string CheckId, string AccountId, string OrderId, bool Answered);
+public sealed record InsightFeedback(string CheckId, string AccountId, string OrderId, bool Answered, string Reason = "");
 public sealed record InsightInvestigation(string Reference, string AccountId, string OrderId, DateTimeOffset At);
 public sealed record InsightJourney(string Id, string AccountId);
 public sealed record InsightDealer(string Id, ImmutableArray<DateTimeOffset> Visits);
@@ -22,6 +22,7 @@ public sealed record InsightsReport(string Source, string RunId, DateTimeOffset 
     ImmutableArray<InsightDealer> Dealers, ImmutableArray<InsightOrder> Orders,
     ImmutableArray<InsightTicket> Tickets, ImmutableArray<InsightDelivery> Deliveries)
 {
+    public SupportComparison? Comparison { get; init; }
     public ProductInsights ProductExperience { get; init; } = ProductInsights.Empty;
 }
 
@@ -55,15 +56,17 @@ public sealed class InsightsService(ISessionStore store, TimeProvider clock)
             Math.Round(duration, 1), reference, partial));
         return id;
     }
-    public bool RecordUi(string runId, string action, string id, double duration, bool answered)
+    public bool RecordUi(string runId, string action, string id, double duration, bool answered, string reason = "", long? revision = null)
     {
+        if (!SupportComparison.ValidReason(reason) || (reason != "" && (action != "feedback" || answered)))
+            throw new ArgumentException("Invalid feedback reason.");
         if (action is not ("result" or "feedback" or "journey") || !double.IsFinite(duration) || duration < 0 || duration > 3600000)
             throw new ArgumentException("Invalid observation.");
         lock (store.Gate)
         {
             var s = store.State;
             var persona = OrderDeskService.Personas.Single(p => p.Id == s.PersonaId);
-            if (s.RunId != runId) return false;
+            if (s.RunId != runId || (revision.HasValue && revision != s.Revision) || (persona.Role == "SalesRepresentative" && action != "result")) return false;
             var checks = s.Insights.Checks;
             if (action == "journey")
             {
@@ -90,7 +93,7 @@ public sealed class InsightsService(ISessionStore store, TimeProvider clock)
                 if (check.Kind != "order" || check.Outcome is not ("fresh" or "cached") || check.ResultReadyMs is null) return false;
                 // One response per order in this session; revisiting can update the response.
                 s.Insights.Feedback.RemoveAll(f => f.AccountId == check.AccountId && f.OrderId == check.OrderId);
-                s.Insights.Feedback.Add(new(check.Id, check.AccountId, check.OrderId, answered));
+                s.Insights.Feedback.Add(new(check.Id, check.AccountId, check.OrderId, answered, reason));
             }
             return true;
         }
@@ -134,8 +137,8 @@ public sealed class InsightsService(ISessionStore store, TimeProvider clock)
         var usable = checks.Where(c => c.Outcome is "fresh" or "cached").ToArray();
         var ready = usable.Where(c => c.ResultReadyMs is not null && c.Trigger != "automatic").Select(c => c.ResultReadyMs!.Value).ToArray();
         var responded = d.Feedback.Length;
-        var viewedOrders = d.Checks.Where(c => c.Kind == "order" && c.ResultReadyMs is not null && c.Outcome is "fresh" or "cached")
-            .Select(c => c.OrderId).Distinct().Count();
+        var comparison = SupportComparison.Calculate(d);
+        var viewedOrders = comparison.EligibleViews;
         Ratio("adoption", d.Dealers.Count(a => a.Visits.Any(v => v >= d.From && v < d.To)), d.Dealers.Length,
             d.Source == "session" ? "A single browser session has no eligible dealer population or weekly history. Use the fictional business example."
             : "Distinct eligible dealer accounts with at least one visit during the example week. Repeat visits do not increase adoption.");
@@ -152,17 +155,19 @@ public sealed class InsightsService(ISessionStore store, TimeProvider clock)
         Ratio("freshness", ages.Count(c => c.At - (c.Kind == "order" ? c.VerifiedAt!.Value : c.ReportedAt!.Value)
             > (c.Kind == "order" ? TimeSpan.FromMinutes(d.OrderAgeMinutes) : TrackingService.LocationFreshness)), ages.Length,
             $"Age at the recorded check, not age now. Orders: last verification older than the selected {d.OrderAgeMinutes}-minute analysis threshold (not a WSC policy). Tracking: reported position older than the C# {TrackingService.LocationFreshness.TotalSeconds:0}-second policy. Missing information excluded.");
-        var resolved = d.Tickets.Where(t => t.ResolvedAt.HasValue).ToArray();
-        metrics.Add(new("support", d.Orders.Length == 0 ? null : Math.Round(d.Tickets.Length * 100.0 / d.Orders.Length, 1),
-            "per 100 orders", d.Tickets.Length, d.Orders.Length,
+        var eligibleIds = d.Orders.Select(o => o.Id).ToHashSet();
+        var resolved = d.Tickets.Where(t => t.OpenedAt >= d.From && t.OpenedAt < d.To && eligibleIds.Contains(t.OrderId))
+            .DistinctBy(t => t.Id).Where(t => t.ResolvedAt < d.To).ToArray();
+        var contactCount = comparison.Partial.Contacts + comparison.Other.Contacts;
+        metrics.Add(new("support", d.Orders.Length == 0 ? null : Math.Round(contactCount * 100.0 / d.Orders.Length, 1),
+            "per 100 orders", contactCount, d.Orders.Length,
             d.Source == "session" ? $"{d.Investigations.Length} distinct diagnostic references investigated. These are demo investigations, not customer contacts or resolved tickets."
-            : $"{resolved.Length} resolved / {d.Tickets.Length - resolved.Length} still open. Median resolution: {Number(Percentile(resolved.Select(t => (t.ResolvedAt!.Value - t.OpenedAt).TotalMinutes), .5))} minutes among resolved tickets only. Open tickets excluded from that median."));
-        var partial = d.Orders.Where(o => o.Partial).Select(o => o.Id).ToHashSet();
-        var other = d.Orders.Length - partial.Count;
-        var partialContacts = d.Tickets.Count(t => partial.Contains(t.OrderId));
-        metrics.Add(new("partial", partial.Count == 0 ? null : Math.Round(partialContacts * 100.0 / partial.Count, 1), "per 100 partial orders",
-            partialContacts, partial.Count, d.Source == "session" ? "Requires an order cohort and recorded customer contacts. Partial shipments alone do not indicate a service failure."
-            : $"Other orders: {Number(other == 0 ? null : (d.Tickets.Length - partialContacts) * 100.0 / other)} contacts per 100 orders ({d.Tickets.Length - partialContacts}/{other}). This association does not establish cause."));
+            : $"{resolved.Length} resolved / {comparison.Partial.Open + comparison.Other.Open} still open. Median resolution: {Number(Percentile(resolved.Select(t => (t.ResolvedAt!.Value - t.OpenedAt).TotalMinutes), .5))} minutes among resolved tickets only. Open tickets excluded from that median."));
+        var partial = comparison.Partial;
+        var other = comparison.Other;
+        metrics.Add(new("partial", partial.PerHundred is double rate ? Math.Round(rate, 1) : null, "per 100 partial orders",
+            partial.Contacts, partial.Orders, d.Source == "session" ? "Requires an order cohort and recorded customer contacts. Partial shipments alone do not indicate a service failure."
+            : $"Other orders: {Number(other.PerHundred)} contacts per 100 orders ({other.Contacts}/{other.Orders}). This association does not establish cause."));
         var deliveries = d.Deliveries.Where(x => x.DeliveredAt.HasValue).ToArray();
         Ratio("arrival", deliveries.Count(x => x.DeliveredAt >= x.WindowStart && x.DeliveredAt <= x.WindowEnd), deliveries.Length,
             d.Source == "session" ? "No confirmed deliveries exist in this simulation. A vehicle reaching the endpoint is not proof of delivery."
@@ -180,7 +185,7 @@ public sealed class InsightsService(ISessionStore store, TimeProvider clock)
         }
         metrics.Add(new("recovery", Percentile(recoveries, .5), "seconds", null, recoveries.Count,
             $"{recoveries.Count} closed / {open} open episodes. First failed check to next successful verification for the same account/order/feed. A restored simulator setting alone does not close an episode. Not ticket-resolution time."));
-        return d with { Metrics = metrics.ToImmutableArray(), ProductExperience=d.ProductExperience.Calculate() };
+        return d with { Comparison = comparison, Metrics = metrics.ToImmutableArray(), ProductExperience=d.ProductExperience.Calculate() };
     }
     private static string Number(double? value) => value.HasValue ? Math.Round(value.Value, 1).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) : "not measured";
 }
@@ -209,7 +214,9 @@ internal static class InsightsExample
                 i < 40 ? (i < 20 ? 1000 + i * 40 : i < 37 ? 1800 + (i - 20) * 100 : 7200 + (i - 37) * 200) : null);
         }).ToImmutableArray();
         var searches = Enumerable.Range(1, 50).Select(i => new InsightSearch($"EX-SEARCH-{i:00}", dealers[i % 12].Id, start.AddHours(i), i <= 10 ? 0 : 3)).ToImmutableArray();
-        var feedback = checks.Take(32).Select((c, i) => new InsightFeedback(c.Id, c.AccountId, c.OrderId, i < 24)).ToImmutableArray();
+        string[] reasons = ["ship-date", "stock", "ship-date", "shortage", "location", "ship-date", "other", ""];
+        var feedback = checks.Take(32).Select((c, i) => new InsightFeedback(c.Id, c.AccountId, c.OrderId, i < 24,
+            i < 24 ? "" : reasons[i - 24])).ToImmutableArray();
         var tickets = Enumerable.Range(0, 18).Select(i => new InsightTicket($"EX-TICKET-{i + 1:00}", orders[i < 12 ? i : 60 + i].Id,
             start.AddHours(12 + i), i < 15 ? start.AddHours(12 + i).AddMinutes(10 + i * 5) : null)).ToImmutableArray();
         var deliveries = Enumerable.Range(0, 22).Select(i => new InsightDelivery($"EX-DELIVERY-{i + 1:00}", start.AddDays(2),

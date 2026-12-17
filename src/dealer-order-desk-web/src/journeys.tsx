@@ -33,8 +33,16 @@ export function observeJourney(j:JourneyState,o:Observation):JourneyState {
   if(j.stage===3 && r.outcome==='fresh' && signature===j.baseline && Date.parse(r.lastVerifiedAt!)>Date.parse(j.verified!)) return {...j,stage:4};
   return j;
 }
-export function JourneyCards({busy,start}:{busy:boolean;start:(id:JourneyId)=>void}) {
-  return <><p className="journey-intro">Four fictional customer situations. Each guide uses the working application and its C# services.</p><p className="journey-reset-note">Starting a fresh scenario resets this browser’s demo session and clears its support references. Your theme choice stays the same.</p><div className="journey-cards">{journeys.map(j=><article className="panel journey-card" key={j.id}><h2>{j.title}</h2><dl>{(['who','what','when','why'] as const).map(k=><div key={k}><dt>{k}</dt><dd>{j[k]}</dd></div>)}</dl><button className="primary" disabled={busy} onClick={()=>start(j.id)} aria-label={`Start fresh scenario: ${j.title}`}>Start fresh scenario</button></article>)}</div></>;
+export function JourneyCards({busy,start,startSales}:{busy:boolean;startSales:()=>void;start:(id:JourneyId)=>void}) {
+  return <><p className="journey-intro">Choose a sales call or one of four guided dealer scenarios.</p><p className="journey-reset-note">Starting a fresh scenario resets this browser’s demo session and clears its support references. Your theme choice stays the same.</p>
+    <article className="panel sales-launch">
+      <div><span className="eyebrow">Sales representative · Northwoods Supply Company</span>
+        <h2>Before a dealer call</h2>
+        <p>Review a reported shortage, agree on a callback and follow up on a separate quote.</p>
+      </div>
+      <button className="primary" disabled={busy} onClick={startSales} aria-label="Start fresh scenario: Before a dealer call">Open sales brief →</button>
+    </article>
+    <div className="journey-cards">{journeys.map(j=><article className="panel journey-card" key={j.id}><h2>{j.title}</h2><dl>{(['who','what','when','why'] as const).map(k=><div key={k}><dt>{k}</dt><dd>{j[k]}</dd></div>)}</dl><button className="primary" disabled={busy} onClick={()=>start(j.id)} aria-label={`Start fresh scenario: ${j.title}`}>Start fresh scenario</button></article>)}</div></>;
 }
 export function JourneyGuide({journey:j,dismiss}:{journey:JourneyState;dismiss:()=>void}) {
   const config=journeys.find(x=>x.id===j.id)!;

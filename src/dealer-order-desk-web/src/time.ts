@@ -5,6 +5,7 @@ const dateLabel = new Intl.DateTimeFormat('en-US', {timeZone:zone,month:'short',
 const clock = new Intl.DateTimeFormat('en-US', {timeZone:zone,hour:'numeric',minute:'2-digit'});
 const zonedClock = new Intl.DateTimeFormat('en-US', {timeZone:zone,hour:'numeric',minute:'2-digit',timeZoneName:'short'});
 const offset = (d:Date) => zonedClock.formatToParts(d).find(p=>p.type==='timeZoneName')!.value;
+export const centralClock = (value:string) => clock.format(new Date(value)).replace(':00','');
 export const time = (value:string|null) => value ? exact.format(new Date(value)) : 'No successful verification';
 export function age(value:string, now=Date.now()) {
   const minutes=Math.max(0,Math.floor((now-Date.parse(value))/60000));

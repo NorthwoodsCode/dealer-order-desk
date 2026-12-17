@@ -21,7 +21,7 @@ public static partial class Program
         try
         {
             var input = JsonSerializer.Deserialize(json, BridgeJson.Default.Input) ?? new();
-            if (new[] { input.PersonaId, input.Search, input.Status, input.OrderId, input.Reference, input.Action, input.Trigger, input.Source, input.Feed, input.RunId, input.ObservationId, input.AttemptId, input.SubmissionId, input.Profile, input.Finish, input.Trim, input.Reason, input.Project, input.Fulfillment, input.QuoteId, input.ReplacementId }
+            if (new[] { input.AccountId, input.PersonaId, input.Search, input.Status, input.OrderId, input.Reference, input.Action, input.Trigger, input.Source, input.Feed, input.RunId, input.ObservationId, input.AttemptId, input.SubmissionId, input.Profile, input.Finish, input.Trim, input.Reason, input.Project, input.Fulfillment, input.QuoteId, input.ReplacementId }
                 .Any(value => value is null || value.Length > 100))
                 throw new ArgumentException("Invalid input.");
             Response response = operation switch
@@ -30,7 +30,12 @@ public static partial class Program
                     typeof(Program).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>().Single(a => a.Key == "BuildId").Value!,
                     Desk.GetDemoStatus().RunId) },
                 "getSession" => new() { Session = Desk.GetSession() },
-                "selectPersona" => new() { Demo = Desk.SelectPersona(input.PersonaId) },
+                "selectPersona" => new() { Demo = Desk.SelectPersona(input.PersonaId,
+                    input.RunId.Length == 0 ? null : input.RunId, input.Revision) },
+                "startSalesScenario" => new() { Demo = await Services.Scenario.StartAsync(input.RunId, input.Revision) },
+                "getSalesBrief" => new() { Brief = Services.Briefs.Get(input.AccountId) },
+                "salesAction" => new() { Workflow = Services.Sales.Act(input.RunId, input.Revision, input.AccountId,
+                    input.SubmissionId, input.Version, input.Action) },
                 "listOrders" => new() { Orders = Desk.ListOrders(input.Search, input.Status, input.RecordSearch) },
                 "getOrder" => new() { Detail = await Desk.GetOrderAsync(input.OrderId, trigger: input.Trigger) },
                 "getTracking" => new() { Tracking = await Services.Tracking.GetTrackingAsync(input.OrderId, trigger: input.Trigger) },
@@ -48,7 +53,8 @@ public static partial class Program
                 "recordPreview" => new() { Recorded = Services.Products.Record(input.RunId,input.Revision,input.AttemptId,input.Action,input.DurationMs,input.Reason,input.Answered) },
                 "validateConfiguration" => new() { Configuration = Services.Products.Validate(input.RunId,input.Revision,input.AttemptId,input.SubmissionId,new(input.Profile,input.Finish,input.Trim)) },
                 "getInsights" => new() { Insights = Services.Insights.GetReport(input.Source, input.Feed, input.OrderAgeMinutes) },
-                "recordInsight" => new() { Recorded = Services.Insights.RecordUi(input.RunId, input.Action, input.ObservationId, input.DurationMs, input.Answered) },
+                "recordInsight" => new() { Recorded = Services.Insights.RecordUi(input.RunId, input.Action, input.ObservationId,
+                    input.DurationMs, input.Answered, input.Reason, input.Action == "feedback" ? input.Revision : null) },
                 "setTrackingScenario" => SetTrackingScenario(input.OrderId, input.Action),
                 "getSupportRequest" => new() { Support = Desk.GetSupportRequest(input.Reference) },
                 "setScenario" => new() { Demo = Desk.SetScenario(input.Action) },
@@ -75,6 +81,7 @@ public static partial class Program
 public sealed record RuntimeInfo(string DotnetVersion, string ApplicationVersion, string BuildId, string RunId);
 public sealed class Input
 {
+    public string AccountId { get; set; } = "";
     public int Version { get; set; }
     public string Note { get; set; } = "";
     public string ReplacementId { get; set; } = "";
@@ -110,6 +117,7 @@ public sealed class Input
 }
 public sealed record Response
 {
+    public SalesBrief? Brief { get; init; }
     public InboxReport? Inbox { get; init; }
     public WorkflowResult? Workflow { get; init; }
     public ReceivingWorkspace? Receiving { get; init; }
