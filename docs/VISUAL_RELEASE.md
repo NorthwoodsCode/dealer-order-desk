@@ -6,7 +6,7 @@ The owner approved merging and deploying all five visual additions after branch 
 
 **Initial visual publication:** build `0d95df3763b5e358f8f11be6f5edd7380354edc5` was built at 04:39:43 UTC on December 13, 2026. [Workflow 49067574242](https://github.com/NorthwoodsCode/dealer-order-desk/actions/runs/49067574242) completed successfully at 04:45:21 UTC. The build took six minutes two seconds; deployment and live checks took one minute eleven seconds. The remaining evidence below describes that initial release.
 
-[Feature walkthrough and comparison example](VISUAL_REVIEW.md) · [Interview script](INTERVIEW_SCRIPT.md) · [Revert and redeploy the previous version](ROLLBACK.md).
+[Feature walkthrough and comparison example](VISUAL_REVIEW.md) · [Revert and redeploy the previous version](ROLLBACK.md).
 
 Hosted verification passed **68 C# tests, six formatting tests, strict TypeScript, the Release build and all 63 browser cases**, with no failed, skipped or flaky browser cases. The public-site workflow passed its portal, runtime, asset, approval and receiving checks with no application errors. All **six additional visual cases** independently passed against the public URL, including 20 light/dark tablet/phone combinations with reduced motion, no horizontal overflow and no page errors. Live house and Insights captures were visually inspected. These browser checks are not physical-device or production-load certification.
 

@@ -206,6 +206,6 @@ test('sales: rehearse with network disconnected after startup',async({browser,ba
     await expect(page.locator('.support-comparison')).toContainText('4.67×');
     if(capture)await page.waitForTimeout(3200);
     await page.close();
-    if(capture)await page.video()!.saveAs('docs/sales-rehearsal.webm');
+    if(capture)await page.video()!.saveAs('private/sales-rehearsal.webm');
   } finally { await context.close(); }
 });

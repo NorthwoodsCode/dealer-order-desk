@@ -32,7 +32,7 @@ The tested 27-file Pages artifact is retained in `artifacts/tracking-discovery-d
 
 ## Exception inbox
 
-Implemented and published: **Needs attention** combines observed order/tracking failures, stale locations, changed arrival windows, quote approvals and dealer-reported shortages. Items link to the relevant action and retain history. C# enforces account scope, roles, exact versions and duplicate-request handling. A separate approver decides requested quote approvals; support reviews receiving discrepancies. Twelve siding units assigned to a shipment and ten reported received produce two missing, independently of eight still unshipped. [Behavior and rehearsal guide](EXCEPTION_INBOX.md) · [Interview script](INTERVIEW_SCRIPT.md).
+Implemented and published: **Needs attention** combines observed order/tracking failures, stale locations, changed arrival windows, quote approvals and dealer-reported shortages. Items link to the relevant action and retain history. C# enforces account scope, roles, exact versions and duplicate-request handling. A separate approver decides requested quote approvals; support reviews receiving discrepancies. Twelve siding units assigned to a shipment and ten reported received produce two missing, independently of eight still unshipped. [Behavior and rehearsal guide](EXCEPTION_INBOX.md).
 
 Three fresh examples prepare approval, receiving and source-recovery demonstrations. Inbox reads use session records and local freshness evaluation; they do not perform upstream checks. Actual successful source reads resolve verification issues. Reload/reset clears the records. The extension adds no shared database, production identity, external claims/credit/order submission or Microsoft Fabric integration.
 
@@ -52,7 +52,7 @@ The tested 27-file Pages artifact is retained in `artifacts/attention-deployed-p
 
 ## Inline talking points
 
-Short spoken cues now appear beside page titles and the headings for product preview, configuration, pricing, quote activity/review, order freshness and quantities, feedback, support evidence, shipment contents/arrival, delivery progress and each metric. The existing page guide retains its longer explanation. [Full rehearsal script](INTERVIEW_SCRIPT.md).
+Short spoken cues now appear beside page titles and the headings for product preview, configuration, pricing, quote activity/review, order freshness and quantities, feedback, support evidence, shipment contents/arrival, delivery progress and each metric. The existing page guide retains its longer explanation.
 
 Hover or keyboard focus reveals a cue; click/tap pins it. Escape, a second click/tap, outside interaction or page navigation dismisses it. Only one cue is shown at a time. The text can be hovered without disappearing, and the overlay stays inside the viewport, above its trigger when space permits. Scrolling keeps it aligned while the trigger is visible; moving the trigger out of view dismisses it. Printed quotes exclude the hints. Pricing narration follows the current total and previous-price comparison; metric narration distinguishes measured session activity, unavailable measurements and fictional examples.
 
@@ -66,7 +66,7 @@ The 27-file published artifact and refreshed ZIP were verified byte for byte. Th
 
 ## Contextual page guides
 
-**? Page guide** beside each page title explains who the page helps, how to use it, potential value for Wausau and a concrete example. Eleven contexts cover orders, design/quote workspace, configuration/pricing, saved quotes, existing and newly created order details, products, tracking, support, scenarios and Insights. Optional interview talking points and shared demo-control guidance remain inside the disclosure. [Complete presenter reference](PAGE_HIGHLIGHTS.md).
+**? Page guide** beside each page title explains who the page helps, how to use it, potential value for Wausau and a concrete example. Eleven contexts cover orders, design/quote workspace, configuration/pricing, saved quotes, existing and newly created order details, products, tracking, support, scenarios and Insights. Optional interview talking points and shared demo-control guidance remain inside the disclosure.
 
 The guide starts closed and closes on navigation/reset. Its button exposes expanded state, keyboard activation works, Close restores focus, and open guidance does not alter quote inputs or prices. Saved quote printing excludes both the guide and its launcher. The content distinguishes potential company benefits from measured results, simulated business information from actual session interactions, and illustrative products from manufacturer models.
 

@@ -2,6 +2,7 @@ node_modules/
 **/bin/
 **/obj/
 artifacts/
+/private/
 test-results/
 playwright-report/
 .env*

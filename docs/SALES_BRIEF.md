@@ -15,7 +15,7 @@ For the outage rehearsal, start the sales scenario again. Choose **Presenter too
 ## Evidence and boundaries
 
 - [Before correction](screenshots/sales-before.png) · [After correction](screenshots/sales-after.png) · [Dark phone](screenshots/sales-phone-dark.png) · [Support comparison](screenshots/sales-comparison.png)
-- [Offline rehearsal video](sales-rehearsal.webm) · [Offline callback](screenshots/sales-offline.png). The browser loads the app first, then Playwright disconnects the network. A cold start or reload still requires the app files.
+- [Offline callback](screenshots/sales-offline.png). The browser loads the app first, then Playwright disconnects the network. A cold start or reload still requires the app files.
 - **Implemented.** C# stages the scenario, checks account and actor scope, calculates the price, ranks the reasons and derives the counts, case display, callback and draft. The original services handle the dealer report, Support review and correction. React formats Central time and currency. Only the dealer update prints from this view. Existing public analytics events are unchanged. Preparing a sample quote does not emit a quote-save event.
 - **Simulated.** The rep has one assigned account. A saved December 10 visit supplies the comparison point. Opening the brief leaves it unchanged. The appointment clock stays at December 17, 2026, 9 AM Central. Source checks use actual session timestamps. The case check reads the version of the receiving review independently of order and location availability. Reset and reload clear all session records.
 - **Future work.** Multiple accounts, visit completion, territory analysis, persistent reminders, authenticated CRM and operational sources require separate work. The 30-second goal requires a timed human exercise covering the quantities, follow-up and any incorrect promise. The result-ready timer measures software latency only.
@@ -26,7 +26,7 @@ The December 17 local Release build `local-f80a400903df` used Node 24.24.0, .NET
 
 All **72 Chromium tests passed in one run** with no skips or retries. Port 4173 was occupied when `npm run verify` reached the browser step. The same Release build was served on a free loopback port, and `npm run test:e2e` ran with `LIVE_URL` set to that local preview.
 
-The screenshots and recording come from `local-8a0829656440`, which passed all 71 original browser tests. An additional [order recovery test](../tests/e2e/insights.spec.ts) reproduced a blank page on that build. To exercise the fix, choose **Presenter tools → Uncached outage → Restore source**, then **Refresh status** without leaving the order. The order and feedback form should appear together. The test confirms that feedback links to the successful check for DEMO-1044.
+The screenshots come from `local-8a0829656440`, which passed all 71 original browser tests. An additional [order recovery test](../tests/e2e/insights.spec.ts) reproduced a blank page on that build. To exercise the fix, choose **Presenter tools → Uncached outage → Restore source**, then **Refresh status** without leaving the order. The order and feedback form should appear together. The test confirms that feedback links to the successful check for DEMO-1044.
 
 The sales checks cover direct account and role denials, duplicate requests, recovery after a failed case check, copy and print contents, keyboard navigation, dark and light layouts from 320 to 1,180 CSS pixels, enlarged text and the offline rehearsal. The comparison uses the portal’s [nearest-rank median](PORTAL_INSIGHTS.md#support-contacts-and-unanswered-questions).
 
@@ -39,6 +39,6 @@ SALES_CAPTURE=1 npm run verify
 npm run preview
 ```
 
-Open [Explore scenarios on the local preview](http://127.0.0.1:4173/dealer-order-desk/#/scenarios). The capture flag refreshes the screenshots and recording. Physical-device testing and a timed field study require a device and participants. The [GitHub Pages workflow](https://github.com/NorthwoodsCode/dealer-order-desk/actions/workflows/pages.yml) reports deployment and hosted test results separately.
+Open [Explore scenarios on the local preview](http://127.0.0.1:4173/dealer-order-desk/#/scenarios). The capture flag refreshes the screenshots and saves a local recording in the Git-ignored `private/` directory. Physical-device testing and a timed field study require a device and participants. The [GitHub Pages workflow](https://github.com/NorthwoodsCode/dealer-order-desk/actions/workflows/pages.yml) reports deployment and hosted test results separately.
 
 See [sales workflow tests](../tests/DealerOrderDesk.Core.Tests/SalesTests.cs), [support comparison tests](../tests/DealerOrderDesk.Core.Tests/SupportComparisonTests.cs) and [browser rehearsal](../tests/e2e/sales.spec.ts). The entry in [JourneyCards](../src/dealer-order-desk-web/src/journeys.tsx) can be removed independently. The original guided examples still start from their own resets.
