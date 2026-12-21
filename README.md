@@ -1,6 +1,6 @@
 # Dealer Order Desk
 
-Open [Explore scenarios](https://northwoodscode.github.io/dealer-order-desk/#/scenarios) and choose **Before a dealer call → Open sales brief**. Review a reported shortage, set a callback, then correct the receipt and compare support contacts. [Walkthrough, screenshots and offline rehearsal](docs/SALES_BRIEF.md).
+Open [Explore scenarios](https://northwoodscode.github.io/dealer-order-desk/#/scenarios) and choose **Before a dealer call → Open sales brief**. Review a reported shortage, set a callback, then correct the receipt and compare support contacts. [Sales walkthrough and screenshots](docs/SALES_BRIEF.md).
 
 **Visual experience:** house exterior previews, saved-design comparisons, a visual Insights overview, shipment/receiving quantity bars and interactive price breakdowns. [Feature walkthrough](docs/VISUAL_REVIEW.md) · [Release status](docs/VISUAL_RELEASE.md) · [Restore the previous version](docs/ROLLBACK.md).
 
@@ -59,9 +59,9 @@ Published verification passed **68 C# tests, six formatting tests and all 57 bro
 
 ## Contextual page guides
 
-Hover over **Talking point** beside a page title or a speech-bubble icon beside a section heading to reveal a short line from the interview script. Keyboard focus also reveals it; tap/click pins it, and Escape, another tap or an outside click dismisses it. Pricing cues follow the displayed amount, and metric cues follow the selected data source. Hints stay out of printed quotes.
+Hover over **Talking point** beside a page title or a speech-bubble icon beside a section heading to see a short explanation. Keyboard focus also reveals it. Tap or click to pin it, then press Escape, tap again or click outside to dismiss it. Pricing cues follow the displayed amount, and metric cues follow the selected data source. Hints stay out of printed quotes.
 
-Choose **? Page guide** beside a page title for its audience, usage steps, potential Wausau value and a worked example. An optional interview talking point keeps the explanation close to the live feature. Guidance follows the current page, including saved quotes and newly created orders, and stays out of printed quotes. [Full presenter reference](docs/PAGE_HIGHLIGHTS.md).
+Choose **? Page guide** beside a page title for its audience, usage steps, potential Wausau value and a worked example. Guidance follows the current page, including saved quotes and newly created orders, and stays out of printed quotes.
 
 ## Guided customer journeys
 
@@ -134,38 +134,6 @@ This independent portfolio project addresses the design, quote, order, visualiza
 | **REST/JSON APIs and SQL** | Typed DTOs and serialized JSON cross the JavaScript/.NET interop boundary. | Interop is not HTTP. The proposed ASP.NET Core REST API and EF Core/SQLite mode are unimplemented, and business data is currently held in memory. |
 | **Azure cloud services** | GitHub Actions builds the app and GitHub Pages hosts its static files. | This does not demonstrate Azure deployment, Azure identity or Azure integration services. |
 | **M3/ION, Dynamics/Power Platform, EDI, configurators and AI/LLM tools** | Failure handling and explicit data contracts provide related integration concepts. The project is AI-assisted. | Actual platform integrations and customer-facing AI are absent. The independent 3D configuration example uses fictional rules; it is not an enterprise configurator integration. AI assistance does not establish experience delivering an AI product. |
-
-The interview demo prioritizes the visible design, pricing and order workflow. An optional REST/SQLite host could later add real HTTP contracts and durable data access while reusing the existing C# rules. It should be described as implemented only after real HTTP, file-backed SQLite, restart, isolation and browser workflow checks pass. The published Pages demo must remain independently usable. Optimizely study can strengthen interview preparation, with sources and product/version distinctions, but should remain clearly identified as study.
-
-### Professional capabilities and experience
-
-| Capability in the posting | What this repository can help demonstrate |
-|---|---|
-| **Maintainable, tested code and ownership** | Separated C# rules, source simulation and React rendering; regression tests and documented fixes. The presenter should explain the design and make a small change or debug a failure. Production ownership requires additional experience. |
-| **Analytical and problem-solving skills** | Distinguishing source failure from invalid data; preserving the last verified payload; separating business-event, verification and attempt timestamps; preventing older requests from overwriting newer state. |
-| **Customer understanding and clear communication** | Dealer-readable status messages, explicit uncertainty, touch layouts, theme choice and a support handoff tied to a real diagnostic reference. Documentation serves both a technical reviewer and a demo audience. |
-| **Independent prioritization, organization, flexibility and attention to detail** | A bounded workflow, explicit optional scope, repeatable commands, verification records and documented interface/review corrections provide concrete material for discussing these habits. They do not independently prove workplace performance. |
-| **Learning new technologies** | The React/.NET WebAssembly integration and documented toolchain provide a specific learning topic to explain. The presenter should be candid about AI assistance and distinguish concepts understood from features merely observed working. |
-
-Education, the posting's two years of related development experience with a qualifying degree or four years of equivalent experience, and prior e-commerce/web/integration employment must be supported by the candidate's résumé and examples. Git and automated delivery are visible here; agile-team experience, building-materials/manufacturing/distribution experience and collaboration history require separate evidence. Fictional dealer data supplies industry context, not industry employment experience.
-
-The Schofield/Wausau location preference, possible on-site attendance equivalent to one week per month, occasional travel, after-hours availability and office/computer working demands are candidate-specific considerations. A software demonstration cannot establish those commitments. In a team discussion, frame this work around how a developer would clarify requirements with product managers and the architect, report evidence and limitations to the Customer Platform Technology Director, and follow the team's standards. Accurate claims and explicit limitations support the posting's emphasis on integrity.
-
-### A focused interview demonstration
-
-Lead with **Design & quote → Start a quote in 3D**: configure Graphite Lap Siding with Wide demo trim, set siding quantity to 40 and choose pickup. Show the **$1,100.10 before-tax sample total**, save the quote, create its simulated order and show session conversion. Then use the existing DEMO-1042 for a separate delivery/support example:
-
-1. Open **DEMO-1042** and explain ordered, shipped and remaining quantities, plus the three timestamps.
-2. Simulate a source outage and refresh. Explain why the saved payload and last-verification time remain unchanged.
-3. Follow the generated reference into **Support investigation** and connect the dealer-facing message to the recorded failed attempt.
-4. Restore the source and return to the order. Show that verification advances without inventing a shipment change. Use **Uncached outage** to show the separate case where no details can be presented.
-5. Show the shared C# service, a relevant regression test and the deployment evidence. Explain the browser execution model and the boundaries of simulated identity and source data.
-
-A concise introduction for the current implementation:
-
-> This dealer portal connects product design, pricing, quotes and orders in one visible workflow. A 3D configuration feeds a calculated sample quote, which becomes a simulated order. Delivery information, support recovery and session metrics show how the portal could help dealers and Wausau teams follow what happens next. React provides the interface and C# runs the rules through WebAssembly. Prices, orders and enterprise sources are simulated; the workflow and its validation are executable.
-
-Use the project alongside examples of prior work, collaboration, prioritization and support. Be prepared to explain and modify its code, including the parts produced with AI assistance. It is supporting evidence for the role, not a prediction of a hiring outcome.
 
 ## Build and run
 
